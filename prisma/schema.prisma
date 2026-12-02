@@ -384,3 +384,9 @@ model AuditLog {
 
   @@index([createdAt])
 }
+
+/// Mỗi ngày Vercel Cron ghi giờ vào đây để Supabase gói miễn phí không tạm dừng dự án sau 7 ngày vắng (nghỉ hè, nghỉ Tết…)
+model Heartbeat {
+  id Int      @id @default(1)
+  at DateTime @default(now())
+}

@@ -61,7 +61,7 @@ Mở trình duyệt tại <http://localhost:3000>.
 
 ### Những lần sau
 
-Chỉ cần hai cửa sổ: một cửa sổ chạy `npm run db:local`, cửa sổ kia chạy `npm run dev`.
+Chỉ cần hai cửa sổ: một cửa sổ chạy `npm run db:local`, cửa sổ kia chạy `npm run dev`. Nếu mã mới có thêm migration trong `prisma/migrations`, chạy `npx prisma migrate deploy` một lần trước.
 
 ### Tài khoản mẫu
 
@@ -103,34 +103,66 @@ Làm nhiệm vụ theo 4 bước, luyện *Thử thách* theo địa điểm, xe
 
 ---
 
-## 3. Đưa lên mạng (Vercel + Neon + Vercel Blob)
+## 3. Đưa lên mạng (Vercel + Supabase)
 
-Cả ba đều có gói miễn phí đủ dùng cho một trường.
+Chỉ cần một tài khoản Vercel. Cơ sở dữ liệu Supabase và kho ảnh Vercel Blob đều tạo ngay trong Vercel, dùng gói miễn phí. Bản production đầu tiên tự tạo bảng và nạp dữ liệu mẫu; các lần sau chỉ cập nhật bảng khi có migration mới.
 
-1. **Đưa mã nguồn lên GitHub** (kho riêng tư). Thư mục `tu-lieu/` và `public/uploads/` đã được loại khỏi git.
-2. **Tạo cơ sở dữ liệu Neon** tại <https://neon.tech> (chọn vùng Singapore cho nhanh). Lấy hai chuỗi kết nối:
-   - *Pooled connection* → `DATABASE_URL`
-   - *Direct connection* → `DIRECT_URL`
-3. **Tạo dự án Vercel** từ kho GitHub. Trong *Settings → Environment Variables*, thêm:
-   - `DATABASE_URL`, `DIRECT_URL` (từ Neon)
-   - `SESSION_SECRET` (chuỗi ngẫu nhiên dài, khác với máy cá nhân)
-   - `NEXT_PUBLIC_SITE_URL` = `https://disanso360.io.vn`
-   - Tuỳ chọn: `GEMINI_API_KEY` để Trợ lý AI trả lời tự nhiên hơn
-4. **Bật Vercel Blob** (*Storage → Create → Blob*, gắn vào dự án). Vercel tự thêm `BLOB_READ_WRITE_TOKEN`; khi có biến này, ảnh tải lên ở khu quản trị được lưu trên Blob thay vì ổ đĩa (ổ đĩa của Vercel không giữ tệp lâu dài).
-5. **Tạo bảng và nạp dữ liệu vào Neon** từ máy cá nhân: tạm đặt `DATABASE_URL` và `DIRECT_URL` trong `.env` thành chuỗi của Neon, đặt mật khẩu mới cho tài khoản mẫu, rồi chạy:
+1. **Tạo dự án Vercel.** Vào <https://vercel.com/new>, *Import* kho GitHub `nguyentanphucuit3/website-disanso360` (lần đầu phải cho Vercel quyền đọc kho của tài khoản `nguyentanphucuit3`). Trước khi bấm *Deploy*, mở *Environment Variables* và thêm:
 
-   ```powershell
-   npx prisma migrate deploy
-   ```
+   | Biến | Giá trị |
+   |---|---|
+   | `SESSION_SECRET` | Chuỗi ngẫu nhiên, khác với máy cá nhân (tạo bằng lệnh bên dưới) |
+   | `CRON_SECRET` | Một chuỗi ngẫu nhiên khác |
+   | `SEED_ADMIN_PASSWORD` | Mật khẩu cho tài khoản `admin` |
+   | `SEED_TEACHER_PASSWORD` | Mật khẩu cho tài khoản giáo viên mẫu |
+   | `SEED_STUDENT_PASSWORD` | Mật khẩu cho các tài khoản học sinh mẫu |
+   | `NEXT_PUBLIC_SITE_URL` | `https://disanso360.io.vn` |
+   | `GEMINI_API_KEY` | Tuỳ chọn, để Trợ lý AI trả lời tự nhiên hơn |
+
+   Lệnh tạo chuỗi ngẫu nhiên (chạy hai lần, cho hai biến đầu):
 
    ```powershell
-   $env:SEED_ADMIN_PASSWORD = "mat-khau-moi"; $env:SEED_TEACHER_PASSWORD = "mat-khau-moi"; $env:SEED_STUDENT_PASSWORD = "mat-khau-moi"; npm run db:seed
+   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
    ```
 
-   Xong thì trả `.env` về chuỗi cục bộ.
-6. **Deploy** trên Vercel, rồi gắn tên miền `disanso360.io.vn` ở *Settings → Domains* (thêm bản ghi DNS theo hướng dẫn của Vercel tại nhà cung cấp tên miền).
+   Bấm *Deploy*. Lần này **sẽ báo lỗi** `Chưa có chuỗi kết nối cơ sở dữ liệu` vì chưa có Supabase. Đó là bình thường.
 
-Khi thay đổi cấu trúc dữ liệu sau này: chạy `npm run db:migrate` trên máy, đẩy thư mục `prisma/migrations` lên git, rồi chạy `npx prisma migrate deploy` với chuỗi kết nối Neon.
+2. **Gắn Supabase.** Trong dự án: *Storage → Create Database → Supabase*, chọn **vùng Singapore** và gói *Free*, rồi gắn vào dự án (cả Production, Preview, Development). Vercel tự thêm `POSTGRES_PRISMA_URL`, `POSTGRES_URL_NON_POOLING` và vài biến khác; website tự dùng hai biến này.
+   Phải chọn Singapore vì máy chủ web cũng đặt ở Singapore (`"regions": ["sin1"]` trong `vercel.json`). Đặt khác vùng thì mỗi truy vấn chậm thêm hàng trăm mili giây.
+
+3. **Gắn Vercel Blob.** *Storage → Create Database → Blob*, rồi gắn vào dự án. Vercel tự thêm `BLOB_READ_WRITE_TOKEN`; ảnh tải lên ở khu quản trị được lưu ở đây (ổ đĩa của Vercel không giữ tệp lâu dài).
+
+4. **Deploy lại.** Vào *Deployments*, mở bản mới nhất, chọn *⋯ → Redeploy*. Trong nhật kí build có các dòng `[csdl]`: tạo bảng, rồi nạp 14 địa điểm, 24 cảnh 360°, 205 câu hỏi và 23 tài khoản mẫu (khoảng 1–2 phút).
+   Sau đó đăng nhập `admin` bằng `SEED_ADMIN_PASSWORD`, đổi tên trường ở *Quản trị → Lớp học*, và đổi mật khẩu ở trang *Tài khoản của tôi* (bấm vào tên mình). Nạp xong có thể xoá ba biến `SEED_*`.
+
+5. **Gắn tên miền.** *Settings → Domains*, thêm `disanso360.io.vn`, rồi tạo bản ghi DNS theo hướng dẫn của Vercel tại nhà cung cấp tên miền.
+
+Từ đó về sau, mỗi lần đẩy mã lên nhánh `main`, Vercel tự build và deploy.
+
+### Bảo mật và gói miễn phí
+
+- **API dữ liệu công khai của Supabase.** Supabase mở sẵn một API đọc/ghi bảng qua mạng, nhưng website này không dùng nó. Migration `20261203090000_supabase_heartbeat_rls` bật RLS cho mọi bảng nên API đó không đọc được gì (kể cả mật khẩu đã băm); website vẫn chạy bình thường. Muốn chắc hơn nữa thì tắt hẳn Data API trong phần cài đặt dự án Supabase (mở từ *Storage → Supabase → Open in Supabase*).
+- **Supabase tạm dừng dự án sau 7 ngày không có hoạt động** (nghỉ hè, nghỉ Tết). Để tránh việc đó, `vercel.json` hẹn Vercel gọi `/api/cron/giu-ket-noi` mỗi ngày lúc khoảng 8 giờ sáng (gói Hobby chỉ cho chạy lịch một lần mỗi ngày). Nếu dự án vẫn bị tạm dừng, mở Supabase và bấm *Restore project*.
+- **Hạn mức gói miễn phí:** Supabase cho 500 MB cơ sở dữ liệu (website hiện dùng khoảng 18 MB) và 5 GB lưu lượng mỗi tháng. Vercel Blob cho 1 GB lưu trữ và 10 GB lưu lượng.
+
+### Khi deploy lỗi
+
+| Thông báo trong nhật kí build | Cách xử lí |
+|---|---|
+| `Chưa có chuỗi kết nối cơ sở dữ liệu` | Chưa gắn Supabase vào dự án (bước 2) |
+| `Thiếu SESSION_SECRET` | Thêm biến này (bước 1), chuỗi dài ít nhất 16 kí tự |
+| `Cơ sở dữ liệu còn trống … thiếu SEED_…` | Thêm ba biến `SEED_*` rồi Redeploy |
+| `prepared statement "s0" already exists`, hoặc không kết nối được | Chuỗi Supabase tự sinh không hợp với Prisma. Trong Supabase bấm *Connect → ORMs → Prisma*, chép hai dòng `DATABASE_URL` và `DIRECT_URL` vào *Environment Variables* của Vercel (hai biến này được ưu tiên), rồi Redeploy |
+
+### Khi đổi cấu trúc dữ liệu
+
+Sửa `prisma/schema.prisma`, rồi tạo migration (lệnh này cũng áp dụng luôn vào cơ sở dữ liệu trên máy và bật RLS cho bảng mới):
+
+```powershell
+npm run db:migration -- ten_thay_doi
+```
+
+Commit cả thư mục `prisma/migrations` rồi đẩy lên `main`. Khi build, bản production tự chạy `prisma migrate deploy` trên Supabase.
 
 ---
 
@@ -141,6 +173,7 @@ Khi thay đổi cấu trúc dữ liệu sau này: chạy `npm run db:migrate` tr
 | `npm run dev` | Chạy website ở chế độ phát triển |
 | `npm run db:local` | Chạy cơ sở dữ liệu cục bộ |
 | `npm run db:seed` | Nạp lại dữ liệu mẫu (chạy nhiều lần không bị trùng) |
+| `npm run db:migration -- ten` | Tạo migration sau khi sửa `prisma/schema.prisma` |
 | `npm run db:studio` | Xem và sửa dữ liệu trực tiếp trong trình duyệt |
 | `npm run media` | Xử lí lại ảnh gốc trong `tu-lieu/` thành ảnh web trong `public/media/` |
 | `npm run build` | Kiểm tra bản dựng như khi đưa lên Vercel |
