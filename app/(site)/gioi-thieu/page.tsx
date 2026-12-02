@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Target, Lightbulb, Orbit, Bot, Brain, BarChart3, BookMarked, Camera, Compass } from "lucide-react";
-import { db } from "@/lib/db";
+import { schoolName, siteStats } from "@/lib/public-data";
 import { TEAM, type Member } from "@/lib/team";
 
 export const metadata: Metadata = {
@@ -33,12 +33,7 @@ function Person({ m, size = "lg" }: { m: Member; size?: "lg" | "md" }) {
 }
 
 export default async function AboutPage() {
-  const [school, places, scenes, questions] = await Promise.all([
-    db.school.findFirst({ orderBy: { createdAt: "asc" }, select: { name: true } }),
-    db.place.count({ where: { status: "PUBLISHED" } }),
-    db.scene.count(),
-    db.question.count({ where: { isActive: true } }),
-  ]);
+  const [school, { places, sceneCount: scenes, questionCount: questions }] = await Promise.all([schoolName(), siteStats()]);
 
   return (
     <div className="space-y-10">
@@ -94,7 +89,7 @@ export default async function AboutPage() {
           <Camera className="mr-2 inline h-6 w-6" />
           Nhóm tác giả
         </h2>
-        {school && <p className="text-brand-900/80">{school.name}</p>}
+        {school && <p className="text-brand-900/80">{school}</p>}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <Person m={TEAM.teacher} />
           {TEAM.students.map((s, i) => (

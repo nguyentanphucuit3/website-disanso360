@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
+import { findQuestion } from "@/lib/public-data";
 import { pickChallenge, studentTier, TIER_INFO, type Tier } from "@/lib/adaptive";
 import { explainWrong, hintFor } from "@/lib/ai";
 import { logEvent } from "@/lib/activity";
@@ -56,10 +57,7 @@ export async function startChallenge(placeId: string, excludeIds: string[] = [])
 export async function checkAnswer(questionId: string, choice: number, usedHint: boolean) {
   Id.parse(questionId);
   const chosen = z.number().int().min(0).max(9).parse(choice);
-  const q = await db.question.findUnique({
-    where: { id: questionId },
-    select: { id: true, text: true, options: true, answerIndex: true, explanation: true, placeId: true, type: true },
-  });
+  const q = await findQuestion(questionId);
   if (!q || q.type !== "MCQ" || q.answerIndex === null) throw new Error("Không tìm thấy câu hỏi");
   const correct = chosen === q.answerIndex;
   const user = await getCurrentUser();
@@ -84,10 +82,7 @@ export async function checkAnswer(questionId: string, choice: number, usedHint: 
 export async function getHint(questionId: string, placeId: string) {
   Id.parse(questionId);
   Id.parse(placeId);
-  const q = await db.question.findUnique({
-    where: { id: questionId },
-    select: { text: true, options: true, answerIndex: true, explanation: true, source: true, placeId: true },
-  });
+  const q = await findQuestion(questionId);
   if (!q) throw new Error("Không tìm thấy câu hỏi");
   const { user, tier } = await tierOf(placeId);
   if (user) await logEvent({ userId: user.id, type: "HINT", placeId, meta: { questionId } });

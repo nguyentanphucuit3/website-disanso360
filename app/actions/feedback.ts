@@ -4,6 +4,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { FEEDBACK_CATEGORIES } from "@/lib/constants";
+import { staticMode } from "@/lib/static-data";
 import type { FormState } from "./auth";
 
 const Schema = z.object({
@@ -13,6 +14,7 @@ const Schema = z.object({
 });
 
 export async function sendFeedback(_: FormState, formData: FormData): Promise<FormState> {
+  if (staticMode()) return { error: "Bản trưng bày chưa nhận phản hồi qua website. Em hãy báo trực tiếp cho nhóm nhé." };
   const parsed = Schema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const session = await getSession();

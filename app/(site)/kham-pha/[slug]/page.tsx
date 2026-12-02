@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { ChevronRight, MapPin, ImageIcon, BookOpen, Bot, Orbit } from "lucide-react";
-import { db } from "@/lib/db";
+import { getPlaceBySlug, otherPlaces } from "@/lib/public-data";
 import { getSession } from "@/lib/auth";
 import { PLACE_KINDS, SUBJECTS } from "@/lib/constants";
 import { PlaceCard } from "@/components/site/PlaceCard";
@@ -14,16 +14,7 @@ import { Gallery } from "@/components/tour/Gallery";
 import { ChallengeBox } from "@/components/tour/ChallengeBox";
 import { PlaceTracker } from "@/components/tour/PlaceTracker";
 
-const getPlace = cache(async (slug: string) =>
-  db.place.findUnique({
-    where: { slug },
-    include: {
-      scenes: { orderBy: { order: "asc" }, include: { hotspots: true } },
-      media: { where: { kind: "image" }, orderBy: { order: "asc" } },
-      _count: { select: { questions: { where: { isActive: true, type: "MCQ" } } } },
-    },
-  }),
-);
+const getPlace = cache(getPlaceBySlug);
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const place = await getPlace((await params).slug);
@@ -69,12 +60,7 @@ export default async function PlacePage({
   const place = await getPlace(slug);
   if (!place || (place.status !== "PUBLISHED" && session?.role !== "ADMIN")) notFound();
 
-  const others = await db.place.findMany({
-    where: { status: "PUBLISHED", id: { not: place.id } },
-    orderBy: [{ featured: "desc" }, { order: "asc" }],
-    take: 3,
-    include: { _count: { select: { scenes: true } } },
-  });
+  const others = await otherPlaces(place.id);
 
   const scenes = place.scenes.map((s) => ({
     id: s.id,
@@ -185,7 +171,7 @@ export default async function PlacePage({
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24">
-          <ChallengeBox placeId={place.id} placeName={place.name} questionCount={place._count.questions} />
+          <ChallengeBox placeId={place.id} placeName={place.name} questionCount={place.questionCount} />
           <section aria-labelledby="hoi-ai" className="glass p-4">
             <h2 id="hoi-ai" className="mb-3 flex items-center gap-2 text-lg font-extrabold text-brand-800">
               <Bot className="h-5 w-5 text-brand-600" /> Hỏi Trợ lý AI
@@ -207,7 +193,7 @@ export default async function PlacePage({
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((p) => (
-              <PlaceCard key={p.id} p={{ ...p, sceneCount: p._count.scenes }} />
+              <PlaceCard key={p.id} p={p} />
             ))}
           </div>
         </section>

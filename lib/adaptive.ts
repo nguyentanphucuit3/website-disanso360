@@ -1,6 +1,7 @@
 import "server-only";
 import type { Level } from "@prisma/client";
 import { db } from "./db";
+import { snapshot, staticMode } from "./static-data";
 import { needsFigure, shuffle } from "./utils";
 
 // Học tập thích ứng theo quy tắc: <50% Cơ bản · 50–79% Củng cố · ≥80% Nâng cao
@@ -47,10 +48,14 @@ export async function studentTier(studentId: string, placeId?: string | null) {
 
 /** Chọn câu hỏi trắc nghiệm cho "Thử thách khám phá" theo mức năng lực */
 export async function pickChallenge(placeId: string, tier: Tier, n = 5, excludeIds: string[] = []) {
-  const pool = await db.question.findMany({
-    where: { placeId, type: "MCQ", isActive: true, id: { notIn: excludeIds } },
-    select: { id: true, text: true, options: true, level: true, source: true },
-  });
+  const pool = staticMode()
+    ? snapshot.questions
+        .filter((q) => q.placeId === placeId && !excludeIds.includes(q.id))
+        .map(({ id, text, options, level, source }) => ({ id, text, options, level, source }))
+    : await db.question.findMany({
+        where: { placeId, type: "MCQ", isActive: true, id: { notIn: excludeIds } },
+        select: { id: true, text: true, options: true, level: true, source: true },
+      });
   const byLevel = new Map<Level, typeof pool>();
   // bỏ câu cần xem bảng/hình trong sách: học sinh không có trên web
   for (const q of shuffle(pool.filter((x) => !needsFigure(x.text)))) byLevel.set(q.level, [...(byLevel.get(q.level) ?? []), q]);

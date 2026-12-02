@@ -15,7 +15,7 @@ import {
   BookOpenCheck,
   Sparkles,
 } from "lucide-react";
-import { db } from "@/lib/db";
+import { listPlaces, siteStats } from "@/lib/public-data";
 import { Mascot } from "@/components/site/Mascot";
 import { PlaceCard } from "@/components/site/PlaceCard";
 
@@ -45,18 +45,8 @@ const STEPS = [
 ];
 
 export default async function HomePage() {
-  const [places, sceneCount, questionCount, knowledgeCount] = await Promise.all([
-    db.place.findMany({
-      where: { status: "PUBLISHED" },
-      orderBy: [{ featured: "desc" }, { order: "asc" }],
-      take: 6,
-      include: { _count: { select: { scenes: true } } },
-    }),
-    db.scene.count(),
-    db.question.count({ where: { isActive: true } }),
-    db.knowledgeChunk.count(),
-  ]);
-  const placeTotal = await db.place.count({ where: { status: "PUBLISHED" } });
+  const [all, { places: placeTotal, sceneCount, questionCount, knowledgeCount }] = await Promise.all([listPlaces(), siteStats()]);
+  const places = all.slice(0, 6);
 
   return (
     <div className="space-y-10">
@@ -116,11 +106,7 @@ export default async function HomePage() {
         </h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {places.map((p, i) => (
-            <PlaceCard
-              key={p.id}
-              priority={i < 3}
-              p={{ ...p, sceneCount: p._count.scenes }}
-            />
+            <PlaceCard key={p.id} priority={i < 3} p={p} />
           ))}
         </div>
         <div className="text-center">

@@ -4,6 +4,8 @@ import { GraduationCap, School, ShieldCheck } from "lucide-react";
 import { getSession } from "@/lib/auth";
 import { ROLE_HOME } from "@/lib/constants";
 import { LogoMark } from "@/components/site/Logo";
+import { StaticNotice } from "@/components/site/StaticNotice";
+import { staticMode } from "@/lib/static-data";
 import { LoginForm } from "./LoginForm";
 
 export const metadata: Metadata = {
@@ -41,7 +43,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <section className="glass p-7 sm:p-9">
         <h2 className="text-2xl font-extrabold text-brand-800">Đăng nhập</h2>
         <p className="mb-6 mt-1 text-sm text-brand-900/70">Tài khoản do thầy cô hoặc quản trị viên cấp.</p>
-        <LoginForm next={safeNext} />
+        {staticMode() ? <StaticNotice /> : <LoginForm next={safeNext} />}
         <p className="mt-6 text-xs text-brand-900/60">
           Quên mật khẩu? Em hãy báo thầy cô chủ nhiệm hoặc quản trị viên để được đặt lại.
         </p>

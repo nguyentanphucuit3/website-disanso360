@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { createSession, destroySession, getCurrentUser, hashPassword, verifyPassword } from "@/lib/auth";
 import { ROLE_HOME } from "@/lib/constants";
 import { audit } from "@/lib/activity";
+import { STATIC_NOTICE, staticMode } from "@/lib/static-data";
 
 export type FormState = { error?: string; ok?: string } | undefined;
 
@@ -16,6 +17,7 @@ const LoginSchema = z.object({
 });
 
 export async function login(_: FormState, formData: FormData): Promise<FormState> {
+  if (staticMode()) return { error: STATIC_NOTICE };
   const parsed = LoginSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const { username, password, next } = parsed.data;

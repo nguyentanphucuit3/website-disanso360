@@ -12,6 +12,11 @@ export function runtimeDbUrl(env: Env = process.env): string | undefined {
   return url ? forPrisma(url) : undefined;
 }
 
+/** Đã có chuỗi kết nối cơ sở dữ liệu chưa (chưa có → website chạy bản trưng bày bằng dữ liệu tĩnh) */
+export function hasDatabase(env: Env = process.env): boolean {
+  return !!runtimeDbUrl(env);
+}
+
 /** Chuỗi kết nối trực tiếp cho `prisma migrate` (không qua pooler chế độ giao dịch) */
 export function directDbUrl(env: Env = process.env): string | undefined {
   return env.DIRECT_URL || env.POSTGRES_URL_NON_POOLING || runtimeDbUrl(env);

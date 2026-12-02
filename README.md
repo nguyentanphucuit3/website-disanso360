@@ -103,11 +103,30 @@ Làm nhiệm vụ theo 4 bước, luyện *Thử thách* theo địa điểm, xe
 
 ---
 
-## 3. Đưa lên mạng (Vercel + Supabase)
+## 3. Đưa lên mạng (Vercel, rồi Supabase khi cần)
 
-Chỉ cần một tài khoản Vercel. Cơ sở dữ liệu Supabase và kho ảnh Vercel Blob đều tạo ngay trong Vercel, dùng gói miễn phí. Bản production đầu tiên tự tạo bảng và nạp dữ liệu mẫu; các lần sau chỉ cập nhật bảng khi có migration mới.
+Chỉ cần một tài khoản Vercel. Website chạy được theo hai giai đoạn:
 
-1. **Tạo dự án Vercel.** Vào <https://vercel.com/new>, *Import* kho GitHub `nguyentanphucuit3/website-disanso360` (lần đầu phải cho Vercel quyền đọc kho của tài khoản `nguyentanphucuit3`). Trước khi bấm *Deploy*, mở *Environment Variables* và thêm:
+| Giai đoạn | Chạy được | Cần gì |
+|---|---|---|
+| **Bản trưng bày** (chưa gắn cơ sở dữ liệu) | Trang chủ, khám phá, tham quan 360°, Trợ lý AI, thử thách tại từng địa điểm (không lưu kết quả) | Chỉ cần deploy |
+| **Bản đầy đủ** (đã gắn Supabase) | Thêm đăng nhập, nhiệm vụ, chấm bài, thống kê, phản hồi, khu quản trị | Supabase và Blob tạo ngay trong Vercel, gói miễn phí |
+
+### Bản trưng bày
+
+Vào <https://vercel.com/new>, *Import* kho GitHub `nguyentanphucuit3/website-disanso360` (lần đầu phải cho Vercel quyền đọc kho của tài khoản `nguyentanphucuit3`), rồi bấm *Deploy*. Không cần đặt biến nào.
+
+Khi chưa có cơ sở dữ liệu, website đọc dữ liệu tĩnh trong `lib/static-data/snapshot.json`, gồm địa điểm, cảnh 360°, ảnh, câu trắc nghiệm và tư liệu cho Trợ lý AI. Trang đăng nhập và phản hồi hiện thông báo "bản trưng bày". Sửa nội dung trên máy (khu quản trị) xong thì xuất lại tệp này, commit và đẩy lên:
+
+```powershell
+npm run data:static
+```
+
+### Bản đầy đủ (gắn Supabase)
+
+Bản production đầu tiên có cơ sở dữ liệu sẽ tự tạo bảng và nạp dữ liệu mẫu; các lần sau chỉ cập nhật bảng khi có migration mới.
+
+1. **Thêm biến môi trường.** Trong dự án Vercel, mở *Settings → Environment Variables* và thêm:
 
    | Biến | Giá trị |
    |---|---|
@@ -125,17 +144,15 @@ Chỉ cần một tài khoản Vercel. Cơ sở dữ liệu Supabase và kho ả
    node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
    ```
 
-   Bấm *Deploy*. Lần này **sẽ báo lỗi** `Chưa có chuỗi kết nối cơ sở dữ liệu` vì chưa có Supabase. Đó là bình thường.
-
-2. **Gắn Supabase.** Trong dự án: *Storage → Create Database → Supabase*, chọn **vùng Singapore** và gói *Free*, rồi gắn vào dự án (cả Production, Preview, Development). Vercel tự thêm `POSTGRES_PRISMA_URL`, `POSTGRES_URL_NON_POOLING` và vài biến khác; website tự dùng hai biến này.
+2. **Gắn Supabase.** *Storage → Create Database → Supabase*, chọn **vùng Singapore** và gói *Free*, rồi gắn vào dự án (cả Production, Preview, Development). Vercel tự thêm `POSTGRES_PRISMA_URL`, `POSTGRES_URL_NON_POOLING` và vài biến khác; website tự dùng hai biến này.
    Phải chọn Singapore vì máy chủ web cũng đặt ở Singapore (`"regions": ["sin1"]` trong `vercel.json`). Đặt khác vùng thì mỗi truy vấn chậm thêm hàng trăm mili giây.
 
 3. **Gắn Vercel Blob.** *Storage → Create Database → Blob*, rồi gắn vào dự án. Vercel tự thêm `BLOB_READ_WRITE_TOKEN`; ảnh tải lên ở khu quản trị được lưu ở đây (ổ đĩa của Vercel không giữ tệp lâu dài).
 
-4. **Deploy lại.** Vào *Deployments*, mở bản mới nhất, chọn *⋯ → Redeploy*. Trong nhật kí build có các dòng `[csdl]`: tạo bảng, rồi nạp 14 địa điểm, 24 cảnh 360°, 205 câu hỏi và 23 tài khoản mẫu (khoảng 1–2 phút).
+4. **Deploy lại.** Vào *Deployments*, mở bản mới nhất, chọn *⋯ → Redeploy*. Trong nhật kí build có các dòng `[csdl]`: tạo bảng, rồi nạp 14 địa điểm, 24 cảnh 360°, 205 câu hỏi và 23 tài khoản mẫu. Bước này mất vài phút vì máy build ở Mỹ còn cơ sở dữ liệu ở Singapore. Trong lúc đó đừng đẩy mã mới lên.
    Sau đó đăng nhập `admin` bằng `SEED_ADMIN_PASSWORD`, đổi tên trường ở *Quản trị → Lớp học*, và đổi mật khẩu ở trang *Tài khoản của tôi* (bấm vào tên mình). Nạp xong có thể xoá ba biến `SEED_*`.
 
-5. **Gắn tên miền.** *Settings → Domains*, thêm `disanso360.io.vn`, rồi tạo bản ghi DNS theo hướng dẫn của Vercel tại nhà cung cấp tên miền.
+5. **Gắn tên miền.** *Settings → Domains*, thêm `disanso360.io.vn`, rồi tạo bản ghi DNS theo hướng dẫn của Vercel tại nhà cung cấp tên miền. (Bước này làm được cả ở bản trưng bày.)
 
 Từ đó về sau, mỗi lần đẩy mã lên nhánh `main`, Vercel tự build và deploy.
 
@@ -149,7 +166,6 @@ Từ đó về sau, mỗi lần đẩy mã lên nhánh `main`, Vercel tự build
 
 | Thông báo trong nhật kí build | Cách xử lí |
 |---|---|
-| `Chưa có chuỗi kết nối cơ sở dữ liệu` | Chưa gắn Supabase vào dự án (bước 2) |
 | `Thiếu SESSION_SECRET` | Thêm biến này (bước 1), chuỗi dài ít nhất 16 kí tự |
 | `Cơ sở dữ liệu còn trống … thiếu SEED_…` | Thêm ba biến `SEED_*` rồi Redeploy |
 | `prepared statement "s0" already exists`, hoặc không kết nối được | Chuỗi Supabase tự sinh không hợp với Prisma. Trong Supabase bấm *Connect → ORMs → Prisma*, chép hai dòng `DATABASE_URL` và `DIRECT_URL` vào *Environment Variables* của Vercel (hai biến này được ưu tiên), rồi Redeploy |
@@ -174,6 +190,7 @@ Commit cả thư mục `prisma/migrations` rồi đẩy lên `main`. Khi build, 
 | `npm run db:local` | Chạy cơ sở dữ liệu cục bộ |
 | `npm run db:seed` | Nạp lại dữ liệu mẫu (chạy nhiều lần không bị trùng) |
 | `npm run db:migration -- ten` | Tạo migration sau khi sửa `prisma/schema.prisma` |
+| `npm run data:static` | Xuất dữ liệu tĩnh cho bản trưng bày (chưa gắn cơ sở dữ liệu) |
 | `npm run db:studio` | Xem và sửa dữ liệu trực tiếp trong trình duyệt |
 | `npm run media` | Xử lí lại ảnh gốc trong `tu-lieu/` thành ảnh web trong `public/media/` |
 | `npm run build` | Kiểm tra bản dựng như khi đưa lên Vercel |
@@ -193,6 +210,7 @@ app/actions/         Xử lí biểu mẫu phía máy chủ (đăng nhập, nhi�
 app/api/             Trợ lý AI, ghi nhận hoạt động, tải ảnh, xuất Excel, sao lưu
 components/          Giao diện: trình xem 360°, biểu đồ, biểu mẫu
 lib/                 Xác thực, AI tra cứu, xếp mức học tập, thống kê
+lib/static-data/     Dữ liệu tĩnh cho bản trưng bày (npm run data:static)
 prisma/              Cấu trúc dữ liệu, dữ liệu mẫu (câu hỏi, tri thức trích từ sách GDĐP)
 public/media/        Ảnh 360° và ảnh tư liệu đã tối ưu cho web
 tu-lieu/             Tư liệu gốc của nhóm (không đưa lên git)

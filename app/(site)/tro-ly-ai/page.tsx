@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BookOpenCheck, Landmark, Map, Users, ShieldCheck, Search } from "lucide-react";
-import { db } from "@/lib/db";
+import { siteStats } from "@/lib/public-data";
 import { ChatPanel } from "@/components/ai/ChatPanel";
 import { RobotSvg } from "@/components/ai/RobotSvg";
 
@@ -17,7 +17,7 @@ const TOPICS = [
 ];
 
 export default async function AssistantPage() {
-  const [docs, places] = await Promise.all([db.knowledgeChunk.count(), db.place.count({ where: { status: "PUBLISHED" } })]);
+  const { knowledgeCount: docs, places } = await siteStats();
   return (
     <div className="space-y-6">
       <header className="glass-blue px-5 py-7 sm:px-10">

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageSquareHeart, ClipboardCheck } from "lucide-react";
 import { getSession } from "@/lib/auth";
+import { StaticNotice } from "@/components/site/StaticNotice";
+import { staticMode } from "@/lib/static-data";
 import { FeedbackForm } from "./FeedbackForm";
 
 export const metadata: Metadata = {
@@ -21,7 +23,13 @@ export default async function FeedbackPage() {
           Mọi ý kiến của em giúp nhóm hoàn thiện website. Em có thể báo lỗi, góp ý giao diện, nội dung, hoặc đề xuất thêm địa điểm di sản
           ở Quảng Ngãi.
         </p>
-        <FeedbackForm />
+        {staticMode() ? (
+          <StaticNotice>
+            <p>Bản trưng bày chưa nhận phản hồi qua website. Em hãy báo trực tiếp cho nhóm tác giả nhé.</p>
+          </StaticNotice>
+        ) : (
+          <FeedbackForm />
+        )}
       </section>
       <aside className="glass-blue p-6">
         <div className="relative space-y-3">

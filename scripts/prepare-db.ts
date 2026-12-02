@@ -25,9 +25,9 @@ async function main() {
   const url = runtimeDbUrl();
   const direct = directDbUrl();
   if (!url || !direct)
-    fail(
-      "Chưa có chuỗi kết nối cơ sở dữ liệu. Vào tab Storage của dự án Vercel, tạo Supabase và gắn vào dự án, " +
-        "rồi bấm Redeploy. (Lần deploy đầu tiên báo lỗi này là bình thường.)",
+    return log(
+      "Chưa gắn cơ sở dữ liệu: website chạy bản trưng bày bằng dữ liệu tĩnh (lib/static-data/snapshot.json). " +
+        "Khi cần đăng nhập, giao bài, quản trị: gắn Supabase ở tab Storage rồi Redeploy.",
     );
   const session = process.env.SESSION_SECRET;
   if (!session || session.length < 16) fail("Thiếu SESSION_SECRET (chuỗi ngẫu nhiên, ít nhất 16 kí tự) trong Settings → Environment Variables.");

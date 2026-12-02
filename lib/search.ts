@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "./db";
+import { staticMode, staticSearchSources } from "./static-data";
 import { terms, termWeight, splitSentences, lower } from "./text";
 
 // Bộ máy tìm kiếm BM25 trên kho tư liệu di sản (chạy trong máy chủ, không cần dịch vụ AI trả phí).
@@ -38,7 +39,7 @@ export function invalidateSearchIndex() {
 }
 
 async function loadDocs(): Promise<Doc[]> {
-  const [chunks, places, hotspots, topics] = await Promise.all([
+  const [chunks, places, hotspots, topics] = staticMode() ? staticSearchSources() : await Promise.all([
     db.knowledgeChunk.findMany({ include: { place: { select: { slug: true, name: true } } } }),
     db.place.findMany({ where: { status: "PUBLISHED" } }),
     db.hotspot.findMany({

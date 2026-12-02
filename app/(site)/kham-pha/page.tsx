@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Search, Map as MapIcon, Orbit } from "lucide-react";
-import { db } from "@/lib/db";
+import { listPlaces } from "@/lib/public-data";
 import { PLACE_KINDS, SUBJECTS } from "@/lib/constants";
 import { normalize } from "@/lib/text";
 import { cn } from "@/lib/utils";
@@ -41,11 +41,7 @@ function Chip({ href, active, children }: { href: string; active: boolean; child
 
 export default async function ExplorePage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
-  const all = await db.place.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: [{ featured: "desc" }, { order: "asc" }],
-    include: { _count: { select: { scenes: true } } },
-  });
+  const all = await listPlaces();
   const grade = Number(sp.lop) || null;
   const q = sp.q ? normalize(sp.q) : "";
   const places = all.filter(
@@ -53,7 +49,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       (!sp.mon || p.subjects.includes(sp.mon)) &&
       (!grade || p.grades.includes(grade)) &&
       (!sp.loai || p.kind === sp.loai) &&
-      (!sp.anh360 || p._count.scenes > 0) &&
+      (!sp.anh360 || p.sceneCount > 0) &&
       (!q || normalize(`${p.name} ${p.area ?? ""} ${p.summary}`).includes(q)),
   );
   const kinds = [...new Set(all.map((p) => p.kind))];
@@ -68,7 +64,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           </h1>
           <p className="mt-2 max-w-2xl text-white/90">
             Chọn một địa điểm để tham quan không gian 360°, nghe thuyết minh, xem hiện vật và làm thử thách tri thức. Có{" "}
-            <strong>{all.length}</strong> địa điểm, trong đó <strong>{all.filter((p) => p._count.scenes).length}</strong> địa điểm đã có
+            <strong>{all.length}</strong> địa điểm, trong đó <strong>{all.filter((p) => p.sceneCount).length}</strong> địa điểm đã có
             ảnh 360°.
           </p>
         </div>
@@ -140,7 +136,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
         {places.length ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {places.map((p, i) => (
-              <PlaceCard key={p.id} priority={i < 3} p={{ ...p, sceneCount: p._count.scenes }} />
+              <PlaceCard key={p.id} priority={i < 3} p={p} />
             ))}
           </div>
         ) : (
@@ -157,7 +153,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           <PlacesMapLazy
             places={places
               .filter((p) => p.lat !== null && p.lng !== null)
-              .map((p) => ({ slug: p.slug, name: p.name, area: p.area ?? "", lat: p.lat!, lng: p.lng!, has360: p._count.scenes > 0 }))}
+              .map((p) => ({ slug: p.slug, name: p.name, area: p.area ?? "", lat: p.lat!, lng: p.lng!, has360: p.sceneCount > 0 }))}
           />
         </div>
         <p className="text-sm text-brand-900/70">Ghim vàng: đã có ảnh 360°. Ghim xanh: đang cập nhật. Vị trí trên bản đồ là gần đúng.</p>
