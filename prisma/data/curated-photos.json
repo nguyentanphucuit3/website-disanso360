@@ -1,0 +1,898 @@
+[
+  {
+    "id": "bao-tang-hien-vat-016",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVt8yNH7eBtsE3dL75yUhiK0faB8P6cOTA.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "tuong-tu-si-champa-phu-hung-bao-vat-quoc-gia",
+    "title": "Tượng tu sĩ Champa Phú Hưng – Bảo vật quốc gia",
+    "caption": "Pho tượng đá tạc một vị tu sĩ ngồi xếp bằng, phía sau là vòm trang trí hình lá, được công nhận là Bảo vật quốc gia. Nhãn ghi niên đại thế kỷ IX – X, cho thấy tài năng điêu khắc của người Champa xưa.",
+    "quality": 5,
+    "theme": "champa"
+  },
+  {
+    "id": "bao-tang-hien-vat-031",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtExw42a8cHT9hKK1j6jMmKDZDkeaiZIu.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "binh-hoa-va-vet-gom-my-thien",
+    "title": "Bình hoa và vẹt gốm Mỹ Thiện",
+    "caption": "Ba chiếc bình hoa men nâu, vàng đắp nổi hoa lá, rồng và một vật trang trí hình con vẹt. Tất cả được sản xuất tại lò gốm Mỹ Thiện (thị trấn Châu Ổ, huyện Bình Sơn), niên đại khoảng cuối thế kỷ XIX, đầu thế kỷ XX.",
+    "quality": 5,
+    "theme": "khac"
+  },
+  {
+    "id": "bao-tang-hien-vat-043",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtKemV2NGEdn86XNPMY9g8nbvUK9m7uEK.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "ghe-cua-dan-toc-ba-na",
+    "title": "Ghè của dân tộc Ba Na",
+    "caption": "Chiếc ghè men nâu đắp nổi đầu sư tử, các núm tròn và hình rồng, trên miệng cắm những cần hút bằng tre. Ghè là loại chum dùng để ủ rượu cần trong các dịp lễ hội của đồng bào dân tộc.",
+    "quality": 5,
+    "theme": "dan-toc"
+  },
+  {
+    "id": "bao-tang-hien-vat-059",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVto9VsnK5poL3uhyOynSfDx7FjvyAqp84.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "da-trang-tri-chop-thap-cham",
+    "title": "Đá trang trí chóp tháp Chăm",
+    "caption": "Khối đá hình chuông có nhiều múi khía, từng dùng để trang trí phần chóp của tháp Chăm. Hiện vật được phát hiện tại sông Trà Câu (thôn Thủy Triều, xã Phổ Văn, huyện Đức Phổ).",
+    "quality": 5,
+    "theme": "champa"
+  },
+  {
+    "id": "bao-tang-hien-vat-060",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtoUomwbw9YwnHjd6ANBLJPRX5lC7mSOG.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "bia-ky-cham-thap-chanh-lo",
+    "title": "Bia ký Chăm tháp Chánh Lộ",
+    "caption": "Khối đá lớn có khắc chữ Chăm cổ trên một mặt, thuộc tháp Chánh Lộ (thành phố Quảng Ngãi), niên đại thế kỷ XI. Bia ký là nguồn tư liệu quý giúp các nhà nghiên cứu tìm hiểu lịch sử Champa.",
+    "quality": 5,
+    "theme": "champa"
+  },
+  {
+    "id": "bao-tang-hien-vat-062",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtpFQj3EI8FJk8A93PQqRIpuOMZR5axpg.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "tieu-pham-phat-giao-o-nui-choi",
+    "title": "Tiểu phẩm Phật giáo ở Núi Chồi",
+    "caption": "Những tấm nhỏ in nổi hình tượng Phật được xếp thành hình tam giác trong tủ kính. Chúng được khai quật tại lò nung ở Núi Chồi (xã Tịnh Châu, thành phố Quảng Ngãi) năm 1998, niên đại thế kỷ VII.",
+    "quality": 5,
+    "theme": "champa"
+  },
+  {
+    "id": "bao-tang-hien-vat-063",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtpWoN2ME7EWN5TuQSDloBGFN17xDtHuq.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "than-va-dau-tuong-vishnu-o-thap-go-pho",
+    "title": "Thân và đầu tượng Vishnu ở tháp Gò Phố",
+    "caption": "Nhóm hiện vật Chăm bằng đá gồm thân tượng Vishnu, đầu tượng Vishnu, một đầu tượng khác và bàn tay cầm hoa cúc. Theo nhãn tiếng Việt, các hiện vật được khai quật tại tháp Gò Phố (xã Tịnh Thiện, thành phố Quảng Ngãi) năm 1991, niên đại thế kỷ IX – XI.",
+    "quality": 5,
+    "theme": "champa"
+  },
+  {
+    "id": "bao-tang-hien-vat-072",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVttehplScxV4Ibo2bRr5iSqaz2n3LvrNo.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "do-trang-suc-da-quy-thuy-tinh-o-go-que",
+    "title": "Đồ trang sức đá quý, thủy tinh ở Gò Quê",
+    "caption": "Chuỗi hạt bằng đá mã não, đá nephrit và các loại khuyên tai hình vành khăn, ba mấu, bốn mấu bằng đá nephrit, thủy tinh. Hiện vật tìm thấy ở Gò Quê (xã Bình Đông, huyện Bình Sơn), niên đại sơ kỳ sắt, khoảng 2.000 năm cách ngày nay.",
+    "quality": 5,
+    "theme": "sa-huynh"
+  },
+  {
+    "id": "bao-tang-hien-vat-086",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVu04iCT24vrQ9cyac5PWLYOi0tWwzzpnk.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "tuong-go-dan-gian-mien-tay-quang-ngai",
+    "title": "Tượng gỗ dân gian miền Tây Quảng Ngãi",
+    "caption": "Những bức tượng gỗ đẽo mộc mạc: một người ôm vật trước ngực, một người ngồi chống tay lên má. Đây là sưu tập tượng gỗ dân gian của các dân tộc thiểu số tại chỗ phía Tây Quảng Ngãi.",
+    "quality": 5,
+    "theme": "dan-toc"
+  },
+  {
+    "id": "bao-tang-hien-vat-114",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVyOH9ujapzoy44F3E9Y6vdmoGwkoysw3E.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "suu-tap-do-da-do-dong-lung-leng",
+    "title": "Sưu tập đồ đá, đồ đồng Lung Leng",
+    "caption": "Bộ sưu tập gồm cuốc đá, bôn răng trâu, rìu đá, khuôn đúc rìu đồng, công cụ đập vỏ cây và lưỡi rìu đồng. Các hiện vật được phát hiện ở khu vực Lung Leng (xã Sa Bình) và thuộc bộ sưu tập của một nhà sưu tập tư nhân.",
+    "quality": 5,
+    "theme": "sa-huynh"
+  },
+  {
+    "id": "bao-tang-hien-vat-136",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVyZgjYANHOVZBOq4u5bVAZxBkAVNXMGpc.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "gom-chu-dau-the-ky-15-18",
+    "title": "Gốm Chu Đậu thế kỷ 15 – 18",
+    "caption": "Những chiếc đĩa gốm men trắng vẽ lam và vẽ nhiều màu với hình thú, chim và hoa lá. Bộ sưu tập là hiện vật của các nhà sưu tập tư nhân ở Quảng Ngãi, được trưng bày tại bảo tàng.",
+    "quality": 5,
+    "theme": "khac"
+  },
+  {
+    "id": "bao-tang-001",
+    "src": "bao tang QN/20261119_142822.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "ban-do-khoi-nghia-thang-8-1945-o-quang-ngai",
+    "title": "Bản đồ khởi nghĩa tháng 8/1945 ở Quảng Ngãi",
+    "caption": "Bản đồ “Khởi nghĩa giành chính quyền trong Cách mạng tháng 8/1945 ở Quảng Ngãi” thể hiện các địa điểm trong tỉnh gắn với cuộc khởi nghĩa. Bên cạnh là ảnh tư liệu và tủ kính trưng bày văn bản của thời kỳ này.",
+    "quality": 4,
+    "theme": "chong-phap"
+  },
+  {
+    "id": "bao-tang-004",
+    "src": "bao tang QN/ban dô Tang 2 QN.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "du-kich-ba-to-tang-cuong-nam-trung-bo",
+    "title": "Du kích Ba Tơ tăng cường Nam Trung Bộ",
+    "caption": "Bản đồ các tỉnh Nam Trung Bộ được du kích Ba Tơ tăng cường làm nòng cốt tổ chức, xây dựng lực lượng vũ trang từ cuối tháng 8/1945. Phần chú thích nhắc đến Huế, Bình Định, Phú Yên, Khánh Hòa và Buôn Ma Thuột, mỗi nơi được tăng cường 1 trung đội.",
+    "quality": 4,
+    "theme": "chong-phap"
+  },
+  {
+    "id": "bao-tang-006",
+    "src": "bao tang QN/hv tang 2 QN.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "quang-ngai-khang-chien-chong-phap-1945-1954",
+    "title": "Quảng Ngãi kháng chiến chống Pháp (1945 – 1954)",
+    "caption": "Khu trưng bày ảnh tư liệu về cuộc kháng chiến chống thực dân Pháp ở Quảng Ngãi giai đoạn 1945 – 1954. Trong tủ kính có lá cờ đỏ sao vàng, hai thanh vũ khí bằng kim loại và hai chiếc bình gốm.",
+    "quality": 4,
+    "theme": "chong-phap"
+  },
+  {
+    "id": "bao-tang-hien-vat-025",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtCSpy6RbsSLzmuw483inWbTIdnLf9Qwa.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "mo-hinh-nha-san-cua-nguoi-ca-dong",
+    "title": "Mô hình nhà sàn của người Ca Dong",
+    "caption": "Mô hình ngôi nhà sàn mái tranh dài, dựng trên nhiều cột gỗ, có hiên sàn phía trước. Đây là kiểu nhà truyền thống của người Ca Dong.",
+    "quality": 4,
+    "theme": "dan-toc"
+  },
+  {
+    "id": "bao-tang-hien-vat-026",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtCn0KQQSbBcBgAT5kIOh8wQhCrB5rO4W.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "mo-hinh-trang-phuc-truyen-thong-dan-toc-thieu-so",
+    "title": "Mô hình trang phục truyền thống dân tộc thiểu số",
+    "caption": "Hai mô hình nam và nữ mặc trang phục truyền thống: áo, váy dệt sọc nhiều màu, khăn đỏ quấn đầu, chuỗi hạt và tấm choàng có tua. Phía sau là bức tranh vẽ cảnh bắt cá trên suối.",
+    "quality": 4,
+    "theme": "dan-toc"
+  },
+  {
+    "id": "bao-tang-hien-vat-030",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtEdSF94FrtDR3NaDH9SicI8WzdHs466K.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "bo-do-an-trau-cua-nguoi-viet-kinh",
+    "title": "Bộ đồ ăn trầu của người Việt (Kinh)",
+    "caption": "Các hiện vật gắn với tục ăn trầu của người Việt (Kinh) ở Quảng Ngãi: cơi đựng trầu, ống ngoáy trầu, ống nhổ nước trầu và bình vôi.",
+    "quality": 4,
+    "theme": "dan-toc"
+  },
+  {
+    "id": "bao-tang-hien-vat-038",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtIGJVxMnYuOFr5WDbaSBXmChax7lGZLE.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "mo-hinh-nha-la-mai-cua-nguoi-kinh",
+    "title": "Mô hình nhà lá mái của người Kinh",
+    "caption": "Mô hình ngôi nhà lá mái truyền thống của dân tộc Kinh ở Quảng Ngãi, mái lợp tranh dày, có hàng hiên và nhiều cửa gỗ phía trước.",
+    "quality": 4,
+    "theme": "dan-toc"
+  },
+  {
+    "id": "bao-tang-hien-vat-040",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtIq1BeDlbrm61ob8AFGBxZq7N4vj3h56.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "che-go-ep-mia-trong-nghe-lam-duong",
+    "title": "Che gỗ ép mía trong nghề làm đường",
+    "caption": "Bộ che gỗ với ba trục lớn dùng để ép mía trong nghề làm đường truyền thống. Bảng trích Quảng Ngãi tỉnh chí (xuất bản năm 1933) viết rằng nghề làm đường tỉnh Quảng Ngãi “lắm công phu”, với các loại đường cát thường, đường bông, đường phèn, đường phổi, đường bát, đường hạ.",
+    "quality": 4,
+    "theme": "khac"
+  },
+  {
+    "id": "bao-tang-hien-vat-058",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtnjV432l78qPFEi5RYuYOKe3QHmSR732.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "ghe-cua-dan-toc-gia-rai-va-xo-dang",
+    "title": "Ghè của dân tộc Gia Rai và Xơ Đăng",
+    "caption": "Hai chiếc ghè đặt cạnh nhau: chiếc men nâu của dân tộc Gia Rai và chiếc men xanh lục, đắp nổi hoa văn của dân tộc Xơ Đăng. Ghè được trưng bày trên bục phủ tấm vải hoa văn thổ cẩm nhiều màu.",
+    "quality": 4,
+    "theme": "dan-toc"
+  },
+  {
+    "id": "bao-tang-hien-vat-061",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtouAFispJhaCbTRWxxMnetsEKWLqXFoG.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "dau-ngoi-trang-tri-mat-he-cua-nguoi-cham",
+    "title": "Đầu ngói trang trí mặt hề của người Chăm",
+    "caption": "Đầu ngói đất nung trang trí hình mặt hề, cùng chóp trang trí, ngói ống và đinh ngói của người Chăm. Hiện vật được phát hiện tại Cổ Lũy – Phú Thọ (xã Nghĩa Phú, thành phố Quảng Ngãi), niên đại thế kỷ VII – VIII.",
+    "quality": 4,
+    "theme": "champa"
+  },
+  {
+    "id": "bao-tang-hien-vat-065",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtqAzMOYPXrXzUdNtSxAdIccWSGXbF0U4.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "tuong-bo-than-nandin-va-cac-hien-vat-cham",
+    "title": "Tượng bò thần Nandin và các hiện vật Chăm",
+    "caption": "Tượng bò thần Nandin bằng đá nằm phủ phục, xung quanh là đầu tượng, thân tượng và bộ bàn nghiền – chày nghiền bằng đá. Trong văn hóa Champa, bò Nandin là vật cưỡi của thần Shiva; nhãn phía dưới cho biết đầu tượng Chăm được phát hiện tại xã Bình Chương, huyện Bình Sơn.",
+    "quality": 4,
+    "theme": "champa"
+  },
+  {
+    "id": "bao-tang-hien-vat-069",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtsF5p2s7ypJid955YIAAttF1AEtX5BU8.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "vo-gom-cham-dung-tro-cot",
+    "title": "Vò gốm Chăm đựng tro cốt",
+    "caption": "Chiếc vò gốm có nắp và các quai nhỏ quanh vai, được người Chăm dùng để đựng tro cốt người chết. Vò được phát hiện tại Bình An Nội (xã Bình Chánh, huyện Bình Sơn, tỉnh Quảng Ngãi).",
+    "quality": 4,
+    "theme": "champa"
+  },
+  {
+    "id": "bao-tang-hien-vat-073",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtut8YJh5TziR0PFBzyVgmomzNhxfwVzU.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "mo-noi-suoi-chinh-tren-dao-ly-son",
+    "title": "Mộ nồi Suối Chình trên đảo Lý Sơn",
+    "caption": "Mộ nồi bằng gốm gồm hai chiếc nồi lớn úp miệng vào nhau, tìm thấy ở Suối Chình (xã An Hải, huyện đảo Lý Sơn). Niên đại sơ kỳ sắt, khoảng 2.000 năm cách ngày nay, cho thấy tục chôn người chết trong đồ gốm của cư dân cổ.",
+    "quality": 4,
+    "theme": "sa-huynh"
+  },
+  {
+    "id": "bao-tang-hien-vat-080",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtxf96Nf0AJXvk5aePxODDpNoEeQwZj4C.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "cong-cu-lao-dong-bang-da-o-long-thanh",
+    "title": "Công cụ lao động bằng đá ở Long Thạnh",
+    "caption": "Cuốc đá, rìu tay, bàn nghiền – chày nghiền, bàn mài, hòn kê và chì sống graphite tìm thấy ở Long Thạnh (xã Phổ Thạnh, huyện Đức Phổ). Chất liệu đá và đất nung, niên đại sơ kỳ đồng thau, khoảng trên 3.000 năm cách ngày nay.",
+    "quality": 4,
+    "theme": "sa-huynh"
+  },
+  {
+    "id": "bao-tang-hien-vat-082",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtyOcUeyMXyZL6kH1pnRK4HEOU37NHqgy.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "suu-tap-do-gom-long-thanh",
+    "title": "Sưu tập đồ gốm Long Thạnh",
+    "caption": "Những chiếc bát, nồi gốm nhỏ, con lăn in hoa văn, con dấu đất nung và chì lưới bằng gốm được xếp trên các bậc trưng bày. Hiện vật tìm thấy ở Long Thạnh (xã Phổ Thạnh, huyện Đức Phổ), niên đại sơ kỳ đồng thau, khoảng trên 3.000 năm cách ngày nay.",
+    "quality": 4,
+    "theme": "sa-huynh"
+  },
+  {
+    "id": "bao-tang-hien-vat-084",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtzPfh27YQfAKePObGhaaUd8dcTHFdfAO.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "goc-trung-bay-van-hoa-sa-huynh",
+    "title": "Góc trưng bày Văn hóa Sa Huỳnh",
+    "caption": "Bảng giới thiệu cho biết Quảng Ngãi là nơi đầu tiên phát hiện (1909) di tích văn hóa Sa Huỳnh tại cồn cát ven biển vùng Sa Huỳnh, huyện Đức Phổ. Các di tích tiêu biểu như Long Thạnh, Phú Khương, Thanh Đức, Bình Châu, Gò Quê, Xóm Ốc, Suối Chình có niên đại khoảng từ 3000 – 2000 năm cách ngày nay; bên cạnh là bản đồ di tích khảo cổ của tỉnh.",
+    "quality": 4,
+    "theme": "sa-huynh"
+  },
+  {
+    "id": "bao-tang-hien-vat-090",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVu1olbGC59iYGPFSOswgdvaHSg3WGqPEO.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "trang-phuc-dan-toc-xo-dang-va-ba-na",
+    "title": "Trang phục dân tộc Xơ Đăng và Ba Na",
+    "caption": "Áo, váy và khố dệt thổ cẩm của dân tộc Xơ Đăng và dân tộc Ba Na, với những đường sọc đỏ, cam trên nền vải chàm sẫm. Các bộ trang phục được treo trên giá để người xem thấy rõ hoa văn.",
+    "quality": 4,
+    "theme": "dan-toc"
+  },
+  {
+    "id": "bao-tang-hien-vat-092",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVu3GjZHHKKqkJ28MrAr70sFzL5A1yR8bY.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "bao-tang-tong-hop-tinh-quang-ngai",
+    "title": "Bảo tàng Tổng hợp tỉnh Quảng Ngãi",
+    "caption": "Mặt tiền Bảo tàng Tổng hợp tỉnh Quảng Ngãi với lối bậc thang lớn, cờ Tổ quốc và cờ hoa nhiều màu. Đây là nơi lưu giữ, trưng bày nhiều hiện vật về lịch sử và văn hóa của tỉnh.",
+    "quality": 4,
+    "theme": "khac"
+  },
+  {
+    "id": "bao-tang-hien-vat-123",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVyT8IAoMKCVIFtCVnlqdNbKdoJEOhIowC.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "den-gom-chan-cao-thoi-dong-thau",
+    "title": "Đèn gốm chân cao thời đồng thau",
+    "caption": "Chiếc đèn gốm có thân cao gồm nhiều tầng đĩa, bên cạnh là các mảnh gốm nhỏ. Nhãn ghi niên đại sơ kỳ đồng thau, khoảng 3.000 năm cách ngày nay, phát hiện ở xã Tây Trà Bồng.",
+    "quality": 4,
+    "theme": "sa-huynh"
+  },
+  {
+    "id": "bao-tang-hien-vat-127",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVyUvzo15aEfi8Ap2klF8XtWUdLJimH2Jc.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "tuong-than-khi-hanuman",
+    "title": "Tượng thần khỉ Hanuman",
+    "caption": "Tượng thần khỉ Hanuman bằng đá sa thạch, niên đại thế kỷ XI – XII, thuộc văn hóa Chăm Pa. Theo nhãn, tượng được tìm thấy ở vùng biển thuộc xã Vạn Tường, tỉnh Quảng Ngãi.",
+    "quality": 4,
+    "theme": "champa"
+  },
+  {
+    "id": "bao-tang-hien-vat-134",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVyYJfeqzQ8Kd1I5LcUSUfqsFpSfDqcpAO.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "trong-dong-bau-lat",
+    "title": "Trống đồng Bầu Lát",
+    "caption": "Chiếc trống đồng có quai hai bên, bề mặt phủ lớp gỉ xanh theo thời gian. Nhãn ghi niên đại thế kỷ III – I trước Công nguyên, nơi phát hiện thuộc phường Trương Quang Trọng.",
+    "quality": 4,
+    "theme": "sa-huynh"
+  },
+  {
+    "id": "bao-tang-hien-vat-145",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVzAHX3QHwYdRl9VejUo2QbSZmCvUXBDEm.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "binh-gom-van-ninh-ve-lam",
+    "title": "Bình gốm Vạn Ninh vẽ lam",
+    "caption": "Những chiếc bình gốm men trắng vẽ lam với hình cây tùng, con hươu và chim hạc. Đây là hiện vật của nhà sưu tập tư nhân ở Quảng Ngãi, trưng bày tại bảo tàng.",
+    "quality": 4,
+    "theme": "khac"
+  },
+  {
+    "id": "bao-tang-003",
+    "src": "bao tang QN/20261119_143026.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "loi-bac-ho-ve-hiep-dinh-gio-ne-vo",
+    "title": "Lời Bác Hồ về Hiệp định Giơ-ne-vơ",
+    "caption": "Khung trích lời Chủ tịch Hồ Chí Minh: sau Hiệp định Giơ-ne-vơ, đế quốc Mỹ và tay sai đã phá hoại hiệp định, chia cắt nước ta, gây ra cuộc chiến tranh tàn khốc ở miền Nam. Xung quanh là ảnh tư liệu và tủ kính trưng bày tài liệu.",
+    "quality": 3,
+    "theme": "chong-my"
+  },
+  {
+    "id": "bao-tang-005",
+    "src": "bao tang QN/hinh anh chong My bt QN.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "quang-ngai-khang-chien-chong-my-1954-1960",
+    "title": "Quảng Ngãi kháng chiến chống Mỹ (1954 – 1960)",
+    "caption": "Khu trưng bày ảnh tư liệu về giai đoạn đầu cuộc kháng chiến chống Mỹ ở Quảng Ngãi, từ năm 1954 đến 1960. Phía dưới là tủ kính trưng bày hiện vật của thời kỳ này.",
+    "quality": 3,
+    "theme": "chong-my"
+  },
+  {
+    "id": "bao-tang-hien-vat-010",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVt6A3Ca7uWIpI5lizitDq101YIl7XVwsC.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "mo-hinh-thuyen-buom-bang-go",
+    "title": "Mô hình thuyền buồm bằng gỗ",
+    "caption": "Ba mô hình thuyền buồm bằng gỗ với cánh buồm vải trắng và hình người lái thuyền, đặt trên bục vẽ sóng biển xanh. Hiện vật gợi nhớ những chuyến đi biển, buôn bán bằng thuyền buồm của cư dân ven biển xưa.",
+    "quality": 3,
+    "theme": "khac"
+  },
+  {
+    "id": "bao-tang-hien-vat-014",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVt8AcjHhVeZvpFwbKixPpZxWfN1Shzfge.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "nhan-vat-tieu-bieu-phong-trao-yeu-nuoc-chong-phap",
+    "title": "Nhân vật tiêu biểu phong trào yêu nước chống Pháp",
+    "caption": "Bảng ghi tên 11 nhân vật tiêu biểu của phong trào yêu nước chống Pháp ở Quảng Ngãi trước khi có Đảng, như Lê Trung Đình, Nguyễn Bá Loan, Trần Kỳ Phong, Võ Thị Đệ. Bên cạnh là tranh vẽ nghĩa quân và ảnh tư liệu.",
+    "quality": 3,
+    "theme": "chong-phap"
+  },
+  {
+    "id": "bao-tang-hien-vat-020",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtAm4uKNRw2dvuxQ8eokH6yNegzRBX95U.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "goc-trung-bay-van-hoa-dan-toc-hre",
+    "title": "Góc trưng bày Văn hóa dân tộc Hrê",
+    "caption": "Khu trưng bày giới thiệu văn hóa dân tộc Hrê với ảnh tư liệu về nghề dệt vải trên khung cửi và những ngôi nhà sàn trong làng. Phía dưới là tủ kính đặt mô hình nhà sàn mái tranh.",
+    "quality": 3,
+    "theme": "dan-toc"
+  },
+  {
+    "id": "bao-tang-hien-vat-023",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVtBrWYiz6Bz8K0Mz9eQZyKAn1V7AsbEps.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "goc-trung-bay-van-hoa-dan-toc-cor",
+    "title": "Góc trưng bày Văn hóa dân tộc Cor",
+    "caption": "Theo bảng giới thiệu, người Cor cư trú chủ yếu ở vùng Trà Bồng, Tây Trà (Quảng Ngãi) và Trà My (Quảng Nam); đơn vị cư trú là làng (plây). Văn hóa tinh thần tiêu biểu của người Cor có lễ hội ăn trâu, hát múa Cà đáo; bên cạnh là ảnh tư liệu về lễ hội.",
+    "quality": 3,
+    "theme": "dan-toc"
+  },
+  {
+    "id": "bao-tang-hien-vat-108",
+    "src": "bao tang QN/cac hien vat bao tang tinh QNgai/2aOboREVyJWGRIXcp9cFSsORPII69G1yRHP6lryS.jpg",
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "name": "bao-vat-quoc-gia-binh-gom-dat-nung-long-thanh",
+    "title": "Bảo vật quốc gia: bình gốm đất nung Long Thạnh",
+    "caption": "Bảng ảnh giới thiệu bộ sưu tập bình gốm đất nung Long Thạnh – Bảo vật quốc gia, gồm những chiếc bình miệng loe tô màu đỏ. Nhãn ghi niên đại sơ kỳ đồng thau, khoảng trên 3.000 năm cách ngày nay, nơi phát hiện là Long Thạnh (phường Sa Huỳnh).",
+    "quality": 3,
+    "theme": "sa-huynh"
+  },
+  {
+    "id": "pham-van-dong-006",
+    "src": "PVD/1WUpukwP5DyhZjuZwVDjtS8tQzcdcJfG4aifeESCXIhml1sou7Rdo7b5DRKiLbGEkkf.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "bac-tin-phieu-in-tai-son-ha-nam-1946",
+    "title": "Bạc tín phiếu in tại Sơn Hà năm 1946",
+    "caption": "Những tờ bạc tín phiếu do xưởng in ở huyện Sơn Hà (Quảng Ngãi) phát hành năm 1946, có in hình Chủ tịch Hồ Chí Minh và chữ ký của đồng chí Phạm Văn Đồng. Hiện vật cho thấy ngay trên đất Quảng Ngãi từng có xưởng in tiền.",
+    "quality": 5
+  },
+  {
+    "id": "pham-van-dong-012",
+    "src": "PVD/1WUpukwP5DyhZjuZwVDjtSBoCGj0av2siFmBTQsKkokCQag49Ah0uJeqBnJumK7NVZA.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "xe-volga-thu-tuong-pham-van-dong-tung-su-dung",
+    "title": "Xe Volga Thủ tướng Phạm Văn Đồng từng sử dụng",
+    "caption": "Chiếc xe Volga màu đen được đặt trong một nhà trưng bày mái ngói, cột đỏ. Biển bên cạnh ghi: “Xe Volga Thủ tướng Phạm Văn Đồng sử dụng lúc đương nhiệm”.",
+    "quality": 5
+  },
+  {
+    "id": "pham-van-dong-038",
+    "src": "PVD/1WUpukwP5DynJAEHJdh4RMA8emLnC73WstzJzHPC2vSUTr5B8aJ2SL5c2QZ424J0B06.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "khuon-duc-luu-dan-xuong-quan-gioi-tu-nhai",
+    "title": "Khuôn đúc lựu đạn xưởng Quân giới Từ Nhại",
+    "caption": "Khuôn đúc của xưởng Quân giới Từ Nhại (Sơn Tịnh, Quảng Ngãi), dùng để đúc lựu đạn cầu cho lực lượng vũ trang Liên khu V trong kháng chiến chống Pháp. Theo nhãn trưng bày, việc này được thực hiện theo sự chỉ đạo của đồng chí Phạm Văn Đồng.",
+    "quality": 5
+  },
+  {
+    "id": "pham-van-dong-001",
+    "src": "PVD/1WUpukwP5DxtPm8CvYa5bnZCqytKXJ2AkWcstm0F8HyvPaYC3RDlA4DgzRmTrg1wMXW.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "anh-tu-lieu-ve-pham-van-dong-nam-1955",
+    "title": "Ảnh tư liệu về Phạm Văn Đồng năm 1955",
+    "caption": "Ảnh trên: Chủ tịch Hồ Chí Minh giới thiệu Phó Thủ tướng Phạm Văn Đồng giữ chức Thủ tướng Chính phủ tại kỳ họp thứ 5, Quốc hội khóa I (20/9/1955). Ảnh dưới: đoàn đại biểu Chính phủ Việt Nam do ông dẫn đầu đi dự Hội nghị các nước Á – Phi lần thứ nhất tại Băng Đung, Inđônêxia (1955).",
+    "quality": 4
+  },
+  {
+    "id": "pham-van-dong-002",
+    "src": "PVD/1WUpukwP5DxtPm8CvYa5bna8kC1QIy8BLhWN8K7HgG8Q7FNpVVTA2zOjvaoE09i6bMB.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "loi-danh-gia-ve-nha-ngoai-giao-pham-van-dong",
+    "title": "Lời đánh giá về nhà ngoại giao Phạm Văn Đồng",
+    "caption": "Tấm biển sơn đỏ chữ vàng trích Lời điếu do Tổng Bí thư Lê Khả Phiêu đọc tại lễ truy điệu đồng chí Phạm Văn Đồng ngày 06/05/2000, gọi ông là “một nhà ngoại giao tài năng, có uy tín lớn trên thế giới”. Phía dưới là tủ kính trưng bày tư liệu.",
+    "quality": 4
+  },
+  {
+    "id": "pham-van-dong-003",
+    "src": "PVD/1WUpukwP5DxtPm8CvYa5bnaMOVqpGe3QzT0MgkpZM9uZ7mmGPyOlkZNaybyemXvYCAt.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "anh-tu-lieu-dien-bien-phu-va-hoi-nghi-gionevo",
+    "title": "Ảnh tư liệu Điện Biên Phủ và Hội nghị Giơnevơ",
+    "caption": "Ảnh trên: Chủ tịch Hồ Chí Minh, Tổng Bí thư Trường Chinh, Phó Thủ tướng Phạm Văn Đồng và Bộ trưởng Quốc phòng Võ Nguyên Giáp quyết định mở chiến dịch Điện Biên Phủ (1953). Ảnh dưới: đoàn đại biểu Chính phủ Việt Nam Dân chủ Cộng hòa tại Hội nghị Giơnevơ (7/1954), do Phạm Văn Đồng làm trưởng đoàn.",
+    "quality": 4
+  },
+  {
+    "id": "pham-van-dong-004",
+    "src": "PVD/1WUpukwP5DxtPm8CvYa5bnc7OVGumOj15Ii9RcDuXMmWh0RONSVwTb2mvCSSGmZGy2R.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "va-li-dung-quan-ao-cua-thu-tuong",
+    "title": "Va li đựng quần áo của Thủ tướng",
+    "caption": "Chiếc va li màu đen đã sờn cũ, có vết nứt trên mặt. Nhãn ghi Thủ tướng Phạm Văn Đồng dùng va li này để đựng quần áo từ năm 1970 đến 1987 ở Văn phòng Chính phủ.",
+    "quality": 4
+  },
+  {
+    "id": "pham-van-dong-007",
+    "src": "PVD/1WUpukwP5DyhZjuZwVDjtS9DJbBhg9sfVmDedSfyRASpREL4GnMkpdOEfZc0QPHBrEL.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "bo-quan-ao-cham-cua-thu-tuong",
+    "title": "Bộ quần áo chàm của Thủ tướng",
+    "caption": "Bộ quần áo chàm màu xanh đậm, cổ đứng, cài khuy vải, được xếp gọn trong tủ kính. Nhãn ghi Thủ tướng Phạm Văn Đồng dùng bộ quần áo này từ năm 1982 đến 1987.",
+    "quality": 4
+  },
+  {
+    "id": "pham-van-dong-009",
+    "src": "PVD/1WUpukwP5DyhZjuZwVDjtS9ehgziW2bYE2VFsH9LmPyCvaxdp0YaZsNKaDqWXKBfW2G.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "tu-kinh-trung-bay-do-dung-cua-thu-tuong",
+    "title": "Tủ kính trưng bày đồ dùng của Thủ tướng",
+    "caption": "Tủ kính phủ nhung đỏ trưng bày giày vải, quần áo chàm, thẻ đại biểu, áo pijama và dép đi trong nhà mà Thủ tướng Phạm Văn Đồng từng dùng. Phía trên là các ảnh tư liệu đóng khung. Những đồ dùng này đều rất giản dị.",
+    "quality": 4
+  },
+  {
+    "id": "pham-van-dong-015",
+    "src": "PVD/1WUpukwP5DykRS4Qd4SPAP87DQLN7HCslA3OLMWUXEuLvmxQz0FXrSD9afdPEXakCt0.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "may-cao-rau-va-quat-giay-cua-thu-tuong",
+    "title": "Máy cạo râu và quạt giấy của Thủ tướng",
+    "caption": "Hai đồ dùng cá nhân nhỏ: máy cạo râu Thủ tướng Phạm Văn Đồng dùng từ năm 1982 đến 1987 và chiếc quạt giấy vẽ hoa ông dùng trong thời gian 1970 – 1975, theo nhãn trưng bày.",
+    "quality": 4
+  },
+  {
+    "id": "pham-van-dong-017",
+    "src": "PVD/1WUpukwP5DykRS4Qd4SPAP9SR9XuZHu44ihZbEUGf47Fmaf0oPUUdTK1NyMtWTmwKaP.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "anh-tu-lieu-tai-chien-khu-viet-bac-1950",
+    "title": "Ảnh tư liệu tại chiến khu Việt Bắc, 1950",
+    "caption": "Theo chú thích, đây là Chủ tịch Hồ Chí Minh (giữa), Phó Thủ tướng Phạm Văn Đồng (bên trái) và Đại tướng Võ Nguyên Giáp (bên phải) sau phiên họp Hội đồng Chính phủ tại chiến khu Việt Bắc năm 1950.",
+    "quality": 4
+  },
+  {
+    "id": "pham-van-dong-019",
+    "src": "PVD/1WUpukwP5DykRS4Qd4SPAPAxxEpLbiD8Huj7mTv3MraY92oZiZNOBqhnpJFIJCjS6Cr.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "chiec-radio-thu-tuong-dung-nghe-thoi-su",
+    "title": "Chiếc radio Thủ tướng dùng nghe thời sự",
+    "caption": "Chiếc radio cát-xét hiệu Sharp. Theo nhãn trưng bày, Thủ tướng Phạm Văn Đồng dùng nó để nghe tin tức thời sự từ năm 1980 đến 1987 ở Văn phòng Chính phủ.",
+    "quality": 4
+  },
+  {
+    "id": "pham-van-dong-020",
+    "src": "PVD/1WUpukwP5DykRS4Qd4SPAPC5bOF6HSsR257fr0gdK2RGa3GXE7u3JuKFbmWDAam3ER9.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "chiec-xe-dap-trong-phong-trung-bay",
+    "title": "Chiếc xe đạp trong phòng trưng bày",
+    "caption": "Một chiếc xe đạp cũ, khung sơn tối, được đặt trên bục phủ thảm đỏ; phía sau là các ảnh tư liệu đóng khung. Biển nhỏ nhắc khách tham quan “Không dẫm lên bục trưng bày”.",
+    "quality": 4
+  },
+  {
+    "id": "pham-van-dong-024",
+    "src": "PVD/1WUpukwP5DylsJ9LyM4jnsdb9IVqyJS5SArgnIjiRHFAQUn8kSxSqpB0IvzMBo6zgVE.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "giay-san-xuat-nam-1947-o-lien-khu",
+    "title": "Giấy sản xuất năm 1947 ở Liên khu V",
+    "caption": "Xấp giấy được làm ra năm 1947 ở Liên khu V theo sự chỉ đạo của đồng chí Phạm Văn Đồng, để phục vụ việc học Bình dân học vụ và Bổ túc văn hóa của cán bộ, chiến sĩ và nhân dân. Dù đang kháng chiến, việc học chữ vẫn được coi trọng.",
+    "quality": 4
+  },
+  {
+    "id": "pham-van-dong-035",
+    "src": "PVD/1WUpukwP5DylsJ9LyM4jnsiG1mqhQzjqQF6QAsvF5Y9XTX3Cd5rTHJFWPx0IsEPbcUq.jpg",
+    "place": "khu-luu-niem-pham-van-dong",
+    "name": "anh-di-tich-dai-tieng-noi-nam-trung-bo",
+    "title": "Ảnh Di tích Đài tiếng nói Nam Trung Bộ",
+    "caption": "Bức ảnh chụp tấm bia di tích Đài tiếng nói Nam Trung Bộ ở xã Tịnh Hà, huyện Sơn Tịnh, Quảng Ngãi. Theo chú thích, đài được thành lập ngày 20/7/1946 theo Chỉ thị của đồng chí Phạm Văn Đồng.",
+    "quality": 4
+  },
+  {
+    "id": "go-co-002",
+    "src": "Sa Huynh/Go co/2aOboREmz8TBNbQ2IH2rGnizySqwrXi56dkYKTrs.jpg",
+    "place": "lang-co-go-co",
+    "name": "khong-gian-sinh-hoat-cong-dong-lang-go-co",
+    "title": "Không gian sinh hoạt cộng đồng làng Gò Cỏ",
+    "caption": "Cổng tre mái tranh với các tấm biển tròn ghép thành dòng chữ “Không gian Sinh hoạt Cộng đồng Làng Gò Cỏ”, nền xếp bằng đá tảng. Đây là nơi tổ chức các hoạt động chung của làng.",
+    "quality": 5
+  },
+  {
+    "id": "go-co-017",
+    "src": "Sa Huynh/Go co/2aOboREmzIKhzfATUdyK8GQRTuMQ4ZLdVY0SjHUW.jpg",
+    "place": "lang-co-go-co",
+    "name": "nha-trung-bay-cau-chuyen-lang-go-co",
+    "title": "Nhà trưng bày câu chuyện làng Gò Cỏ",
+    "caption": "Bảng giới thiệu “Nhà trưng bày câu chuyện làng Gò Cỏ – nơi lưu giữ linh hồn làng cổ Chăm Pa”. Tại đây có sách nhỏ kể chuyện làng, câu chuyện của từng gia đình, tranh vẽ của các em nhỏ và mô hình thuyền nan, bình gốm, muối Sa Huỳnh.",
+    "quality": 5
+  },
+  {
+    "id": "go-co-023",
+    "src": "Sa Huynh/Go co/2aOboREmzKh1BYO5TxIgxAhUaYbH62cP9AZSbwzQ.jpg",
+    "place": "lang-co-go-co",
+    "name": "goc-trung-bay-gom-sa-huynh-tai-lang",
+    "title": "Góc trưng bày gốm Sa Huỳnh tại làng",
+    "caption": "Phía trên là ảnh “Bảo vật quốc gia – Bộ sưu tập bình gốm đất nung Long Thạnh”; phía dưới là bàn bày bình, nồi gốm theo kiểu dáng gốm Sa Huỳnh. Theo bảng giới thiệu của nhà trưng bày, làng có các mô hình bình gốm cổ làm từ dự án bảo tồn văn hóa.",
+    "quality": 5
+  },
+  {
+    "id": "go-co-027",
+    "src": "Sa Huynh/Go co/2aOboREmzNQrwQZ9Tr3gGJt3vQ1kxUoF9AklXlPE.jpg",
+    "place": "lang-co-go-co",
+    "name": "dau-tich-lang-co-cham-pa-o-go-co",
+    "title": "Dấu tích làng cổ Chăm Pa ở Gò Cỏ",
+    "caption": "Bảng cho biết làng Gò Cỏ từng là nơi cư trú của người Chăm Pa từ thế kỷ VII đến thế kỷ XV, sau lớp cư dân cổ Sa Huỳnh. Dấu tích còn lại là các công trình bằng đá như hệ thống thủy lợi, đường đá và giếng Chăm; theo bảng, làng còn 12 giếng Chăm rải rác.",
+    "quality": 5
+  },
+  {
+    "id": "go-co-032",
+    "src": "Sa Huynh/Go co/2aOboREmzPHdJijymDeSOELQ3ZcvluRIX0az3tA0.jpg",
+    "place": "lang-co-go-co",
+    "name": "cong-trung-tam-du-khach-lang-go-co",
+    "title": "Cổng Trung tâm du khách Làng Gò Cỏ",
+    "caption": "Cổng tre lợp mái tranh có dòng chữ “Trung tâm du khách Làng Gò Cỏ”, lối vào lát đá tự nhiên giữa cây xanh. Tre, tranh và đá tạo nên vẻ mộc mạc của một làng quê ven biển.",
+    "quality": 5
+  },
+  {
+    "id": "go-co-003",
+    "src": "Sa Huynh/Go co/2aOboREmz99wvBlEwbl5OCTLy9CBXIHCc3bsjMMy.jpg",
+    "place": "lang-co-go-co",
+    "name": "cung-giu-lang-go-co-hoang-so-van-minh",
+    "title": "Cùng giữ làng Gò Cỏ hoang sơ, văn minh",
+    "caption": "Biển ngoài trời ghi “Chúng ta cùng giữ làng Gò Cỏ luôn hoang sơ và văn minh”, kèm lời nhắc “Hãy nói không với rác thải nhựa sử dụng 1 lần”. Phía sau là đồi cỏ và biển xa.",
+    "quality": 4
+  },
+  {
+    "id": "go-co-007",
+    "src": "Sa Huynh/Go co/2aOboREmzCmL08lEb8Rc3rUJRCYfW3bMILVB72XY.jpg",
+    "place": "lang-co-go-co",
+    "name": "cac-buoc-dong-thuyen-nan-thung-tre",
+    "title": "Các bước đóng thuyền nan, thúng tre",
+    "caption": "Bảng hướng dẫn tám bước đóng thuyền nan, thúng tre truyền thống: đẵn tre, chẻ vót tre, đan mê, lận thuyền, chà phân bò và trét dầu rái. Việc phục dựng thuyền nan giúp giữ gìn kỹ thuật thủ công và tri thức bản địa.",
+    "quality": 4
+  },
+  {
+    "id": "go-co-015",
+    "src": "Sa Huynh/Go co/2aOboREmzH1xgjMJbJBAsaZhTkktgnwk5UQNWEu8.jpg",
+    "place": "lang-co-go-co",
+    "name": "khong-gian-van-hoa-gia-dinh-lang-go-co",
+    "title": "Không gian văn hóa gia đình làng Gò Cỏ",
+    "caption": "Tấm bảng treo trên nong tre ghi “Không gian văn hóa gia đình làng Gò Cỏ”, xung quanh là tranh vẽ tay về ngôi nhà, mâm cơm, người đi biển. Câu giới thiệu: “Ở Gò Cỏ mỗi ngôi nhà, mỗi con người đều mang một câu chuyện”.",
+    "quality": 4
+  },
+  {
+    "id": "go-co-016",
+    "src": "Sa Huynh/Go co/2aOboREmzHQ5k2RSA0if1sl4Yufjo2K940r4G0n2.jpg",
+    "place": "lang-co-go-co",
+    "name": "ban-do-lang-go-co-trong-khong-gian-sa-huynh",
+    "title": "Bản đồ Làng Gò Cỏ trong không gian Sa Huỳnh",
+    "caption": "Bản đồ ảnh vệ tinh “Làng Gò Cỏ – Trung tâm không gian văn hóa Sa Huỳnh” đánh dấu vị trí làng cùng các điểm di tích, cảnh quan xung quanh. Bản đồ treo trên bức tường trát đất.",
+    "quality": 4
+  },
+  {
+    "id": "go-co-018",
+    "src": "Sa Huynh/Go co/2aOboREmzIbvuMWtSngBiEeiXNObL5ZHzwh8tAYq.jpg",
+    "place": "lang-co-go-co",
+    "name": "lang-go-co-bao-tang-song",
+    "title": "Làng Gò Cỏ – bảo tàng sống",
+    "caption": "Bảng giới thiệu “Làng Gò Cỏ: bảo tàng sống, giữa trung tâm không gian văn hóa Sa Huỳnh”, nơi hội tụ ba lớp văn hóa Sa Huỳnh – Chămpa – Đại Việt. Câu “Làng ta ở đặng nhiều đời” nói lên sự gắn bó lâu đời của người dân với làng.",
+    "quality": 4
+  },
+  {
+    "id": "go-co-020",
+    "src": "Sa Huynh/Go co/2aOboREmzJAelVqNvZDFmXGuPP7AQG3WNnHXeZKi.jpg",
+    "place": "lang-co-go-co",
+    "name": "gom-sa-huynh-voi-hoa-van-khac-vach",
+    "title": "Gốm Sa Huỳnh với hoa văn khắc vạch",
+    "caption": "Bình gốm đỏ dáng loe có hoa văn khắc vạch và nồi gốm xám trang trí hoa văn, đặt cạnh đế gỗ. Nhãn bên dưới nói về gốm Sa Huỳnh với kỹ thuật thủ công và hoa văn sinh động.",
+    "quality": 4
+  },
+  {
+    "id": "go-co-021",
+    "src": "Sa Huynh/Go co/2aOboREmzJRe5HYWsTfyIU26OFTHFu1iDbLuujpI.jpg",
+    "place": "lang-co-go-co",
+    "name": "muoi-tien-su-sa-huynh",
+    "title": "Muối tiền sử Sa Huỳnh",
+    "caption": "Góc trưng bày có nhãn “Muối tiền sử Sa Huỳnh”, gồm các khối muối, viên đất nung nhỏ và bình gốm có hoa văn. Hiện vật gợi nhắc hai nghề gắn với vùng đất Sa Huỳnh: làm muối và làm gốm.",
+    "quality": 4
+  },
+  {
+    "id": "go-co-030",
+    "src": "Sa Huynh/Go co/2aOboREmzOeR8u5GvmTc5VAP42Zi57Lc4ZndoliS.jpg",
+    "place": "lang-co-go-co",
+    "name": "gom-mai-tang-tro-cot",
+    "title": "Gốm mai táng tro cốt",
+    "caption": "Một chiếc bình gốm hình trụ, miệng vỡ, đặt trên đế gỗ. Nhãn ghi đây là gốm mai táng tro cốt, gắn với người Chăm Pa; phía sau là tấm bảng khắc chữ.",
+    "quality": 4
+  },
+  {
+    "id": "go-co-031",
+    "src": "Sa Huynh/Go co/2aOboREmzOwuttZp0a9agGDITh3D2zyMozDmiEts.jpg",
+    "place": "lang-co-go-co",
+    "name": "bien-chi-duong-mieu-co-cham-pa",
+    "title": "Biển chỉ đường Miếu Cô Chăm Pa",
+    "caption": "Tấm biển gỗ nhỏ ghi “Miếu Cô Chăm Pa” giữa khu vườn có đá tảng, cây xanh và hồ nước. Tên miếu nhắc đến lớp cư dân Chăm Pa từng sống trên vùng đất này.",
+    "quality": 4
+  },
+  {
+    "id": "go-co-033",
+    "src": "Sa Huynh/Go co/2aOboREmzQ2x2cJ9odkqQjACmE36eYeooOO591f6.jpg",
+    "place": "lang-co-go-co",
+    "name": "ban-do-cong-vien-lang-go-co",
+    "title": "Bản đồ Công viên làng Gò Cỏ",
+    "caption": "Bảng bản đồ “Công viên làng Gò Cỏ” có biểu tượng OCOP ba sao, vẽ các lối đi và điểm tham quan trong làng. Hai bên là các biển gỗ chỉ đường.",
+    "quality": 4
+  },
+  {
+    "id": "nguyen-nghiem-004",
+    "src": "NGUYEN NGHIEM/2aOboREW2BtHJbXTw97gst0oypNFa3fzqrHvJKEq.jpg",
+    "place": "nguyen-nghiem",
+    "name": "nha-tuong-niem-dong-chi-nguyen-nghiem",
+    "title": "Nhà tưởng niệm đồng chí Nguyễn Nghiêm",
+    "caption": "Ngôi nhà mái ngói đỏ, tường vàng nhạt, có biển “Nhà tưởng niệm” phía trên cửa chính, đứng trên nền cao với nhiều bậc đá. Bên trong trưng bày ảnh, tư liệu và hiện vật về đồng chí Nguyễn Nghiêm.",
+    "quality": 5
+  },
+  {
+    "id": "nguyen-nghiem-001",
+    "src": "NGUYEN NGHIEM/2aOboREW2Az8Fq70e0MJuXx8ow9EUBf6Jh40NN6e.jpg",
+    "place": "nguyen-nghiem",
+    "name": "chan-dung-dong-chi-nguyen-nghiem-1904-1931",
+    "title": "Chân dung đồng chí Nguyễn Nghiêm (1904–1931)",
+    "caption": "Ảnh chân dung đen trắng có nhãn “Đồng chí Nguyễn Nghiêm (1904 - 1931)” treo trong nhà tưởng niệm. Bên dưới là ảnh một công trình lăng mộ cổ bằng đá, bên phải là tấm bảng đỏ chữ vàng.",
+    "quality": 4
+  },
+  {
+    "id": "nguyen-nghiem-002",
+    "src": "NGUYEN NGHIEM/2aOboREW2BL458Sv14x6mxvGF9SbXhW5MLdZEpGq.jpg",
+    "place": "nguyen-nghiem",
+    "name": "danh-sach-tinh-bo-viet-nam-cach-mang-thanh-nien",
+    "title": "Danh sách Tỉnh bộ Việt Nam Cách mạng Thanh niên",
+    "caption": "Bảng đỏ ghi “Danh sách một số đồng chí tham gia Tỉnh bộ Hội Việt Nam Cách mạng Thanh niên Quảng Ngãi” gồm 49 người. Tên đồng chí Nguyễn Nghiêm đứng thứ hai trong danh sách.",
+    "quality": 4
+  },
+  {
+    "id": "nguyen-nghiem-003",
+    "src": "NGUYEN NGHIEM/2aOboREW2BfGsHO9F15UWYL6fCMqMa1Ma2oTzs8G.jpg",
+    "place": "nguyen-nghiem",
+    "name": "nhung-nguoi-tham-gia-lanh-dao-tinh-hoi-thanh-nien",
+    "title": "Những người tham gia, lãnh đạo Tỉnh hội Thanh niên",
+    "caption": "Khu trưng bày mang tiêu đề “Tham gia và lãnh đạo Tỉnh hội Hội Việt Nam Cách mạng Thanh niên Quảng Ngãi”, gồm ảnh chân dung các chiến sĩ cách mạng xen với ảnh đồng lúa quê nhà. Hai bên là các bảng đỏ ghi danh sách.",
+    "quality": 4
+  },
+  {
+    "id": "nguyen-nghiem-006",
+    "src": "NGUYEN NGHIEM/2aOboREW2CVjGoIzDdgu9CmU3xuNkvAZgfbMvsC8.jpg",
+    "place": "nguyen-nghiem",
+    "name": "can-coi-chay-va-am-sac-thuoc-bac",
+    "title": "Cân, cối chày và ấm sắc thuốc bắc",
+    "caption": "Bộ dụng cụ làm thuốc bắc gồm cân móc câu để cân thuốc, cối và chày để giã thuốc, ấm để sắc thuốc. Đây là những đồ dùng giúp đồng chí Nguyễn Nghiêm đóng vai thầy lang khi hoạt động bí mật.",
+    "quality": 4
+  },
+  {
+    "id": "nguyen-nghiem-007",
+    "src": "NGUYEN NGHIEM/2aOboREW2CjE5SDON4McX9eccte2cbaB74JxOLEu.jpg",
+    "place": "nguyen-nghiem",
+    "name": "thuyen-tan-dung-cu-tan-thuoc-thanh-bot",
+    "title": "Thuyền tán – dụng cụ tán thuốc thành bột",
+    "caption": "Thuyền tán có lòng máng cong như chiếc thuyền và một bánh xe tròn gắn trục gỗ. Theo nhãn, đây là dụng cụ chế biến thuốc Đông Nam dược, dùng để tán thuốc khô thành bột.",
+    "quality": 4
+  },
+  {
+    "id": "nguyen-nghiem-012",
+    "src": "NGUYEN NGHIEM/2aOboREW2F8F82PA5i0AbJuPM2IAVEL102BfWk6a.jpg",
+    "place": "nguyen-nghiem",
+    "name": "tu-trung-bay-do-gom-su-gia-dinh",
+    "title": "Tủ trưng bày đồ gốm sứ gia đình",
+    "caption": "Tủ kính trưng bày chóe sứ hoa lam, nồi kim loại có quai, chén, đĩa, nậm rượu, bộ ấm chén và hộp đựng trà. Nhiều hiện vật có nhãn ghi là đồ dùng của gia đình đồng chí Nguyễn Nghiêm.",
+    "quality": 4
+  },
+  {
+    "id": "nguyen-nghiem-013",
+    "src": "NGUYEN NGHIEM/2aOboREW2FOuzEaH0xTMMZYLbCv85iTmU6BSl91s.jpg",
+    "place": "nguyen-nghiem",
+    "name": "chen-dia-nam-ruou-cua-gia-dinh-nguyen-nghiem",
+    "title": "Chén, đĩa, nậm rượu của gia đình Nguyễn Nghiêm",
+    "caption": "Cận cảnh các đồ sứ men trắng vẽ lam: tiềm đựng thức ăn, chén ăn cơm, nậm rượu và đĩa đựng thức ăn. Nhãn ghi đây là đồ dùng hằng ngày của gia đình đồng chí Nguyễn Nghiêm.",
+    "quality": 4
+  },
+  {
+    "id": "nguyen-nghiem-005",
+    "src": "NGUYEN NGHIEM/2aOboREW2CCNzk664Gmiz28iqjaXjp0aaxcC2aJc.jpg",
+    "place": "nguyen-nghiem",
+    "name": "hu-dung-thuoc-bac",
+    "title": "Hũ đựng thuốc bắc",
+    "caption": "Các hũ gốm dùng để đựng thuốc bắc. Theo nhãn trưng bày, từ năm 1926 đến năm 1927 đồng chí Nguyễn Nghiêm cải trang thành thầy lang xem bệnh, bốc thuốc để che mắt địch, hoạt động cách mạng và tập hợp lực lượng.",
+    "quality": 3
+  },
+  {
+    "id": "nguyen-nghiem-011",
+    "src": "NGUYEN NGHIEM/2aOboREW2EnI7HajIpG9pKOlHkZkqpSfcT7y4pPc.jpg",
+    "place": "nguyen-nghiem",
+    "name": "trang-phuc-do-dung-cua-chi-si-nguyen-tuyen",
+    "title": "Trang phục, đồ dùng của chí sĩ Nguyễn Tuyên",
+    "caption": "Tủ trưng bày mũ nỉ, đôi giày, chiếc dù cán vàng, quần áo dài và khăn. Theo các nhãn trong tủ, đây là đồ dùng của chí sĩ tú tài Nguyễn Tuyên, người tích cực vận động ăn mặc theo lối mới của phong trào Duy Tân.",
+    "quality": 3
+  },
+  {
+    "id": "sa-huynh-003",
+    "src": "Sa Huynh/2aOboREerW0gP2PIxE5XFVtRd7jkmCtf2xPAzY8m.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "bieu-tuong-canh-dong-muoi-sa-huynh",
+    "title": "Biểu tượng Cánh đồng muối Sa Huỳnh",
+    "caption": "Cụm biểu tượng “Cánh đồng muối Sa Huỳnh” dựng bên mặt nước, trang trí hình chum, bình gốm và mặt trời. Phía trước là các khối tròn mô phỏng những đống muối trắng.",
+    "quality": 5
+  },
+  {
+    "id": "sa-huynh-005",
+    "src": "Sa Huynh/2aOboREerWs5BHvF0pfX8Fn1Nj2nDLiKdiUTmPpo.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "gian-trung-bay-van-hoa-sa-huynh-o-quang-ngai",
+    "title": "Gian trưng bày Văn hóa Sa Huỳnh ở Quảng Ngãi",
+    "caption": "Gian trưng bày mang biển “Văn hóa Sa Huỳnh ở tỉnh Quảng Ngãi”, với các tủ kính đựng bình, nồi gốm và những bức ảnh tư liệu chụp các cuộc khai quật khảo cổ.",
+    "quality": 5
+  },
+  {
+    "id": "sa-huynh-009",
+    "src": "Sa Huynh/2aOboREerbDal7lBW9VkZXY9PNgUqy2b8ufMpK4G.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "tang-tuc-da-dang-cua-cu-dan-sa-huynh",
+    "title": "Táng tục đa dạng của cư dân Sa Huỳnh",
+    "caption": "Bảng giới thiệu cho biết ngoài mộ chum, cư dân Sa Huỳnh còn chôn người chết trong mộ vò, mộ nồi và mộ đất. Bộ sưu tập quan tài gốm ở đây có chum hình trứng khai quật ở Gò Quê năm 2005 và chum vò hình cầu có nắp đậy khai quật ở Xóm Ốc năm 1997.",
+    "quality": 5
+  },
+  {
+    "id": "sa-huynh-021",
+    "src": "Sa Huynh/2aOboREergHRBPbUo71pthxj9IUvYRLLAtznZhkO.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "bang-nien-dai-cac-di-tich-sa-huynh",
+    "title": "Bảng niên đại các di tích Sa Huỳnh",
+    "caption": "Bảng chia các di tích ở Quảng Ngãi thành hai giai đoạn: thời đại đồng thau (tiền Sa Huỳnh) như Long Thạnh, Thôn Tre, Bình Châu, cách ngày nay khoảng 2.700 đến hơn 3.000 năm; và thời đại sơ kỳ sắt (Sa Huỳnh) như Gò Quê, Trà Veo 3, Suối Chình, Xóm Ốc, khoảng 2.000 – 2.500 năm.",
+    "quality": 5
+  },
+  {
+    "id": "sa-huynh-043",
+    "src": "Sa Huynh/nhavhsahuynh1.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "nha-trung-bay-van-hoa-sa-huynh",
+    "title": "Nhà trưng bày Văn hóa Sa Huỳnh",
+    "caption": "Mặt tiền Nhà trưng bày Văn hóa Sa Huỳnh với hàng cột trắng, dòng chữ lớn màu vàng và sân lát gạch rộng. Đây là nơi giới thiệu hiện vật, tư liệu về nền văn hóa Sa Huỳnh ở Quảng Ngãi.",
+    "quality": 5,
+    "cropLeft": 0.1
+  },
+  {
+    "id": "sa-huynh-001",
+    "src": "Sa Huynh/2aOboREerVBsB12O7KC9517roauOC7IoMXpEttL6.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "so-do-quy-trinh-san-xuat-muoi",
+    "title": "Sơ đồ quy trình sản xuất muối",
+    "caption": "Bảng sơ đồ cho biết nước biển đi từ Cống vào Thủy đạo, qua Mương chứa, Mương lạt, Mương mặn, Lách rồi tới Ô kết tinh; càng đi nước càng mặn và cuối cùng kết tinh thành muối. Khẩu hiệu bên dưới kêu gọi bảo tồn đồng muối truyền thống Sa Huỳnh.",
+    "quality": 4
+  },
+  {
+    "id": "sa-huynh-002",
+    "src": "Sa Huynh/2aOboREerVamskx6kBDS73DlCOBpYZpLBksgtJhY.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "ban-do-du-lich-cong-dong-sa-huynh",
+    "title": "Bản đồ du lịch cộng đồng Sa Huỳnh",
+    "caption": "Bảng bản đồ giới thiệu các điểm tham quan quanh Sa Huỳnh như làng Gò Cỏ, đồng muối Sa Huỳnh, đầm An Khê, bãi biển Sa Huỳnh, ngọn hải đăng và bãi biển Châu Me.",
+    "quality": 4
+  },
+  {
+    "id": "sa-huynh-007",
+    "src": "Sa Huynh/2aOboREeraHupJbvauevg3cPGr9wn4FxrDKrqBeq.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "mo-chum-sa-huynh",
+    "title": "Mộ chum Sa Huỳnh",
+    "caption": "Một chiếc mộ chum bằng gốm, phần miệng đã vỡ, đặt trong tủ kính trên bệ gỗ. Nhãn ghi niên đại thuộc thời sơ kỳ sắt.",
+    "quality": 4
+  },
+  {
+    "id": "sa-huynh-024",
+    "src": "Sa Huynh/2aOboREerhUIb6AnCIiKWp5yPpgIZlV6Qv4XxSN6.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "cong-cu-bang-vo-oc-tai-tuong-o-ly-son",
+    "title": "Công cụ bằng vỏ ốc tai tượng ở Lý Sơn",
+    "caption": "Vỏ ốc tai tượng, vỏ ốc có vết gia công, xương thú, răng thú và mũi nhọn xương tìm thấy ở địa điểm Suối Chình (huyện đảo Lý Sơn). Theo nhãn, đây là công cụ lao động thời sơ kỳ sắt, khoảng 2.000 năm cách ngày nay.",
+    "quality": 4
+  },
+  {
+    "id": "sa-huynh-027",
+    "src": "Sa Huynh/2aOboREerikGBh82LtRuqZHPQoiUa5XbVzNvJuDY.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "dia-diem-thanh-duc-va-phu-khuong",
+    "title": "Địa điểm Thạnh Đức và Phú Khương",
+    "caption": "Bảng giới thiệu địa điểm Thạnh Đức (phường Phổ Thạnh) – nơi đầu tiên phát hiện di tích Văn hóa Sa Huỳnh năm 1909 – và địa điểm Phú Khương (xã Phổ Khánh), khai quật các năm 1923, 1959. Kèm theo là ảnh bờ biển, bãi cát và bia di tích Thạnh Đức.",
+    "quality": 4
+  },
+  {
+    "id": "sa-huynh-029",
+    "src": "Sa Huynh/2aOboREerjNIdE1EBV7zlwgPV3QLB5mI7Jh3BpEO.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "bang-xep-hang-di-tich-quoc-gia-dac-biet",
+    "title": "Bằng xếp hạng Di tích quốc gia đặc biệt",
+    "caption": "Bằng xếp hạng Di tích quốc gia đặc biệt “Văn hóa Sa Huỳnh”, thị xã Đức Phổ, tỉnh Quảng Ngãi, được treo trong nhà trưng bày. Theo bảng bản đồ di tích bên cạnh, quyết định xếp hạng là số 1649/QĐ-TTg ngày 29/12/2022.",
+    "quality": 4
+  },
+  {
+    "id": "sa-huynh-033",
+    "src": "Sa Huynh/2aOboREerlDpPaXmScTcppeskDL5cQRi1hnjC2tM.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "day-chum-gom-trong-tu-kinh-luc-giac",
+    "title": "Dãy chum gốm trong tủ kính lục giác",
+    "caption": "Những chiếc chum gốm lớn được đặt trong các tủ kính hình lục giác dọc gian trưng bày. Cư dân Sa Huỳnh dùng loại chum này làm quan tài để chôn người chết, gọi là mộ chum.",
+    "quality": 4
+  },
+  {
+    "id": "sa-huynh-034",
+    "src": "Sa Huynh/2aOboREerlXik9vyetcToiwiOUDFjMry0UnruOye.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "chum-hinh-trung-tu-dia-diem-go-que",
+    "title": "Chum hình trứng từ địa điểm Gò Quê",
+    "caption": "Chum gốm hình trứng tìm thấy ở Gò Quê (xã Bình Đông, huyện Bình Sơn, tỉnh Quảng Ngãi). Theo nhãn trưng bày, hiện vật thuộc thời sơ kỳ sắt, khoảng 2.000 năm cách ngày nay.",
+    "quality": 4
+  },
+  {
+    "id": "sa-huynh-041",
+    "src": "Sa Huynh/2aOboREernmZjwFZ0ksYFae0z39LxoGzU6nrqDeC.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "bang-gioi-thieu-van-hoa-sa-huynh-o-viet-nam",
+    "title": "Bảng giới thiệu Văn hóa Sa Huỳnh ở Việt Nam",
+    "caption": "Bảng cho biết Văn hóa Sa Huỳnh thuộc thời đại kim khí, phát triển đỉnh cao vào sơ kỳ đồ sắt (từ khoảng 500 năm trước Công nguyên đến thế kỷ đầu Công nguyên) và phân bố ở miền Trung Việt Nam. Nghề làm thủy tinh và rèn sắt là những thành tựu nổi bật của người Sa Huỳnh.",
+    "quality": 4
+  },
+  {
+    "id": "sa-huynh-025",
+    "src": "Sa Huynh/2aOboREeri3vP990EqLn0sRiQZsfHghu5isb8qMC.jpg",
+    "place": "van-hoa-sa-huynh",
+    "name": "gia-tri-cua-di-tich-van-hoa-sa-huynh",
+    "title": "Giá trị của di tích Văn hóa Sa Huỳnh",
+    "caption": "Bảng song ngữ cho biết Sa Huỳnh (Đức Phổ) là nơi đầu tiên phát hiện và được dùng để đặt tên cho nền văn hóa này. Bảng cũng ghi bộ sưu tập bình gốm Long Thạnh đã được công nhận là Bảo vật quốc gia.",
+    "quality": 3
+  }
+]

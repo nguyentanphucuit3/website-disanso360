@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { UserRound } from "lucide-react";
+import { db } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth";
+import { ROLE_HOME, ROLE_LABEL } from "@/lib/constants";
+import { fmtDate } from "@/lib/utils";
+import { PasswordForm } from "./PasswordForm";
+
+export const metadata: Metadata = { title: "Tài khoản của tôi", robots: { index: false } };
+
+export default async function MyAccount() {
+  const me = await getCurrentUser();
+  if (!me) redirect("/dang-nhap?next=/ca-nhan");
+  const u = await db.user.findUniqueOrThrow({
+    where: { id: me.id },
+    select: { fullName: true, username: true, role: true, createdAt: true, class: { select: { name: true, schoolYear: true } }, teaching: { select: { class: { select: { name: true } } } } },
+  });
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-5">
+      <section className="glass flex flex-wrap items-center gap-4 p-5 sm:p-6">
+        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-400 text-white shadow-lg">
+          <UserRound className="h-7 w-7" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h1 className="text-2xl font-extrabold text-brand-800">{u.fullName}</h1>
+          <p className="text-sm text-brand-900/75">
+            <span className="font-mono">{u.username}</span> · {ROLE_LABEL[u.role]}
+            {u.class && ` · Lớp ${u.class.name} (${u.class.schoolYear})`}
+            {u.role === "TEACHER" && u.teaching.length > 0 && ` · Phụ trách ${u.teaching.map((t) => t.class.name).join(", ")}`} · Tham gia từ {fmtDate(u.createdAt)}
+          </p>
+        </div>
+        <Link href={ROLE_HOME[u.role]} className="btn btn-gold btn-sm">
+          Về khu {u.role === "STUDENT" ? "học tập" : u.role === "TEACHER" ? "giáo viên" : "quản trị"}
+        </Link>
+      </section>
+      <PasswordForm />
+      <p className="text-sm text-brand-900/70">Quên mật khẩu? Hãy báo thầy cô chủ nhiệm hoặc quản trị viên để được đặt lại.</p>
+    </div>
+  );
+}

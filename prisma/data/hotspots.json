@@ -1,0 +1,1317 @@
+{
+  "bao-tang-tong-hop-quang-ngai": {
+    "placeName": "Bảo tàng Tổng hợp tỉnh Quảng Ngãi",
+    "scenes": [
+      {
+        "slug": "san-truoc",
+        "title": "Sân trước – Triển lãm cổ vật tư nhân",
+        "defaultYaw": 0,
+        "defaultPitch": -5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 1.8,
+            "pitch": -1.8,
+            "title": "Triển lãm sưu tập cổ vật tư nhân",
+            "content": "Tấm pano giới thiệu trưng bày “Sưu tập cổ vật tiêu biểu của các nhà sưu tập tư nhân tỉnh Quảng Ngãi”, thuộc Tuần Văn hóa – Đại đoàn kết toàn dân tộc tỉnh Quảng Ngãi năm 2026. Trưng bày diễn ra từ ngày 18/11 đến 24/11/2026 tại Bảo tàng Tổng hợp tỉnh Quảng Ngãi (cơ sở 1), với sự phối hợp của Hội Di sản Văn hóa tỉnh Quảng Ngãi. Đây là dịp để mọi người chiêm ngưỡng những hiện vật quý vốn được cất giữ trong các bộ sưu tập riêng."
+          },
+          {
+            "type": "INFO",
+            "yaw": -126,
+            "pitch": -21.6,
+            "title": "Chum, vò gốm cổ",
+            "content": "Trên bục đỏ là những chiếc chum, vò bằng gốm với nhiều kích cỡ và màu men khác nhau. Ngày xưa, người dân dùng chum, vò để đựng nước, lúa gạo, mắm hoặc rượu. Em hãy quan sát miệng, vai và thân của từng chiếc để nhận ra sự khác nhau nhé."
+          },
+          {
+            "type": "INFO",
+            "yaw": 23.4,
+            "pitch": -27,
+            "title": "Đồ gốm men lam trong tủ kính",
+            "content": "Trong tủ kính là các bát, đĩa, bình gốm có hoa văn màu xanh lam trên nền trắng, thường gọi là gốm men lam hay gốm hoa lam. Kiểu gốm này từng rất phổ biến ở Việt Nam và nhiều nước châu Á. Hoa văn thường vẽ cảnh thiên nhiên, hoa lá hoặc con vật mang ý nghĩa may mắn."
+          },
+          {
+            "type": "INFO",
+            "yaw": 45,
+            "pitch": -7,
+            "title": "Hình ảnh hiện vật của hội viên",
+            "content": "Bảng ảnh giới thiệu “Một số hình ảnh hiện vật của hội viên Hội Di sản văn hóa Quảng Ngãi”. Mỗi hiện vật là một mảnh ghép nhỏ giúp chúng ta hiểu thêm về đời sống, nghề thủ công và giao thương của người xưa. Sưu tầm và gìn giữ cổ vật cũng là một cách bảo vệ di sản văn hoá."
+          },
+          {
+            "type": "INFO",
+            "yaw": 132,
+            "pitch": -3,
+            "title": "Biểu tượng “Quảng Ngãi 2026”",
+            "content": "Ngoài sân đặt mô hình chữ “Quảng Ngãi 2026”, làm điểm nhấn cho các hoạt động văn hoá của tỉnh trong năm. Phía sau là khuôn viên và toà nhà chính của Bảo tàng Tổng hợp tỉnh Quảng Ngãi."
+          },
+          {
+            "type": "LINK",
+            "yaw": 115,
+            "pitch": -15,
+            "title": "Đi tới khu trưng bày Sa Huỳnh ngoài sân",
+            "target": "san-truoc-2"
+          },
+          {
+            "type": "LINK",
+            "yaw": 168,
+            "pitch": -5,
+            "title": "Đi tới sảnh trung tâm",
+            "target": "sanh-trung-tam"
+          }
+        ]
+      },
+      {
+        "slug": "san-truoc-2",
+        "title": "Sân trước – Trưng bày chuyên đề Sa Huỳnh",
+        "defaultYaw": 0,
+        "defaultPitch": 0,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -18,
+            "pitch": 0,
+            "title": "Bản đồ di tích văn hoá Sa Huỳnh",
+            "content": "Bản đồ đánh dấu các điểm di tích văn hoá Sa Huỳnh đã được phát hiện ở Việt Nam. Các di tích tập trung nhiều ở dải đất ven biển miền Trung, trong đó Quảng Ngãi có nhiều địa điểm tiêu biểu. Bên cạnh là bản đồ tỉnh Quảng Ngãi để em dễ đối chiếu vị trí."
+          },
+          {
+            "type": "INFO",
+            "yaw": 18,
+            "pitch": 3.6,
+            "title": "Giải mã đời sống cư dân cổ",
+            "content": "Bảng “Giải mã đời sống cư dân cổ qua di tích, di vật” cho thấy các nhà khảo cổ tìm hiểu cuộc sống người xưa như thế nào. Từ mộ chum, đồ gốm, công cụ và đồ trang sức, họ biết được cư dân Sa Huỳnh làm nghề gì, sinh sống ra sao và có những tín ngưỡng nào."
+          },
+          {
+            "type": "INFO",
+            "yaw": 95,
+            "pitch": -10.8,
+            "title": "Trống đồng trong tủ kính",
+            "content": "Trong tủ kính là một chiếc trống đồng, loại hiện vật tiêu biểu của thời đại kim khí ở Việt Nam. Trống đồng vừa là nhạc cụ, vừa là vật dùng trong nghi lễ và thể hiện quyền lực của thủ lĩnh. Hiện vật này giúp ta thấy mối giao lưu giữa cư dân Sa Huỳnh với các nền văn hoá cổ khác.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 126,
+            "pitch": 0,
+            "title": "Giao lưu và chuyển biến xã hội",
+            "content": "Bảng “Giao lưu, kết nối và những chuyển biến xã hội” giới thiệu việc cư dân Sa Huỳnh trao đổi hàng hoá với nhiều vùng khác. Nhờ giao thương bằng đường biển, họ có đồ trang sức bằng đá quý, thủy tinh và nhiều sản phẩm từ nơi xa. Những cuộc trao đổi đó giúp xã hội thời ấy ngày càng phát triển."
+          },
+          {
+            "type": "INFO",
+            "yaw": 163,
+            "pitch": -24,
+            "title": "Đồ gốm trên giá trưng bày",
+            "content": "Các đồ gốm đặt trên giá có dáng nồi, bình, bát chân cao quen thuộc của văn hoá Sa Huỳnh. Gốm Sa Huỳnh thường được trang trí bằng hoa văn khắc vạch và tô màu đỏ, đen. Em hãy thử tìm những đường hoa văn còn lại trên thân gốm.",
+            "verify": true
+          },
+          {
+            "type": "LINK",
+            "yaw": -135,
+            "pitch": -15,
+            "title": "Đi tới sân trước",
+            "target": "san-truoc"
+          },
+          {
+            "type": "LINK",
+            "yaw": 178,
+            "pitch": -5,
+            "title": "Đi tới sảnh trung tâm",
+            "target": "sanh-trung-tam"
+          }
+        ]
+      },
+      {
+        "slug": "sanh-trung-tam",
+        "title": "Sảnh trung tâm",
+        "defaultYaw": 0,
+        "defaultPitch": 0,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 0,
+            "pitch": -2,
+            "title": "Tượng đồng giữa sảnh",
+            "content": "Giữa sảnh là một bức tượng đồng đứng trước bức phù điêu lớn, tạo điểm nhấn trang trọng khi bước vào bảo tàng. Tượng tôn vinh một nhân vật có nhiều đóng góp cho quê hương, đất nước. Em hãy đọc tấm biển bên dưới để biết tên và câu chuyện của nhân vật này.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -72,
+            "pitch": 28.8,
+            "title": "Phù điêu xây dựng quê hương",
+            "content": "Phần phù điêu bên trái khắc họa cảnh lao động, xây dựng và sản xuất công nghiệp. Hình ảnh này gợi nhắc Quảng Ngãi hôm nay đang phát triển với nhà máy, bến cảng và nhiều công trình mới. Phù điêu được làm nổi khối nên nhìn từ xa vẫn thấy rõ.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 54,
+            "pitch": 26,
+            "title": "Phù điêu đấu tranh cách mạng",
+            "content": "Phần phù điêu bên phải thể hiện đoàn người đông đảo cùng cờ bay, gợi nhớ các cuộc đấu tranh của nhân dân. Hai phần phù điêu hợp lại kể câu chuyện quê hương từ đấu tranh giành độc lập đến xây dựng đất nước.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 104,
+            "pitch": -5,
+            "title": "Mô hình nhà mái tranh",
+            "content": "Ở góc sảnh có mô hình ngôi nhà mái tranh, kiểu nhà quen thuộc của nhiều làng quê xưa. Mái lợp bằng tranh hoặc lá giúp nhà mát vào mùa hè, nhưng phải thay mới sau vài năm.",
+            "verify": true
+          },
+          {
+            "type": "LINK",
+            "yaw": -110,
+            "pitch": -8,
+            "title": "Đi tới không gian văn hoá các dân tộc",
+            "target": "tang-1"
+          },
+          {
+            "type": "LINK",
+            "yaw": -70,
+            "pitch": -5,
+            "title": "Đi tới phòng văn hoá Sa Huỳnh",
+            "target": "van-hoa-sa-huynh"
+          },
+          {
+            "type": "LINK",
+            "yaw": 137,
+            "pitch": -8,
+            "title": "Đi tới tầng 2",
+            "target": "tang-2"
+          },
+          {
+            "type": "LINK",
+            "yaw": 178,
+            "pitch": -10,
+            "title": "Đi tới sân trước",
+            "target": "san-truoc"
+          }
+        ]
+      },
+      {
+        "slug": "tang-1",
+        "title": "Tầng 1 – Không gian văn hoá các dân tộc",
+        "defaultYaw": 0,
+        "defaultPitch": -5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 2.8,
+            "pitch": -5.6,
+            "title": "Trang phục truyền thống các dân tộc",
+            "content": "Những bộ trang phục được dệt từ vải thổ cẩm với hoa văn nhiều màu sắc. Mỗi dân tộc ở miền núi Quảng Ngãi như Hrê, Cor, Ca Dong có cách dệt và phối màu riêng. Hoa văn thường lấy cảm hứng từ thiên nhiên như núi, sông, cây cối và con vật."
+          },
+          {
+            "type": "INFO",
+            "yaw": 64.7,
+            "pitch": -2.8,
+            "title": "Tượng gỗ dân gian",
+            "content": "Các bức tượng gỗ được đẽo gọt bằng tay, dáng người mộc mạc nhưng rất sinh động. Đồng bào miền núi thường đặt tượng gỗ ở nhà mồ hoặc nơi diễn ra nghi lễ để thể hiện tín ngưỡng của mình.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 143.4,
+            "pitch": -14,
+            "title": "Gùi và đồ đan lát",
+            "content": "Chiếc gùi được đan bằng mây, tre, là vật dụng không thể thiếu của đồng bào miền núi. Người ta đeo gùi trên lưng để mang lúa, ngô, củi và nước từ rẫy về nhà. Đan một chiếc gùi đẹp đòi hỏi sự khéo léo và nhiều ngày làm việc."
+          },
+          {
+            "type": "INFO",
+            "yaw": -11,
+            "pitch": 21,
+            "title": "Ảnh tư liệu đời sống đồng bào",
+            "content": "Những bức ảnh treo trên cao ghi lại sinh hoạt hằng ngày, lễ hội và lao động của đồng bào các dân tộc. Ảnh tư liệu giúp ta thấy các hiện vật trong bảo tàng từng được sử dụng như thế nào trong cuộc sống thật."
+          },
+          {
+            "type": "INFO",
+            "yaw": -171.6,
+            "pitch": -21,
+            "title": "Ché – chum quý của đồng bào",
+            "content": "Ché là loại chum gốm được đồng bào các dân tộc miền núi rất quý trọng. Ché dùng để ủ rượu cần trong lễ hội và từng được xem là tài sản, thể hiện sự giàu có của gia đình."
+          },
+          {
+            "type": "LINK",
+            "yaw": -90,
+            "pitch": -5.6,
+            "title": "Đi tới sảnh trung tâm",
+            "target": "sanh-trung-tam"
+          }
+        ]
+      },
+      {
+        "slug": "van-hoa-sa-huynh",
+        "title": "Phòng trưng bày văn hoá Sa Huỳnh",
+        "defaultYaw": -5,
+        "defaultPitch": 5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -14.8,
+            "pitch": 14.4,
+            "title": "Văn hoá Sa Huỳnh là gì?",
+            "content": "Quảng Ngãi là nơi đầu tiên phát hiện di tích văn hoá Sa Huỳnh, vào năm 1909, trên các cồn cát ven biển Sa Huỳnh (Đức Phổ). Tên Sa Huỳnh sau đó trở thành tên gọi chung của nền văn hoá thời đại kim khí ở miền Trung Việt Nam, cách ngày nay khoảng 3.000 – 2.000 năm. Nét đặc trưng của văn hoá này là mộ chum, bên trong có đồ tùy táng như trang sức bằng đá quý, thủy tinh, công cụ bằng đá, bằng đồng và đồ gốm."
+          },
+          {
+            "type": "INFO",
+            "yaw": 8.1,
+            "pitch": 12.6,
+            "title": "Bản đồ di tích khảo cổ Quảng Ngãi",
+            "content": "Bản đồ đánh dấu các di tích khảo cổ thời đại đồ đá và thời đại kim khí ở Quảng Ngãi. Di tích Sa Huỳnh phân bố dọc các cồn cát ven biển từ Sa Huỳnh đến Dung Quất và ra tận đảo Lý Sơn, tiêu biểu là Long Thạnh, Phú Khương, Thạnh Đức, Bình Châu, Gò Quê, Xóm Ốc, Suối Chình. Em hãy thử tìm trên bản đồ di tích gần nơi em ở nhất."
+          },
+          {
+            "type": "INFO",
+            "yaw": 54,
+            "pitch": -7.2,
+            "title": "Gốm và công cụ đá cổ",
+            "content": "Tủ kính trưng bày đồ gốm và công cụ bằng đá của người xưa. Gốm Sa Huỳnh nổi bật với hoa văn tô màu đỏ và màu đen ánh chì, còn công cụ đá được mài nhẵn để chặt, cắt, đào đất. Những hiện vật này cho thấy kỹ thuật làm gốm và chế tác đá thời ấy đã khá phát triển."
+          },
+          {
+            "type": "INFO",
+            "yaw": 134.1,
+            "pitch": -13.5,
+            "title": "Linga – yoni của người Chăm",
+            "content": "Hiện vật bằng đá này có dạng linga – yoni, một biểu tượng tín ngưỡng thường gặp trong các đền tháp Chăm Pa. Trên đất Quảng Ngãi còn nhiều dấu tích của văn hoá Chăm Pa, xuất hiện sau thời kỳ văn hoá Sa Huỳnh.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 178,
+            "pitch": -10.8,
+            "title": "Tượng đá Chăm trong tủ kính",
+            "content": "Trong tủ kính là một pho tượng ngồi mang phong cách điêu khắc Chăm Pa. Người Chăm xưa rất giỏi tạc tượng đá và xây tháp gạch, để lại nhiều công trình nghệ thuật độc đáo ở miền Trung.",
+            "verify": true
+          },
+          {
+            "type": "LINK",
+            "yaw": -112,
+            "pitch": -12,
+            "title": "Đi tới sảnh trung tâm",
+            "target": "sanh-trung-tam"
+          },
+          {
+            "type": "LINK",
+            "yaw": -140,
+            "pitch": -8,
+            "title": "Đi tới phòng văn hoá các dân tộc",
+            "target": "cac-dan-toc"
+          }
+        ]
+      },
+      {
+        "slug": "cac-dan-toc",
+        "title": "Văn hoá các dân tộc thiểu số",
+        "defaultYaw": 0,
+        "defaultPitch": -3,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 0,
+            "pitch": -3.6,
+            "title": "Trang phục trên nền thổ cẩm",
+            "content": "Trên bục trải thổ cẩm là trang phục truyền thống của đồng bào các dân tộc miền núi Quảng Ngãi. Trang phục thường gồm váy, áo, khố và tấm choàng, được dệt thủ công từ vải thổ cẩm. Màu đỏ, đen và trắng là những màu thường gặp trên vải."
+          },
+          {
+            "type": "INFO",
+            "yaw": 36,
+            "pitch": 5.4,
+            "title": "Bộ chiêng trong tủ kính",
+            "content": "Chiêng là nhạc cụ bằng đồng rất quan trọng trong đời sống tinh thần của đồng bào các dân tộc miền núi. Tiếng chiêng vang lên trong lễ hội, lễ mừng lúa mới, cưới hỏi và các nghi lễ của cộng đồng.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 64.8,
+            "pitch": -2.7,
+            "title": "Tượng gỗ nhà mồ",
+            "content": "Những bức tượng gỗ này thường được dựng quanh nhà mồ trong nghi lễ tiễn đưa người đã khuất. Tượng diễn tả người và con vật với nhiều tư thế, thể hiện tình cảm của người sống dành cho người đã mất.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 136.8,
+            "pitch": -12.6,
+            "title": "Đồ đan lát bằng tre, mây",
+            "content": "Gùi, giỏ, nong, nia được đan từ tre, mây, lồ ô – những vật liệu sẵn có trong rừng. Mỗi loại có công dụng riêng: gùi để mang vác, giỏ để đựng đồ, nong nia để phơi và sàng lúa gạo."
+          },
+          {
+            "type": "INFO",
+            "yaw": -172.8,
+            "pitch": -19.8,
+            "title": "Ché rượu cần",
+            "content": "Chiếc ché với những cần trúc cắm sẵn dùng để uống rượu cần. Trong lễ hội, mọi người quây quần quanh ché, lần lượt uống bằng cần để thể hiện sự đoàn kết và lòng mến khách."
+          },
+          {
+            "type": "INFO",
+            "yaw": -144,
+            "pitch": 18,
+            "title": "Chân dung người cao tuổi",
+            "content": "Những bức ảnh chân dung ghi lại gương mặt các bậc cao niên của đồng bào miền núi. Già làng là người có uy tín, hiểu biết phong tục và giữ vai trò dẫn dắt cộng đồng trong làng.",
+            "verify": true
+          },
+          {
+            "type": "LINK",
+            "yaw": -92,
+            "pitch": -8,
+            "title": "Đi tới sảnh trung tâm",
+            "target": "sanh-trung-tam"
+          },
+          {
+            "type": "LINK",
+            "yaw": -120,
+            "pitch": -10,
+            "title": "Đi tới phòng văn hoá Sa Huỳnh",
+            "target": "van-hoa-sa-huynh"
+          },
+          {
+            "type": "LINK",
+            "yaw": 100,
+            "pitch": -12,
+            "title": "Đi tới khu văn hoá dân tộc Kinh",
+            "target": "dan-toc-kinh"
+          }
+        ]
+      },
+      {
+        "slug": "dan-toc-kinh",
+        "title": "Văn hoá dân tộc Kinh (Việt)",
+        "defaultYaw": 0,
+        "defaultPitch": 5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 1.8,
+            "pitch": 24,
+            "title": "Văn hoá dân tộc Kinh (Việt)",
+            "content": "Khu trưng bày giới thiệu đời sống của người Kinh (Việt) ở vùng đồng bằng và ven biển Quảng Ngãi. Người Kinh sống chủ yếu bằng nghề trồng lúa nước, đánh bắt hải sản và nhiều nghề thủ công truyền thống."
+          },
+          {
+            "type": "INFO",
+            "yaw": 0,
+            "pitch": -36,
+            "title": "Cối xay lúa",
+            "content": "Đây là chiếc cối xay lúa, dụng cụ quen thuộc của nhà nông xưa. Người ta đổ thóc vào cối rồi quay để tách vỏ trấu ra khỏi hạt gạo. Ngày nay máy xay xát đã thay thế, nhưng cối xay vẫn gợi nhớ nếp sống làng quê.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 108,
+            "pitch": -46.8,
+            "title": "Khung dệt chiếu",
+            "content": "Khung dệt và những tấm chiếu kẻ sọc màu cho thấy nghề dệt chiếu thủ công. Người thợ dùng sợi cói (lác) đã nhuộm màu, luồn từng sợi qua khung để tạo hoa văn trên chiếu. Chiếc chiếu gắn bó với sinh hoạt hằng ngày của mỗi gia đình Việt."
+          },
+          {
+            "type": "INFO",
+            "yaw": 108,
+            "pitch": -1,
+            "title": "Ảnh lễ hội và nghề biển",
+            "content": "Bức tường ảnh ghi lại lễ hội, ghe thuyền và cảnh đánh bắt cá của ngư dân. Quảng Ngãi có bờ biển dài, nên nghề biển và các lễ hội của cư dân ven biển đã gắn bó với người dân từ lâu đời."
+          },
+          {
+            "type": "INFO",
+            "yaw": 144,
+            "pitch": 0,
+            "title": "Bức tranh sơn mài",
+            "content": "Bức tranh có màu sắc và bề mặt bóng giống tranh sơn mài, một loại hình nghệ thuật truyền thống của Việt Nam. Tranh sơn mài thường vẽ cảnh làng quê, sinh hoạt và lao động của người dân.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -119,
+            "pitch": -18,
+            "title": "Chum gốm trong tủ kính",
+            "content": "Trong tủ kính là một chiếc chum gốm của người Việt xưa. Chum dùng để đựng nước, lúa gạo hoặc muối, mắm và là vật dụng quen thuộc trong mỗi gia đình nông thôn."
+          },
+          {
+            "type": "LINK",
+            "yaw": -60,
+            "pitch": -10,
+            "title": "Đi tới khu văn hoá dân tộc Cor",
+            "target": "dan-toc-cor"
+          },
+          {
+            "type": "LINK",
+            "yaw": 172.8,
+            "pitch": -10.8,
+            "title": "Đi tới sảnh trung tâm",
+            "target": "sanh-trung-tam"
+          }
+        ]
+      },
+      {
+        "slug": "dan-toc-cor",
+        "title": "Văn hoá dân tộc Cor",
+        "defaultYaw": -10,
+        "defaultPitch": 5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -3.1,
+            "pitch": 25.2,
+            "title": "Văn hoá dân tộc Cor",
+            "content": "Người Cor là một trong những dân tộc thiểu số sinh sống lâu đời ở miền núi Quảng Ngãi. Khu trưng bày giới thiệu trang phục, đồ trang sức, nhà ở và lễ hội của người Cor."
+          },
+          {
+            "type": "INFO",
+            "yaw": -20.7,
+            "pitch": -1.8,
+            "title": "Đời sống của người Cor",
+            "content": "Theo bảng giới thiệu, người Cor sống chủ yếu ở vùng Trà Bồng (Quảng Ngãi) và một phần ở Quảng Nam. Kinh tế truyền thống của họ dựa vào làm rẫy, cùng với trồng cây trầu không và cây quế. Tín ngưỡng dân gian của người Cor gắn với các giai đoạn trong vòng đời con người."
+          },
+          {
+            "type": "INFO",
+            "yaw": 17,
+            "pitch": 10.8,
+            "title": "Lễ hội và điệu múa Cà đáo",
+            "content": "Những bức ảnh ghi lại không khí lễ hội của người Cor với tiếng chiêng, ché rượu và các điệu múa truyền thống. Bảng giới thiệu có nhắc đến múa Cà đáo, một nét đẹp trong sinh hoạt văn hoá cộng đồng của người Cor.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 54,
+            "pitch": -21.6,
+            "title": "Chuỗi hạt trang sức",
+            "content": "Trong tủ kính là các chuỗi hạt cườm nhiều màu, đồ trang sức quen thuộc của đồng bào. Hạt cườm được đeo ở cổ, ở tay hoặc đính trên trang phục để làm đẹp trong những ngày lễ."
+          },
+          {
+            "type": "INFO",
+            "yaw": 51.3,
+            "pitch": -7.2,
+            "title": "Trang phục truyền thống người Cor",
+            "content": "Hai ma-nơ-canh mặc trang phục truyền thống của người Cor, đứng cạnh những chiếc ché quý. Trang phục được dệt thủ công với các dải hoa văn trang trí, thể hiện sự khéo léo của người phụ nữ."
+          },
+          {
+            "type": "INFO",
+            "yaw": 134.1,
+            "pitch": -7.2,
+            "title": "Mô hình nhà sàn",
+            "content": "Mô hình nhà sàn mô phỏng kiểu nhà truyền thống của đồng bào miền núi. Nhà sàn giúp tránh ẩm thấp, thú dữ và là nơi cả gia đình sinh hoạt, cất giữ lúa gạo."
+          },
+          {
+            "type": "LINK",
+            "yaw": -79,
+            "pitch": -8,
+            "title": "Đi tới khu văn hoá dân tộc Kinh",
+            "target": "dan-toc-kinh"
+          }
+        ]
+      },
+      {
+        "slug": "tang-2",
+        "title": "Tầng 2 – Biển đảo và truyền thống yêu nước",
+        "defaultYaw": 175,
+        "defaultPitch": 0,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -156.6,
+            "pitch": 5.4,
+            "title": "Ghe câu – con thuyền vượt biển",
+            "content": "Ghe câu là loại thuyền của ngư dân ven biển Nam Trung Bộ, dùng để đi đánh bắt xa bờ dài ngày. Ghe có buồm và những kỹ thuật lái buồm riêng như “chạy vát”, “chạy ganh”. Từ cuối thế kỷ XVI đến những năm 1830, nhà nước phong kiến Việt Nam đã dùng ghe câu chở binh lính, dân phu ra quần đảo Hoàng Sa và Trường Sa để tuần tra, tìm kiếm sản vật."
+          },
+          {
+            "type": "INFO",
+            "yaw": 146,
+            "pitch": -12,
+            "title": "Thân ghe câu bằng gỗ",
+            "content": "Đây là phần thân của một chiếc ghe câu bằng gỗ được đưa về bảo tàng để gìn giữ. Nhìn những tấm ván ghép và sườn ghe, em có thể hình dung các thế hệ ngư dân đã vượt sóng gió ra khơi như thế nào."
+          },
+          {
+            "type": "INFO",
+            "yaw": 70.2,
+            "pitch": 0,
+            "title": "Lễ Khao lề thế lính Hoàng Sa",
+            "content": "Bảng ảnh giới thiệu Lễ Khao lề thế lính Hoàng Sa trên đảo Lý Sơn, một Di sản văn hóa phi vật thể quốc gia. Nghi lễ tưởng nhớ những người lính trong hải đội Hoàng Sa xưa đã vượt biển ra canh giữ, khai thác quần đảo. Đây là bằng chứng lịch sử quý về chủ quyền của Việt Nam đối với Hoàng Sa."
+          },
+          {
+            "type": "INFO",
+            "yaw": 34.2,
+            "pitch": -2.7,
+            "title": "Quảng Ngãi với phong trào Tây Sơn",
+            "content": "Các bảng đỏ giới thiệu những văn nhân, võ tướng người Quảng Ngãi đã tham gia phong trào nông dân Tây Sơn (1771–1802). Nhiều người con của Quảng Ngãi đã góp sức cùng nghĩa quân Tây Sơn trong cuộc đấu tranh chống áp bức và chống ngoại xâm.",
+            "verify": true
+          },
+          {
+            "type": "LINK",
+            "yaw": 0,
+            "pitch": -20,
+            "title": "Đi tới khu phong trào yêu nước 1885–1930",
+            "target": "phong-trao-giai-phong"
+          },
+          {
+            "type": "LINK",
+            "yaw": 115,
+            "pitch": -10,
+            "title": "Đi tới khu Cách mạng Tháng Tám",
+            "target": "chong-phap-2"
+          },
+          {
+            "type": "LINK",
+            "yaw": -95,
+            "pitch": -15,
+            "title": "Đi tới sảnh trung tâm",
+            "target": "sanh-trung-tam"
+          }
+        ]
+      },
+      {
+        "slug": "phong-trao-giai-phong",
+        "title": "Phong trào đấu tranh trước khi có Đảng (1885–1930)",
+        "defaultYaw": 0,
+        "defaultPitch": 10,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 2.8,
+            "pitch": 28.7,
+            "title": "Phong trào đấu tranh 1885–1930",
+            "content": "Đây là khu trưng bày “Phong trào đấu tranh của nhân dân Quảng Ngãi trước khi có Đảng (1885–1930)”. Trong thời gian này, nhân dân Quảng Ngãi liên tục đứng lên chống thực dân Pháp, mở đầu là phong trào Cần Vương và tiếp nối bằng các phong trào yêu nước đầu thế kỷ XX."
+          },
+          {
+            "type": "INFO",
+            "yaw": -44.2,
+            "pitch": 4.2,
+            "title": "Những nhân vật yêu nước tiêu biểu",
+            "content": "Bảng đỏ ghi tên một số nhân vật tiêu biểu của phong trào yêu nước chống Pháp ở Quảng Ngãi trước khi có Đảng. Trong đó có Lê Trung Đình, Nguyễn Tự Tân, Nguyễn Bá Loan, Thái Thú, Trần Du, Lê Đình Cẩn, Lê Tựu Khiết, Lê Ngung, Nguyễn Thụy, Trần Kỳ Phong và Võ Thị Đệ. Bảo tàng nằm trên đường Lê Trung Đình, mang tên một trong những nhân vật ấy."
+          },
+          {
+            "type": "INFO",
+            "yaw": -66.7,
+            "pitch": 5.6,
+            "title": "Tranh nghĩa quân chống Pháp",
+            "content": "Bức tranh lớn tái hiện cảnh nghĩa quân chiến đấu chống thực dân Pháp. Dù vũ khí thô sơ, nghĩa quân vẫn dũng cảm chiến đấu để bảo vệ quê hương.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 0,
+            "pitch": 8.4,
+            "title": "Chân dung các chí sĩ yêu nước",
+            "content": "Hàng ảnh chân dung giới thiệu các chí sĩ, nghĩa sĩ tiêu biểu của Quảng Ngãi trong giai đoạn 1885–1930. Em hãy đọc chú thích dưới mỗi ảnh để biết tên và đóng góp của từng người.",
+            "verify": true
+          },
+          {
+            "type": "LINK",
+            "yaw": 115,
+            "pitch": -10,
+            "title": "Đi tới khu Cách mạng Tháng Tám",
+            "target": "chong-phap-2"
+          },
+          {
+            "type": "LINK",
+            "yaw": 180,
+            "pitch": -20,
+            "title": "Đi tới khu biển đảo và ghe câu",
+            "target": "tang-2"
+          }
+        ]
+      },
+      {
+        "slug": "chong-phap-2",
+        "title": "Cách mạng Tháng Tám và kháng chiến chống Pháp",
+        "defaultYaw": 0,
+        "defaultPitch": 5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -4,
+            "pitch": 13.5,
+            "title": "Nghị quyết khen thưởng năm 1949",
+            "content": "Đây là Nghị quyết khen thưởng của Ban Chấp hành Trung ương Đảng, ký ngày 31-10-1949. Nghị quyết ghi nhận trong Cách mạng Tháng Tám, Quảng Ngãi là tỉnh dẫn đầu Nam Trung Bộ trong việc đánh Nhật, giành chính quyền. Từ ngày 23-8-1945, Quảng Ngãi đóng góp nhiều cán bộ, chiến sĩ nhất cho kháng chiến và là nơi đầu tiên ở Nam Trung Bộ tổ chức sản xuất vũ khí. Trung ương đã tặng Đảng bộ Quảng Ngãi ảnh Hồ Chủ tịch, ảnh đồng chí Trường Chinh cùng sách báo của Đảng."
+          },
+          {
+            "type": "INFO",
+            "yaw": 112.5,
+            "pitch": -3.6,
+            "title": "Lò rèn vũ khí kháng chiến",
+            "content": "Mô hình dưới mái tranh tái hiện một lò rèn, nơi thợ thủ công rèn dao, giáo và sản xuất vũ khí phục vụ kháng chiến. Những xưởng nhỏ như thế giúp quân dân Quảng Ngãi tự trang bị vũ khí để đánh giặc.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 165.6,
+            "pitch": 1.8,
+            "title": "Tỉnh ủy lâm thời tháng 12/1944",
+            "content": "Bảng đỏ ghi danh sách các đồng chí trong Tỉnh ủy lâm thời Quảng Ngãi, thành lập tháng 12 năm 1944. Trong danh sách có các đồng chí Trần Lương, Phạm Kiệt, Nguyễn Đôn, Trần Quý Hai. Tỉnh ủy lâm thời đã lãnh đạo phong trào cách mạng trong tỉnh, chuẩn bị cho cuộc khởi nghĩa giành chính quyền năm 1945.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -156.6,
+            "pitch": 0,
+            "title": "Sa bàn căn cứ cách mạng",
+            "content": "Sa bàn tái hiện vùng núi rừng với túp lều tranh, nơi cán bộ cách mạng hoạt động bí mật. Chú thích có nhắc đến Tỉnh ủy lâm thời và Khởi nghĩa Ba Tơ (tháng 3 năm 1945), cuộc khởi nghĩa vũ trang nổi tiếng của Quảng Ngãi dẫn tới sự ra đời của Đội du kích Ba Tơ.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 52,
+            "pitch": 5.4,
+            "title": "Bản đồ và ảnh tư liệu",
+            "content": "Bản đồ và các ảnh tư liệu cho thấy diễn biến cách mạng và kháng chiến trên đất Quảng Ngãi. Em hãy quan sát các ký hiệu trên bản đồ để biết những nơi đã diễn ra sự kiện quan trọng."
+          },
+          {
+            "type": "LINK",
+            "yaw": -94,
+            "pitch": -8,
+            "title": "Đi tới khu kháng chiến chống Mỹ",
+            "target": "chong-phap"
+          },
+          {
+            "type": "LINK",
+            "yaw": 36,
+            "pitch": -10,
+            "title": "Đi tới khu phong trào yêu nước 1885–1930",
+            "target": "phong-trao-giai-phong"
+          }
+        ]
+      },
+      {
+        "slug": "chong-phap",
+        "title": "Quảng Ngãi kháng chiến chống Mỹ (1961–1969)",
+        "defaultYaw": 0,
+        "defaultPitch": 10,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -3.6,
+            "pitch": 32.4,
+            "title": "Quảng Ngãi kháng chiến chống Mỹ",
+            "content": "Khu trưng bày “Quảng Ngãi kháng chiến chống Mỹ (1961–1969)” giới thiệu những năm tháng chiến đấu gian khổ mà anh dũng của quân dân Quảng Ngãi. Trong giai đoạn này, Quảng Ngãi ghi dấu nhiều chiến thắng vang dội như Ba Gia và Vạn Tường năm 1965."
+          },
+          {
+            "type": "INFO",
+            "yaw": -46,
+            "pitch": 6.3,
+            "title": "Lời nhận xét về trận Ba Gia",
+            "content": "Bảng trích lời nhận xét: trận Ba Gia là “một mẫu mực về chủ nghĩa anh hùng cách mạng”, có nghệ thuật chỉ huy giỏi và sự chuẩn bị chu đáo. Lời nhận xét được ghi là của Đại tướng Nguyễn Chí Thanh.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 45,
+            "pitch": 5.4,
+            "title": "Bản đồ chiến dịch Ba Gia 1965",
+            "content": "Bản đồ “Diễn biến chiến dịch Ba Gia Bắc Quảng Ngãi hè 1965” thể hiện các mũi tiến công của quân giải phóng. Chiến thắng Ba Gia góp phần làm thất bại chiến lược “Chiến tranh đặc biệt” của Mỹ ở miền Nam. Em hãy theo dõi các mũi tên trên bản đồ để thấy cách quân ta bao vây, tiêu diệt địch."
+          },
+          {
+            "type": "INFO",
+            "yaw": 172,
+            "pitch": -25,
+            "title": "Sa bàn chiến thắng Vạn Tường",
+            "content": "Sa bàn tái hiện địa hình trận Vạn Tường (tháng 8 năm 1965) ở vùng ven biển Bình Sơn. Đây là trận đầu tiên quân giải phóng đánh thắng quân viễn chinh Mỹ trên chiến trường miền Nam, mở đầu cao trào “Tìm Mỹ mà đánh, lùng ngụy mà diệt”.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -86.4,
+            "pitch": -7.2,
+            "title": "Vật dụng sinh hoạt và súng cối",
+            "content": "Hốc trưng bày có nồi nấu, hộp đựng và một khẩu súng cối, những hiện vật gắn với đời sống và chiến đấu của bộ đội, du kích. Từ những vật dụng giản dị này, ta hiểu thêm sự gian khổ và tinh thần lạc quan của người chiến sĩ.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 102.6,
+            "pitch": 3.6,
+            "title": "Lá cờ trong tủ kính",
+            "content": "Lá cờ nửa đỏ nửa xanh có ngôi sao vàng ở giữa là cờ của Mặt trận Dân tộc Giải phóng miền Nam Việt Nam. Lá cờ từng tung bay trong nhiều trận đánh và cuộc đấu tranh của nhân dân miền Nam.",
+            "verify": true
+          },
+          {
+            "type": "LINK",
+            "yaw": 75,
+            "pitch": -10,
+            "title": "Đi tới khu Cách mạng Tháng Tám",
+            "target": "chong-phap-2"
+          },
+          {
+            "type": "LINK",
+            "yaw": -130,
+            "pitch": -10,
+            "title": "Đi tới khu biển đảo và ghe câu",
+            "target": "tang-2"
+          }
+        ]
+      }
+    ]
+  },
+  "khu-luu-niem-pham-van-dong": {
+    "placeName": "Khu lưu niệm Thủ tướng Phạm Văn Đồng",
+    "scenes": [
+      {
+        "slug": "san-1",
+        "title": "Khuôn viên vườn cây",
+        "defaultYaw": 0,
+        "defaultPitch": -5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 0,
+            "pitch": 8,
+            "title": "Thủ tướng Phạm Văn Đồng",
+            "content": "Khu lưu niệm được xây dựng để tưởng nhớ Thủ tướng Phạm Văn Đồng (1906–2000), người con của quê hương Mộ Đức, Quảng Ngãi. Ông là học trò xuất sắc và người cộng sự gần gũi của Chủ tịch Hồ Chí Minh, đứng đầu Chính phủ suốt hơn 30 năm (1955–1987). Cả cuộc đời ông dành cho sự nghiệp cách mạng, cho giáo dục và văn hoá của dân tộc."
+          },
+          {
+            "type": "INFO",
+            "yaw": -35,
+            "pitch": -12,
+            "title": "Vườn cây xanh mát",
+            "content": "Khuôn viên được trồng nhiều hàng cây cảnh và bồn hoa cắt tỉa gọn gàng. Không gian xanh, yên tĩnh giúp khách tham quan cảm nhận sự trang nghiêm khi bước vào khu lưu niệm."
+          },
+          {
+            "type": "INFO",
+            "yaw": 122,
+            "pitch": 12.6,
+            "title": "Các dãy nhà mái ngói đỏ",
+            "content": "Các công trình trong khu lưu niệm có mái ngói đỏ, gợi nét kiến trúc nhà truyền thống của làng quê miền Trung. Bên trong là nơi trưng bày hình ảnh, hiện vật về cuộc đời và sự nghiệp của Thủ tướng Phạm Văn Đồng."
+          },
+          {
+            "type": "LINK",
+            "yaw": 14,
+            "pitch": -10,
+            "title": "Đi tới sân cờ",
+            "target": "san-2"
+          }
+        ]
+      },
+      {
+        "slug": "san-2",
+        "title": "Sân cờ và các nhà trưng bày",
+        "defaultYaw": 10,
+        "defaultPitch": 5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 10,
+            "pitch": 35,
+            "title": "Lá cờ đỏ sao vàng",
+            "content": "Lá Quốc kỳ đỏ sao vàng tung bay giữa khuôn viên khu lưu niệm. Nền đỏ tượng trưng cho máu của những người đã hy sinh vì độc lập dân tộc, ngôi sao vàng năm cánh tượng trưng cho sự đoàn kết của các tầng lớp nhân dân."
+          },
+          {
+            "type": "INFO",
+            "yaw": 72,
+            "pitch": 7,
+            "title": "Nhà trưng bày có bậc thềm rộng",
+            "content": "Toà nhà có bậc thềm rộng là một trong những nơi trưng bày hình ảnh, tài liệu về Thủ tướng Phạm Văn Đồng. Khi vào nhà trưng bày, em nhớ giữ trật tự và không chạm tay vào hiện vật nhé.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -87,
+            "pitch": -7,
+            "title": "Cây cảnh trong chậu đỏ",
+            "content": "Những cây cảnh được trồng trong chậu màu đỏ, được chăm sóc và tạo dáng công phu. Cây cảnh góp phần làm cho khuôn viên thêm trang nhã."
+          },
+          {
+            "type": "LINK",
+            "yaw": 10,
+            "pitch": -14,
+            "title": "Đi tới sân trung tâm",
+            "target": "san-3"
+          },
+          {
+            "type": "LINK",
+            "yaw": 180,
+            "pitch": -10,
+            "title": "Đi tới vườn cây lối vào",
+            "target": "san-1"
+          }
+        ]
+      },
+      {
+        "slug": "san-3",
+        "title": "Sân trung tâm khu lưu niệm",
+        "defaultYaw": 0,
+        "defaultPitch": 5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -54,
+            "pitch": -20,
+            "title": "Cột cờ trên bệ đá",
+            "content": "Cột cờ được đặt trên bệ đá vững chắc giữa sân. Trên sân có hai lá Quốc kỳ tung bay, tạo không khí trang nghiêm cho khu lưu niệm."
+          },
+          {
+            "type": "INFO",
+            "yaw": -157,
+            "pitch": 3,
+            "title": "Các nhà quanh sân trung tâm",
+            "content": "Quanh sân trung tâm là các dãy nhà trưng bày hình ảnh, hiện vật và nhà tưởng niệm. Em có thể đi lần lượt từng nhà để tìm hiểu cuộc đời và sự nghiệp của Thủ tướng Phạm Văn Đồng."
+          },
+          {
+            "type": "INFO",
+            "yaw": 162,
+            "pitch": -16,
+            "title": "Cây cảnh có biển ghi chú",
+            "content": "Những chậu cây cảnh có gắn biển nhỏ ghi thông tin. Em hãy đến gần đọc biển để biết tên cây và câu chuyện gắn với nó."
+          },
+          {
+            "type": "LINK",
+            "yaw": -79,
+            "pitch": -4,
+            "title": "Đi tới nhà trưng bày 1",
+            "target": "nha-trung-bay-1"
+          },
+          {
+            "type": "LINK",
+            "yaw": 2,
+            "pitch": -4,
+            "title": "Đi tới nhà tưởng niệm",
+            "target": "nha-tuong-niem"
+          },
+          {
+            "type": "LINK",
+            "yaw": 115,
+            "pitch": -12,
+            "title": "Đi tới sân cờ",
+            "target": "san-2"
+          }
+        ]
+      },
+      {
+        "slug": "nha-trung-bay-1",
+        "title": "Nhà trưng bày 1",
+        "defaultYaw": 0,
+        "defaultPitch": -5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 0,
+            "pitch": -16,
+            "title": "Bộ bàn ghế trên bục",
+            "content": "Bộ bàn ghế được đặt trang trọng trên bục, phía sau có tấm biển ghi thông tin. Đây có thể là đồ dùng gắn với sinh hoạt hoặc công việc của Thủ tướng Phạm Văn Đồng. Em hãy đọc tấm biển để biết câu chuyện của hiện vật.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -117,
+            "pitch": -21.6,
+            "title": "Bàn ghi sổ lưu niệm",
+            "content": "Đây là bàn ghi sổ lưu niệm của Khu lưu niệm Thủ tướng Phạm Văn Đồng. Khách tham quan có thể viết vài dòng cảm nghĩ hoặc lời tri ân gửi đến Thủ tướng."
+          },
+          {
+            "type": "INFO",
+            "yaw": 111,
+            "pitch": -9.5,
+            "title": "Đồ dùng cá nhân giản dị",
+            "content": "Tủ kính trưng bày những đồ dùng hằng ngày như phích nước, ấm đun nước, ấm trà và bát đĩa. Những vật dụng giản dị này cho thấy lối sống thanh bạch, gần gũi của Thủ tướng Phạm Văn Đồng.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -94,
+            "pitch": 7,
+            "title": "Ảnh tư liệu về cuộc đời Thủ tướng",
+            "content": "Các bức ảnh trên tường ghi lại nhiều thời điểm trong cuộc đời hoạt động cách mạng của Thủ tướng Phạm Văn Đồng. Ông luôn gần gũi với nhân dân và đặc biệt quan tâm đến giáo dục, đến thế hệ trẻ."
+          },
+          {
+            "type": "LINK",
+            "yaw": -57,
+            "pitch": -8,
+            "title": "Đi tới nhà trưng bày 2",
+            "target": "nha-trung-bay-2"
+          },
+          {
+            "type": "LINK",
+            "yaw": -169,
+            "pitch": -8,
+            "title": "Đi tới sân trung tâm",
+            "target": "san-3"
+          }
+        ]
+      },
+      {
+        "slug": "nha-trung-bay-2",
+        "title": "Nhà trưng bày 2",
+        "defaultYaw": -30,
+        "defaultPitch": 0,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -28,
+            "pitch": -7,
+            "title": "Tủ trưng bày tài liệu",
+            "content": "Tủ kính lưu giữ các tài liệu, sách báo liên quan đến cuộc đời và sự nghiệp của Thủ tướng Phạm Văn Đồng. Ông cũng là tác giả của nhiều bài viết về văn hoá, giáo dục và việc giữ gìn sự trong sáng của tiếng Việt."
+          },
+          {
+            "type": "INFO",
+            "yaw": 74.7,
+            "pitch": 3.6,
+            "title": "Mong ước dành cho quê hương",
+            "content": "Tấm biển ghi lời mong ước của Thủ tướng dành cho quê hương Mộ Đức: trở nên giàu đẹp, với “xã hội đẹp, con người đẹp”. Dù làm việc ở xa, ông luôn dõi theo và quan tâm đến sự phát triển của quê nhà.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 138.6,
+            "pitch": -17,
+            "title": "Chiếc ghế mây",
+            "content": "Chiếc ghế mây dáng ngả lưng là đồ dùng giản dị, gợi nhớ những phút nghỉ ngơi, đọc sách. Hiện vật cho thấy nếp sống mộc mạc, gần gũi của Thủ tướng.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -102.6,
+            "pitch": 5.4,
+            "title": "Tường ảnh tư liệu",
+            "content": "Bức tường ảnh ghi lại các hoạt động của Thủ tướng Phạm Văn Đồng qua nhiều giai đoạn. Ông từng dẫn đầu phái đoàn Việt Nam Dân chủ Cộng hòa tại Hội nghị Giơ-ne-vơ năm 1954, góp phần quan trọng vào hoạt động ngoại giao của đất nước."
+          },
+          {
+            "type": "LINK",
+            "yaw": -65,
+            "pitch": -8,
+            "title": "Đi tới nhà trưng bày 1",
+            "target": "nha-trung-bay-1"
+          },
+          {
+            "type": "LINK",
+            "yaw": -149,
+            "pitch": -8,
+            "title": "Đi tới nhà tưởng niệm",
+            "target": "nha-tuong-niem"
+          }
+        ]
+      },
+      {
+        "slug": "nha-tuong-niem",
+        "title": "Nhà tưởng niệm",
+        "defaultYaw": 0,
+        "defaultPitch": 3,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 1,
+            "pitch": 6,
+            "title": "Ban thờ và tượng bán thân",
+            "content": "Ở vị trí trang trọng nhất là ban thờ với tượng bán thân bằng đồng của Thủ tướng Phạm Văn Đồng. Phía sau là bức tranh lớn vẽ biển và đảo, gợi nhớ quê hương miền biển. Khi vào đây, khách tham quan thường thắp hương và giữ yên lặng để bày tỏ lòng biết ơn."
+          },
+          {
+            "type": "INFO",
+            "yaw": -73.8,
+            "pitch": 4,
+            "title": "Tranh Thủ tướng và Fidel Castro",
+            "content": "Bức tranh thể hiện Thủ tướng Phạm Văn Đồng bên cạnh lãnh tụ Cuba Fidel Castro. Hình ảnh gợi nhắc tình hữu nghị thân thiết giữa nhân dân Việt Nam và nhân dân Cuba.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -57.6,
+            "pitch": -8,
+            "title": "Chiếc cồng trên giá gỗ",
+            "content": "Chiếc cồng treo trên giá gỗ thường được dùng trong các nghi lễ trang trọng. Tiếng cồng ngân vang tạo nên không khí linh thiêng nơi tưởng niệm."
+          },
+          {
+            "type": "LINK",
+            "yaw": -172,
+            "pitch": -8,
+            "title": "Đi tới nhà trưng bày 2",
+            "target": "nha-trung-bay-2"
+          },
+          {
+            "type": "LINK",
+            "yaw": 165,
+            "pitch": -8,
+            "title": "Đi tới sân trung tâm",
+            "target": "san-3"
+          }
+        ]
+      }
+    ]
+  },
+  "nguyen-nghiem": {
+    "placeName": "Khu tưởng niệm đồng chí Nguyễn Nghiêm",
+    "scenes": [
+      {
+        "slug": "san",
+        "title": "Sân khu tưởng niệm",
+        "defaultYaw": 3.6,
+        "defaultPitch": 5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 3.6,
+            "pitch": 14,
+            "title": "Nhà tưởng niệm đồng chí Nguyễn Nghiêm",
+            "content": "Toà nhà chính giữa là Nhà tưởng niệm đồng chí Nguyễn Nghiêm, Bí thư Tỉnh ủy đầu tiên của Đảng bộ tỉnh Quảng Ngãi. Ông là người trực tiếp lãnh đạo cao trào cách mạng 1930–1931 ở Quảng Ngãi."
+          },
+          {
+            "type": "INFO",
+            "yaw": -123,
+            "pitch": 13,
+            "title": "Nhà trưng bày",
+            "content": "Dãy nhà bên trái là nơi trưng bày hình ảnh, tài liệu và hiện vật về cuộc đời đồng chí Nguyễn Nghiêm. Nơi đây cũng giới thiệu phong trào cách mạng ở Quảng Ngãi những năm 1930–1931."
+          },
+          {
+            "type": "INFO",
+            "yaw": 45,
+            "pitch": -15,
+            "title": "Cột cờ trên bệ đá",
+            "content": "Cột cờ được dựng trên bệ đá vững chắc, trên đỉnh có cờ tung bay. Sân rộng phía trước là nơi diễn ra các buổi dâng hương và sinh hoạt truyền thống."
+          },
+          {
+            "type": "LINK",
+            "yaw": -123,
+            "pitch": -5,
+            "title": "Đi tới nhà trưng bày",
+            "target": "canh-1"
+          },
+          {
+            "type": "LINK",
+            "yaw": 3.6,
+            "pitch": -3,
+            "title": "Đi tới nhà tưởng niệm",
+            "target": "canh-2"
+          }
+        ]
+      },
+      {
+        "slug": "canh-1",
+        "title": "Nhà trưng bày",
+        "defaultYaw": 0,
+        "defaultPitch": 5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -10,
+            "pitch": 18,
+            "title": "Bí thư Tỉnh ủy đầu tiên",
+            "content": "Dòng chữ lớn ghi: “Thành lập Đảng bộ tỉnh, trở thành Bí thư Tỉnh ủy đầu tiên, trực tiếp lãnh đạo cao trào cách mạng 1930–1931 ở Quảng Ngãi”. Đó là những đóng góp nổi bật của đồng chí Nguyễn Nghiêm đối với quê hương. Các bức ảnh bên dưới kể lại hành trình hoạt động cách mạng của ông."
+          },
+          {
+            "type": "INFO",
+            "yaw": -40,
+            "pitch": 8,
+            "title": "Tỉnh ủy lâm thời đầu tiên",
+            "content": "Bảng đỏ ghi danh sách Tỉnh ủy lâm thời đầu tiên của Đảng bộ Quảng Ngãi, thành lập năm 1930. Đứng đầu danh sách là đồng chí Nguyễn Nghiêm. Từ đây, phong trào cách mạng ở Quảng Ngãi có sự lãnh đạo thống nhất của Đảng.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 46.5,
+            "pitch": 8,
+            "title": "Nông dân Đức Phổ nổi dậy",
+            "content": "Bảng trích ghi lại sự kiện tháng 10 năm 1930, hàng nghìn nông dân huyện Đức Phổ mang vũ khí thô sơ kéo đến vây huyện lỵ. Họ đập phá công đường, đốt sổ sách của chính quyền thực dân phong kiến. Đây là một trong những cuộc đấu tranh tiêu biểu của cao trào 1930–1931 ở Quảng Ngãi.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 93,
+            "pitch": 7,
+            "title": "Bản đồ các điểm treo cờ Đảng",
+            "content": "Bản đồ đánh dấu các điểm treo cờ Đảng ở Quảng Ngãi trong cao trào cách mạng 1930–1931. Treo cờ búa liềm ở nơi công cộng là cách khẳng định sự có mặt của Đảng và cổ vũ tinh thần đấu tranh của nhân dân.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 0,
+            "pitch": -15,
+            "title": "Hiện vật trong tủ kính",
+            "content": "Tủ kính trưng bày các hiện vật như trống, đèn và tài liệu gắn với phong trào cách mạng thời kỳ đó. Mỗi hiện vật là một chứng tích giúp ta hiểu thêm về cuộc đấu tranh gian khổ của các thế hệ cha ông.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -160,
+            "pitch": -35,
+            "title": "Sa bàn trong lồng kính",
+            "content": "Sa bàn mô phỏng địa hình, làng mạc nơi diễn ra các sự kiện cách mạng. Nhìn từ trên xuống, em có thể hình dung sông núi, đường đi và vị trí các địa điểm lịch sử.",
+            "verify": true
+          },
+          {
+            "type": "LINK",
+            "yaw": -150,
+            "pitch": -8,
+            "title": "Đi tới nhà tưởng niệm",
+            "target": "canh-2"
+          },
+          {
+            "type": "LINK",
+            "yaw": 160,
+            "pitch": -8,
+            "title": "Đi tới sân khu tưởng niệm",
+            "target": "san"
+          }
+        ]
+      },
+      {
+        "slug": "canh-2",
+        "title": "Nhà tưởng niệm",
+        "defaultYaw": -83,
+        "defaultPitch": 5,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -83,
+            "pitch": 2,
+            "title": "Ban thờ đồng chí Nguyễn Nghiêm",
+            "content": "Ban thờ trang nghiêm đặt ảnh chân dung, hai bên có tượng hạc và câu đối. Theo quan niệm của người Việt, hạc tượng trưng cho sự thanh cao và trường tồn. Khách đến thăm thường thắp nén hương tưởng nhớ người chiến sĩ cách mạng đã cống hiến cả cuộc đời cho quê hương."
+          },
+          {
+            "type": "INFO",
+            "yaw": -84,
+            "pitch": 27,
+            "title": "Hoành phi “Thanh sử lưu huy”",
+            "content": "Bức hoành phi phía trên ban thờ có bốn chữ Hán 青史留徽, đọc là “Thanh sử lưu huy”. Câu này có thể hiểu là công lao tốt đẹp được ghi lại mãi trong sử sách.",
+            "verify": true
+          },
+          {
+            "type": "LINK",
+            "yaw": 100,
+            "pitch": -5,
+            "title": "Đi tới sân khu tưởng niệm",
+            "target": "san"
+          }
+        ]
+      }
+    ]
+  },
+  "van-hoa-sa-huynh": {
+    "placeName": "Di chỉ và Nhà trưng bày văn hoá Sa Huỳnh",
+    "scenes": [
+      {
+        "slug": "nha-trung-bay",
+        "title": "Nhà trưng bày văn hoá Sa Huỳnh",
+        "defaultYaw": 0,
+        "defaultPitch": 0,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": 1.4,
+            "pitch": 2.3,
+            "title": "Giới thiệu văn hoá Sa Huỳnh",
+            "content": "Bảng giới thiệu khái quát về văn hoá Sa Huỳnh, nền văn hoá thời đại kim khí phát triển rực rỡ ở miền Trung Việt Nam cách ngày nay khoảng 3.000 – 2.000 năm. Sa Huỳnh là nơi đầu tiên tìm thấy những mộ chum đặc trưng, vì vậy tên vùng đất này được dùng để gọi cả nền văn hoá."
+          },
+          {
+            "type": "INFO",
+            "yaw": -31.8,
+            "pitch": 4.2,
+            "title": "Ảnh khai quật trên cồn cát",
+            "content": "Bức ảnh ghi lại cảnh khai quật khảo cổ trên những cồn cát ven biển. Cư dân Sa Huỳnh xưa thường chôn người chết trong chum gốm đặt trên các cồn cát này. Nhờ các cuộc khai quật, nhà khảo cổ đã tìm thấy nhiều mộ chum cùng đồ tùy táng quý."
+          },
+          {
+            "type": "INFO",
+            "yaw": 22.5,
+            "pitch": -7,
+            "title": "Đồ gốm chân cao trong tủ kính",
+            "content": "Trên bục là các tủ kính trưng bày bát, đĩa gốm có chân đế cao, kiểu đồ gốm thường gặp trong mộ chum Sa Huỳnh. Gốm được nặn bằng tay, nung ở nhiệt độ thấp và trang trí bằng hoa văn khắc vạch hoặc tô màu."
+          },
+          {
+            "type": "INFO",
+            "yaw": 67.5,
+            "pitch": -3,
+            "title": "Màn hình hình ảnh ba chiều",
+            "content": "Khối kim tự tháp bằng kính là thiết bị trình chiếu hình ảnh ba chiều (hologram). Công nghệ này giúp hiện vật cổ hiện lên sinh động như đang xoay tròn trước mắt người xem.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -138,
+            "pitch": -3,
+            "title": "Tủ hiện vật và ảnh tư liệu",
+            "content": "Các tủ kính bên trái trưng bày hiện vật kèm theo ảnh tư liệu về di tích. Em hãy quan sát kỹ để so sánh hiện vật thật với hình ảnh lúc chúng mới được tìm thấy."
+          },
+          {
+            "type": "LINK",
+            "yaw": -88.6,
+            "pitch": -5,
+            "title": "Đi tới phòng giới thiệu di tích",
+            "target": "nha-trung-bay-2"
+          }
+        ]
+      },
+      {
+        "slug": "nha-trung-bay-2",
+        "title": "Phòng giới thiệu di tích Sa Huỳnh",
+        "defaultYaw": -140,
+        "defaultPitch": 20,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -140.6,
+            "pitch": 44,
+            "title": "Di tích quốc gia đặc biệt",
+            "content": "Dòng chữ “Di tích quốc gia đặc biệt – Văn hóa Sa Huỳnh” cho biết đây là di tích có giá trị đặc biệt quan trọng của cả nước. Danh hiệu này dành cho những di tích tiêu biểu nhất về lịch sử, văn hoá và khoa học của Việt Nam."
+          },
+          {
+            "type": "INFO",
+            "yaw": 143,
+            "pitch": 68,
+            "title": "Bằng xếp hạng di tích",
+            "content": "Tấm bằng công nhận Di tích quốc gia đặc biệt được trưng bày trang trọng. Đây là niềm tự hào của người dân Quảng Ngãi, đồng thời nhắc nhở chúng ta có trách nhiệm cùng gìn giữ di tích."
+          },
+          {
+            "type": "INFO",
+            "yaw": 39.4,
+            "pitch": -6,
+            "title": "Sa bàn khu di tích",
+            "content": "Sa bàn mô phỏng địa hình vùng Sa Huỳnh với biển và các cồn cát nơi phát hiện di tích. Nhìn sa bàn, em sẽ hiểu vì sao cư dân cổ chọn sống gần biển để đánh bắt hải sản và giao thương bằng thuyền.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -25,
+            "pitch": 39,
+            "title": "Ảnh cảnh quan biển Sa Huỳnh",
+            "content": "Các bức ảnh giới thiệu cảnh quan ven biển Sa Huỳnh. Tên “Sa Huỳnh” có nghĩa là cát vàng, gắn với màu cát đặc trưng của vùng đất này."
+          },
+          {
+            "type": "LINK",
+            "yaw": 100,
+            "pitch": -10,
+            "title": "Đi tới bãi biển Sa Huỳnh",
+            "target": "bien-sa-huynh"
+          },
+          {
+            "type": "LINK",
+            "yaw": -152,
+            "pitch": -10,
+            "title": "Đi tới nhà trưng bày văn hoá Sa Huỳnh",
+            "target": "nha-trung-bay"
+          }
+        ]
+      },
+      {
+        "slug": "bien-sa-huynh",
+        "title": "Bãi biển Sa Huỳnh",
+        "defaultYaw": 0,
+        "defaultPitch": -3,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -3,
+            "pitch": -7,
+            "title": "Biển Sa Huỳnh",
+            "content": "Trước mặt là vùng biển Sa Huỳnh với những con sóng vỗ vào bờ cát. Từ hàng nghìn năm trước, cư dân Sa Huỳnh đã sống gắn bó với biển, đánh bắt hải sản và dùng thuyền buôn bán với nhiều vùng xa."
+          },
+          {
+            "type": "INFO",
+            "yaw": -82,
+            "pitch": -11,
+            "title": "Cồn cát ven biển",
+            "content": "Những cồn cát ven biển như thế này chính là nơi các nhà khảo cổ phát hiện mộ chum của cư dân Sa Huỳnh xưa. Lớp cát đã che phủ và giữ gìn các chum gốm cùng đồ tùy táng suốt hàng nghìn năm."
+          },
+          {
+            "type": "INFO",
+            "yaw": 87,
+            "pitch": -5.6,
+            "title": "Mũi đất xanh và hàng dừa",
+            "content": "Phía xa là mũi đất phủ cây xanh cùng hàng dừa ven biển, tạo nên cảnh đẹp đặc trưng của vùng biển miền Trung. Sa Huỳnh ngày nay còn nổi tiếng với nghề làm muối và đánh bắt cá."
+          },
+          {
+            "type": "INFO",
+            "yaw": -155,
+            "pitch": -35,
+            "title": "Ghềnh đá ven bờ",
+            "content": "Những tảng đá ven bờ được sóng biển bào mòn qua thời gian. Khi tham quan bãi biển, em hãy cẩn thận khi leo lên đá và cùng giữ gìn vệ sinh môi trường."
+          },
+          {
+            "type": "LINK",
+            "yaw": 180,
+            "pitch": -15,
+            "title": "Đi tới nhà trưng bày văn hoá Sa Huỳnh",
+            "target": "nha-trung-bay"
+          }
+        ]
+      }
+    ]
+  }
+}

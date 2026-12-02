@@ -1,0 +1,146 @@
+[
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "san-truoc",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "san-truoc-2",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "sanh-trung-tam",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "tang-1",
+    "width": 1280,
+    "height": 640
+  },
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "van-hoa-sa-huynh",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "cac-dan-toc",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "dan-toc-kinh",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "dan-toc-cor",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "tang-2",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "chong-phap",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "chong-phap-2",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "bao-tang-tong-hop-quang-ngai",
+    "scene": "phong-trao-giai-phong",
+    "width": 1280,
+    "height": 640
+  },
+  {
+    "place": "khu-luu-niem-pham-van-dong",
+    "scene": "san-1",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "khu-luu-niem-pham-van-dong",
+    "scene": "san-2",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "khu-luu-niem-pham-van-dong",
+    "scene": "san-3",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "khu-luu-niem-pham-van-dong",
+    "scene": "nha-trung-bay-1",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "khu-luu-niem-pham-van-dong",
+    "scene": "nha-trung-bay-2",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "khu-luu-niem-pham-van-dong",
+    "scene": "nha-tuong-niem",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "nguyen-nghiem",
+    "scene": "san",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "nguyen-nghiem",
+    "scene": "canh-1",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "nguyen-nghiem",
+    "scene": "canh-2",
+    "width": 3584,
+    "height": 1792
+  },
+  {
+    "place": "van-hoa-sa-huynh",
+    "scene": "nha-trung-bay",
+    "width": 1280,
+    "height": 640
+  },
+  {
+    "place": "van-hoa-sa-huynh",
+    "scene": "nha-trung-bay-2",
+    "width": 1280,
+    "height": 576
+  },
+  {
+    "place": "van-hoa-sa-huynh",
+    "scene": "bien-sa-huynh",
+    "width": 1280,
+    "height": 640
+  }
+]

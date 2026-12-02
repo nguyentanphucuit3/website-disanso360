@@ -1,0 +1,386 @@
+// Di sản số 360° — mô hình dữ liệu
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  STUDENT
+  TEACHER
+  ADMIN
+}
+
+enum QuestionType {
+  MCQ
+  ESSAY
+}
+
+enum Level {
+  NHAN_BIET
+  THONG_HIEU
+  VAN_DUNG
+}
+
+enum HotspotType {
+  INFO
+  QUESTION
+  LINK
+}
+
+enum Phase {
+  PRE
+  POST
+  PRACTICE
+}
+
+enum SubmissionStatus {
+  IN_PROGRESS
+  SUBMITTED
+  GRADED
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+// ───────── Trường, lớp, người dùng ─────────
+
+model School {
+  id        String   @id @default(cuid())
+  name      String
+  address   String?
+  createdAt DateTime @default(now())
+  classes   Class[]
+  users     User[]
+}
+
+model Class {
+  id         String         @id @default(cuid())
+  name       String // ví dụ "8D"
+  grade      Int // 6..9
+  schoolYear String // ví dụ "2026-2027"
+  schoolId   String
+  school     School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  students   User[]         @relation("ClassStudents")
+  teachers   ClassTeacher[]
+  assignments Assignment[]
+  createdAt  DateTime       @default(now())
+
+  @@unique([schoolId, name, schoolYear])
+}
+
+model ClassTeacher {
+  classId   String
+  teacherId String
+  class     Class @relation(fields: [classId], references: [id], onDelete: Cascade)
+  teacher   User  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  @@id([classId, teacherId])
+}
+
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  passwordHash String
+  fullName     String
+  role         Role
+  isActive     Boolean   @default(true)
+  schoolId     String?
+  school       School?   @relation(fields: [schoolId], references: [id], onDelete: SetNull)
+  classId      String?
+  class        Class?    @relation("ClassStudents", fields: [classId], references: [id], onDelete: SetNull)
+  createdAt    DateTime  @default(now())
+  lastLoginAt  DateTime?
+
+  teaching     ClassTeacher[]
+  assignmentsCreated Assignment[]
+  submissions  Submission[] @relation("StudentSubmissions")
+  graded       Submission[] @relation("GradedSubmissions")
+  answers      Answer[]
+  events       ActivityEvent[]
+  surveys      SurveyResponse[]
+  feedbacks    Feedback[]
+  logs         AuditLog[]
+  questions    Question[]
+}
+
+// ───────── Nội dung di sản ─────────
+
+model Place {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  name           String
+  kind           String // di-tich-lich-su | di-tich-khao-co | danh-thang | bao-tang | lang-nghe | le-hoi | khac
+  subjects       String[] // lich-su | dia-ly | gddp
+  grades         Int[]
+  area           String? // huyện/xã
+  address        String?
+  lat            Float?
+  lng            Float?
+  summary        String // 1–2 câu cho thẻ
+  description    String // nội dung đầy đủ (đoạn cách nhau dòng trống)
+  narration      String? // lời thuyết minh đọc bằng giọng nói
+  narrationAudio String?
+  coverImage     String?
+  videoUrl       String?
+  status         PublishStatus @default(PUBLISHED)
+  featured       Boolean       @default(false)
+  order          Int           @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  scenes     Scene[]
+  media      Media[]
+  questions  Question[]
+  knowledge  KnowledgeChunk[]
+  assignments AssignmentPlace[]
+}
+
+model Scene {
+  id          String    @id @default(cuid())
+  placeId     String
+  place       Place     @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  title       String
+  panoramaUrl String
+  thumbUrl    String?
+  // Ảnh chưa đủ 360°: góc ngang/dọc thực có (độ). null = toàn cảnh 360×180
+  haov        Float?
+  vaov        Float?
+  defaultYaw  Float     @default(0)
+  defaultPitch Float    @default(0)
+  order       Int       @default(0)
+  hotspots    Hotspot[] @relation("SceneHotspots")
+  linkedFrom  Hotspot[] @relation("HotspotTarget")
+}
+
+model Hotspot {
+  id            String      @id @default(cuid())
+  sceneId       String
+  scene         Scene       @relation("SceneHotspots", fields: [sceneId], references: [id], onDelete: Cascade)
+  type          HotspotType @default(INFO)
+  yaw           Float // độ, -180..180
+  pitch         Float // độ, -90..90
+  title         String
+  content       String?
+  imageUrl      String?
+  audioUrl      String?
+  videoUrl      String?
+  targetSceneId String?
+  targetScene   Scene?      @relation("HotspotTarget", fields: [targetSceneId], references: [id], onDelete: SetNull)
+  questionId    String?
+  question      Question?   @relation(fields: [questionId], references: [id], onDelete: SetNull)
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  placeId   String?
+  place     Place?   @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  kind      String // image | video | audio
+  url       String
+  thumbUrl  String?
+  title     String
+  caption   String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Topic {
+  id        String     @id @default(cuid())
+  code      String     @unique // "7-2"
+  grade     Int
+  title     String
+  subject   String
+  summary   String
+  keyPoints String[]
+  pages     String?
+  questions Question[]
+  knowledge KnowledgeChunk[]
+}
+
+model Question {
+  id          String       @id @default(cuid())
+  type        QuestionType
+  text        String
+  options     String[]
+  answerIndex Int?
+  explanation String?
+  rubric      String? // gợi ý chấm tự luận
+  points      Float        @default(1)
+  level       Level        @default(NHAN_BIET)
+  grade       Int?
+  subject     String? // lich-su | dia-ly | gddp
+  source      String? // "GDĐP lớp 7, tr. 12"
+  topicId     String?
+  topic       Topic?       @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  placeId     String?
+  place       Place?       @relation(fields: [placeId], references: [id], onDelete: SetNull)
+  isActive    Boolean      @default(true)
+  createdById String?
+  createdBy   User?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime     @default(now())
+
+  hotspots    Hotspot[]
+  answers     Answer[]
+  assignments AssignmentQuestion[]
+}
+
+model KnowledgeChunk {
+  id        String   @id @default(cuid())
+  title     String
+  text      String
+  source    String?
+  grade     Int?
+  page      Int?
+  placeId   String?
+  place     Place?   @relation(fields: [placeId], references: [id], onDelete: SetNull)
+  topicId   String?
+  topic     Topic?   @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ───────── Nhiệm vụ học tập ─────────
+
+model Assignment {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  classId     String
+  class       Class    @relation(fields: [classId], references: [id], onDelete: Cascade)
+  teacherId   String
+  teacher     User     @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  dueAt       DateTime?
+  isOpen      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  places      AssignmentPlace[]
+  questions   AssignmentQuestion[]
+  submissions Submission[]
+}
+
+model AssignmentPlace {
+  assignmentId String
+  placeId      String
+  order        Int        @default(0)
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  place        Place      @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@id([assignmentId, placeId])
+}
+
+model AssignmentQuestion {
+  assignmentId String
+  questionId   String
+  phase        Phase // PRE hoặc POST
+  order        Int        @default(0)
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  question     Question   @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@id([assignmentId, questionId, phase])
+}
+
+model Submission {
+  id             String           @id @default(cuid())
+  assignmentId   String
+  assignment     Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId      String
+  student        User             @relation("StudentSubmissions", fields: [studentId], references: [id], onDelete: Cascade)
+  status         SubmissionStatus @default(IN_PROGRESS)
+  preScore       Float? // thang 10
+  postScore      Float? // thang 10, gồm cả tự luận sau khi chấm
+  postMcqEarned  Float?
+  essayEarned    Float?
+  maxPoints      Float?
+  teacherComment String?
+  startedAt      DateTime         @default(now())
+  preDoneAt      DateTime?
+  submittedAt    DateTime?
+  gradedAt       DateTime?
+  gradedById     String?
+  gradedBy       User?            @relation("GradedSubmissions", fields: [gradedById], references: [id], onDelete: SetNull)
+  answers        Answer[]
+
+  @@unique([assignmentId, studentId])
+}
+
+model Answer {
+  id             String      @id @default(cuid())
+  studentId      String
+  student        User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  questionId     String
+  question       Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  submissionId   String?
+  submission     Submission? @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  phase          Phase
+  placeId        String?
+  choiceIndex    Int?
+  text           String?
+  isCorrect      Boolean?
+  score          Float?
+  teacherComment String?
+  usedHint       Boolean     @default(false)
+  createdAt      DateTime    @default(now())
+
+  @@index([studentId, phase])
+  @@index([submissionId])
+}
+
+// ───────── Theo dõi, khảo sát, phản hồi ─────────
+
+model ActivityEvent {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  type        String // PLACE_VIEW | SCENE_VIEW | HOTSPOT_OPEN | AI_ASK | HINT | NARRATION | TIME
+  placeId     String?
+  sceneId     String?
+  durationSec Int?
+  meta        Json?
+  createdAt   DateTime @default(now())
+
+  @@index([userId, type])
+  @@index([type, createdAt])
+}
+
+model SurveyResponse {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  classId      String?
+  assignmentId String?
+  q1           Int
+  q2           Int
+  q3           Int
+  q4           Int
+  q5           Int
+  comment      String?
+  createdAt    DateTime @default(now())
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  category  String // loi | gop-y | khac
+  message   String
+  status    String   @default("moi") // moi | da-xem | da-xu-ly
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  target    String?
+  detail    Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

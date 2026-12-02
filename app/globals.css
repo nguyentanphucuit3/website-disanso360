@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-be-vietnam), "Segoe UI", system-ui, sans-serif;
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9ebff;
+  --color-brand-200: #b6d8ff;
+  --color-brand-300: #84bcff;
+  --color-brand-400: #4a98f7;
+  --color-brand-500: #2378ec;
+  --color-brand-600: #1460d4;
+  --color-brand-700: #0f4cab;
+  --color-brand-800: #123f88;
+  --color-brand-900: #0b2a5e;
+  --color-brand-950: #061a3d;
+  --color-gold-300: #ffe27a;
+  --color-gold-400: #ffd54a;
+  --color-gold-500: #f5b800;
+  --color-gold-600: #d99a00;
+  --shadow-glass: 0 10px 40px -12px rgb(20 70 170 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --shadow-3d: 0 18px 40px -14px rgb(12 50 130 / 0.45), 0 4px 10px -4px rgb(12 50 130 / 0.25);
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shine: shine 3.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  color: #0f274f;
+  background:
+    radial-gradient(900px 500px at 8% -5%, rgb(120 190 255 / 0.55), transparent 60%),
+    radial-gradient(800px 480px at 100% 10%, rgb(255 222 120 / 0.28), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgb(90 160 255 / 0.35), transparent 60%),
+    linear-gradient(180deg, #eaf4ff 0%, #f6fbff 40%, #eaf3ff 100%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  /* Thẻ kính trong suốt */
+  .glass {
+    background: linear-gradient(145deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.5));
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.75);
+    box-shadow: var(--shadow-glass);
+    border-radius: 1.5rem;
+  }
+  /* Bảng xanh đậm có ánh sáng */
+  .glass-blue {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0d4fb8 0%, #1f74e6 55%, #4aa3ff 100%);
+    border: 1px solid rgb(255 255 255 / 0.35);
+    box-shadow: var(--shadow-3d), inset 0 1px 0 rgb(255 255 255 / 0.35);
+    border-radius: 1.5rem;
+    color: white;
+  }
+  .glass-blue::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(600px 200px at 20% -20%, rgb(255 255 255 / 0.35), transparent 60%),
+      radial-gradient(400px 200px at 90% 120%, rgb(255 213 74 / 0.25), transparent 60%);
+    pointer-events: none;
+  }
+  .text-gold {
+    color: var(--color-gold-400);
+    text-shadow: 0 2px 0 rgb(120 80 0 / 0.25), 0 6px 18px rgb(255 200 40 / 0.35);
+  }
+  .text-gold-deep {
+    background: linear-gradient(180deg, #ffe27a 0%, #f5b800 60%, #d99a00 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 0 rgb(90 60 0 / 0.25));
+  }
+  /* Thanh tiêu đề xanh – chữ vàng */
+  .section-bar {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    padding: 0.9rem 1.5rem;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-gold-400);
+    background: linear-gradient(135deg, #1158c7 0%, #2a86f0 60%, #4aa3ff 100%);
+    box-shadow: var(--shadow-3d), inset 0 1px 0 rgb(255 255 255 / 0.35);
+    text-shadow: 0 2px 0 rgb(0 0 0 / 0.15);
+  }
+  .btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    border-radius: 9999px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 700;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn-primary {
+    color: white;
+    background: linear-gradient(135deg, #1460d4, #2f8cf5);
+    box-shadow: 0 10px 24px -10px rgb(20 96 212 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .btn-gold {
+    color: #3b2a00;
+    background: linear-gradient(135deg, #ffe27a, #f5b800);
+    box-shadow: 0 10px 24px -10px rgb(217 154 0 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  }
+  .btn-ghost {
+    color: #0f4cab;
+    background: rgb(255 255 255 / 0.65);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    box-shadow: 0 6px 16px -8px rgb(20 70 170 / 0.35);
+  }
+  .btn-danger {
+    color: white;
+    background: linear-gradient(135deg, #dc2626, #f87171);
+  }
+  .btn-sm { padding: 0.4rem 0.9rem; font-size: 0.875rem; }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+    animation: var(--animate-shine);
+  }
+  .input {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid rgb(148 190 255 / 0.7);
+    background: rgb(255 255 255 / 0.85);
+    padding: 0.6rem 0.9rem;
+    outline: none;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .input:focus {
+    border-color: #2378ec;
+    box-shadow: 0 0 0 4px rgb(35 120 236 / 0.18);
+  }
+  .label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #123f88;
+    margin-bottom: 0.3rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 9999px;
+    padding: 0.15rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgb(35 120 236 / 0.1);
+    color: #0f4cab;
+  }
+  .tile-3d {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .tile-3d:hover {
+    transform: translateY(-6px) rotateX(4deg);
+    box-shadow: 0 24px 40px -18px rgb(12 50 130 / 0.5);
+  }
+  .table {
+    width: 100%;
+    font-size: 0.9rem;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .table th {
+    text-align: left;
+    font-weight: 700;
+    color: #123f88;
+    background: rgb(35 120 236 / 0.08);
+    padding: 0.6rem 0.75rem;
+    white-space: nowrap;
+  }
+  .table td {
+    padding: 0.55rem 0.75rem;
+    border-top: 1px solid rgb(148 190 255 / 0.35);
+    vertical-align: top;
+  }
+  .prose-vi p { margin: 0.7rem 0; line-height: 1.75; }
+}
+
+/* Photo Sphere Viewer: điểm tương tác */
+.ds-hotspot {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  color: #3b2a00;
+  background: radial-gradient(circle at 30% 30%, #fff3b0, #f5b800 70%);
+  border: 3px solid white;
+  box-shadow: 0 0 0 6px rgb(245 184 0 / 0.35), 0 8px 18px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+  animation: pulse-ring 2s ease-out infinite;
+  font-weight: 800;
+}
+.ds-hotspot.link {
+  color: white;
+  background: radial-gradient(circle at 30% 30%, #8cc4ff, #1460d4 70%);
+  box-shadow: 0 0 0 6px rgb(35 120 236 / 0.35), 0 8px 18px rgb(0 0 0 / 0.35);
+}
+.ds-hotspot.question {
+  background: radial-gradient(circle at 30% 30%, #bdf5c9, #16a34a 70%);
+  color: white;
+  box-shadow: 0 0 0 6px rgb(22 163 74 / 0.35), 0 8px 18px rgb(0 0 0 / 0.35);
+}
+.ds-hotspot.draft {
+  background: radial-gradient(circle at 30% 30%, #fecaca, #dc2626 70%);
+  color: white;
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(245 184 0 / 0.55), 0 8px 18px rgb(0 0 0 / 0.35); }
+  70% { box-shadow: 0 0 0 14px rgb(245 184 0 / 0), 0 8px 18px rgb(0 0 0 / 0.35); }
+  100% { box-shadow: 0 0 0 0 rgb(245 184 0 / 0), 0 8px 18px rgb(0 0 0 / 0.35); }
+}
+.psv-tooltip-content { font-family: var(--font-sans); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Nhân vật hoạt hình */
+.mascot-bob { animation: float 5s ease-in-out infinite; }
+.mascot-blink { animation: blink 4.2s infinite; }
+.mascot-wave { animation: wave 1.2s ease-in-out infinite; }
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-16deg); }
+}
+.robot-bob { animation: float 4s ease-in-out infinite; }
+.robot-eye { animation: blink 3.6s infinite; transform-origin: center; transform-box: fill-box; }

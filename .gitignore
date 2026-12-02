@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+# Tư liệu gốc (ảnh, video, RAR) — không đưa lên git
+tu-lieu/
+public/uploads/
+.next-dev.log
