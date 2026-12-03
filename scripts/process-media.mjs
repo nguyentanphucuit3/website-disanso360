@@ -317,6 +317,18 @@ async function team() {
   // Ảnh hoạt động của nhóm (trang Giới thiệu)
   await photo(path.join(SRC, "co tro", "hoat dong", "ke-chuyen-di-san.png"), path.join(dir, "hoat-dong-ke-chuyen.jpg"), 1400);
   await photo(path.join(SRC, "co tro", "hoat dong", "phong-may.png"), path.join(dir, "hoat-dong-phong-may.jpg"), 1400);
+  // Logo Trường THCS Phổ Phong (góc trên bên trái): cắt theo vòng tròn ngoài, bỏ nền trắng
+  const logoSrc = path.join(SRC, "co tro", "logo-truong-pho-phong.webp");
+  const cx = 519.5, cy = 521.5, r = 484; // tâm và bán kính vòng ngoài trên ảnh gốc 1029×1024
+  const size = 256;
+  const mask = Buffer.from(`<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2 - 0.5}" fill="#fff"/></svg>`);
+  await sharp(logoSrc)
+    .extract({ left: Math.round(cx - r), top: Math.round(cy - r), width: 2 * r, height: 2 * r })
+    .resize(size, size)
+    .ensureAlpha()
+    .composite([{ input: mask, blend: "dest-in" }])
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(OUT, "logo-truong.png"));
 }
 
 // Ảnh chia sẻ mạng xã hội: JPG 1200×630 (Zalo không đọc WebP), cùng kiểu ảnh lớn đầu trang chủ

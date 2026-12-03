@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/constants";
@@ -89,10 +90,17 @@ export function LogoMark({ className, uid = "lm", detailed = false }: { classNam
 
 export function Logo({ uid = "logo" }: { uid?: string }) {
   return (
-    <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-3" aria-label={`${SITE.name} – Trang chủ`}>
-      <LogoMark uid={uid} className="h-8 min-[360px]:h-9 sm:h-12 xl:h-10 2xl:h-12" />
+    <Link href="/" className="group flex shrink-0 items-center gap-1.5 min-[400px]:gap-2 sm:gap-3" aria-label={`${SITE.name} – Trang chủ`}>
+      <Image
+        src="/media/logo-truong.png"
+        alt="Logo Trường THCS Phổ Phong"
+        width={96}
+        height={96}
+        className="h-8 w-8 rounded-full bg-white shadow-[0_4px_12px_-4px_rgb(8_40_120/0.5)] ring-2 ring-white/70 min-[400px]:h-9 min-[400px]:w-9 sm:h-12 sm:w-12 xl:h-10 xl:w-10 2xl:h-12 2xl:w-12"
+      />
+      <LogoMark uid={uid} className="h-8 min-[400px]:h-9 sm:h-12 xl:h-10 2xl:h-12" />
       <span className="hidden h-8 w-px bg-white/35 sm:block" aria-hidden />
-      <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-gold min-[360px]:text-lg sm:text-2xl xl:text-lg 2xl:text-xl">
+      <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-gold min-[400px]:text-lg sm:text-2xl xl:text-lg 2xl:text-xl">
         {SITE.name}
       </span>
     </Link>
