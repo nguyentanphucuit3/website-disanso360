@@ -212,6 +212,44 @@ body {
     border-top: 1px solid rgb(148 190 255 / 0.35);
     vertical-align: top;
   }
+  /* Ảnh lớn đầu trang chủ */
+  .hero-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: white;
+    border-radius: 1.75rem;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    background:
+      radial-gradient(520px 340px at 84% 42%, rgb(255 255 255 / 0.32), transparent 65%),
+      radial-gradient(900px 420px at 0% 0%, rgb(10 80 210 / 0.55), transparent 70%),
+      linear-gradient(115deg, #1268e0 0%, #2584f2 40%, #4aa3ff 72%, #8ec9ff 100%);
+    box-shadow: var(--shadow-3d), inset 0 1px 0 rgb(255 255 255 / 0.45);
+  }
+  .text-gold-hero {
+    background: linear-gradient(180deg, #fff4ad 0%, #ffd640 48%, #f5b000 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 0 rgb(12 58 150 / 0.5)) drop-shadow(0 10px 18px rgb(8 45 130 / 0.35));
+  }
+  /* Vệt sáng dưới tiêu đề */
+  .hero-streak {
+    position: relative;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75) 28%, #ffd54a 50%, rgb(255 255 255 / 0.75) 72%, transparent);
+  }
+  .hero-streak::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9rem;
+    height: 0.9rem;
+    transform: translate(-50%, -50%);
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgb(255 213 74 / 0.9), rgb(255 213 74 / 0));
+  }
   .prose-vi p { margin: 0.7rem 0; line-height: 1.75; }
 }
 

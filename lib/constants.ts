@@ -1,7 +1,7 @@
 export const SITE = {
-  name: "Di sản số 360°",
-  brand: "DI SẢN SỐ 360°",
-  slogan: "Khám phá di sản – Kết nối tri thức – Học tập cùng AI",
+  name: "EduHeritage AI 360°",
+  brand: "EduHeritage AI 360°",
+  slogan: "Không gian học tập di sản thông minh",
   description:
     "Bảo tàng thực tế ảo 360° tích hợp AI giúp học sinh THCS Quảng Ngãi học Lịch sử, Địa lí và Giáo dục địa phương qua di sản quê hương.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://disanso360.io.vn").replace(/\/$/, ""),

@@ -7,7 +7,7 @@ import { TEAM, type Member } from "@/lib/team";
 
 export const metadata: Metadata = {
   title: "Giới thiệu dự án & nhóm tác giả",
-  description: "Dự án Di sản số 360° – bảo tàng thực tế ảo tích hợp AI hỗ trợ học sinh THCS học Lịch sử, Địa lí và GDĐP Quảng Ngãi.",
+  description: "Dự án EduHeritage AI 360° – bảo tàng thực tế ảo tích hợp AI hỗ trợ học sinh THCS học Lịch sử, Địa lí và GDĐP Quảng Ngãi.",
 };
 
 const GOALS = [
@@ -42,7 +42,7 @@ export default async function AboutPage() {
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-white/80">Dự án Khoa học kĩ thuật</p>
             <h1 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">
-              Di sản số 360° – <span className="text-gold">Bảo tàng thực tế ảo tích hợp AI</span>
+              EduHeritage AI 360° – <span className="text-gold">Bảo tàng thực tế ảo tích hợp AI</span>
             </h1>
             <p className="mt-4 text-white/90">
               Website giúp học sinh THCS (lớp 6–9) học Lịch sử, Địa lí và Giáo dục địa phương bằng cách tham quan di sản Quảng Ngãi qua ảnh

@@ -29,7 +29,7 @@ function chitchat(q: string): AiReply | null {
     return {
       mode: "chitchat",
       answer:
-        "Mình là Trợ lý Di sản AI của website Di sản số 360°. Mình tìm câu trả lời trong kho tư liệu di sản và tài liệu Giáo dục địa phương tỉnh Quảng Ngãi lớp 6–9, rồi ghi rõ nguồn để em kiểm tra lại nhé!",
+        "Mình là Trợ lý Di sản AI của website EduHeritage AI 360°. Mình tìm câu trả lời trong kho tư liệu di sản và tài liệu Giáo dục địa phương tỉnh Quảng Ngãi lớp 6–9, rồi ghi rõ nguồn để em kiểm tra lại nhé!",
       sources: [],
       suggestions: STARTERS.slice(0, 3),
     };

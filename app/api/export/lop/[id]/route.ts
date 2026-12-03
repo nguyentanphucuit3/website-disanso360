@@ -30,7 +30,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
   if (!r) return new Response("Không tìm thấy lớp", { status: 404 });
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Di sản số 360°";
+  wb.creator = "EduHeritage AI 360°";
   wb.created = new Date();
 
   sheet(

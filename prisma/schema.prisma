@@ -1,4 +1,4 @@
-// Di sản số 360° — mô hình dữ liệu
+// EduHeritage AI 360° — mô hình dữ liệu
 generator client {
   provider = "prisma-client-js"
 }

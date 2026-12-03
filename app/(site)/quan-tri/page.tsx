@@ -48,7 +48,7 @@ export default async function AdminHome() {
             <School className="h-4 w-4" /> {school?.name ?? "Chưa đặt tên trường"}
           </p>
           <h1 className="mt-1 text-3xl font-extrabold">
-            Quản trị <span className="text-gold">Di sản số 360°</span>
+            Quản trị <span className="text-gold">EduHeritage AI 360°</span>
           </h1>
           <p className="mt-2 text-white/90">
             Xin chào {user.fullName}. {activeWeek} người đăng nhập trong 7 ngày qua, {media} ảnh tư liệu trong kho.

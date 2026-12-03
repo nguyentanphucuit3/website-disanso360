@@ -7,7 +7,7 @@ export function Footer() {
       <div className="glass-blue mx-auto max-w-7xl px-6 py-8">
         <div className="relative grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Logo />
+            <Logo uid="logo-ft" />
             <p className="mt-4 max-w-md text-sm leading-relaxed text-white/85">
               Sản phẩm dự thi Khoa học kĩ thuật: bảo tàng thực tế ảo 360° tích hợp AI hỗ trợ học sinh THCS học Lịch sử, Địa lí và
               Giáo dục địa phương tỉnh Quảng Ngãi.
@@ -31,7 +31,7 @@ export function Footer() {
           </div>
         </div>
         <p className="relative mt-8 border-t border-white/20 pt-4 text-center text-xs text-white/75">
-          © {new Date().getFullYear()} Di sản số 360° · Tư liệu: Tài liệu Giáo dục địa phương tỉnh Quảng Ngãi và ảnh do nhóm tác giả thực hiện.
+          © {new Date().getFullYear()} EduHeritage AI 360° · Tư liệu: Tài liệu Giáo dục địa phương tỉnh Quảng Ngãi và ảnh do nhóm tác giả thực hiện.
         </p>
       </div>
     </footer>

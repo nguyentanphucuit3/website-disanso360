@@ -12,21 +12,21 @@ const font = Be_Vietnam_Pro({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "Di sản số 360° – Bảo tàng thực tế ảo Quảng Ngãi", template: "%s | Di sản số 360°" },
+  title: { default: "EduHeritage AI 360° – Không gian học tập di sản thông minh", template: "%s | EduHeritage AI 360°" },
   description: SITE.description,
   applicationName: SITE.name,
   openGraph: {
     type: "website",
     locale: SITE.locale,
     siteName: SITE.name,
-    title: "Di sản số 360° – Bảo tàng thực tế ảo Quảng Ngãi",
+    title: "EduHeritage AI 360° – Không gian học tập di sản thông minh",
     description: SITE.description,
     url: "/",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Di sản số 360° – Khám phá di sản Quảng Ngãi" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "EduHeritage AI 360° – Không gian học tập di sản thông minh" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Di sản số 360° – Bảo tàng thực tế ảo Quảng Ngãi",
+    title: "EduHeritage AI 360° – Không gian học tập di sản thông minh",
     description: SITE.description,
     images: ["/og-image.jpg"],
   },

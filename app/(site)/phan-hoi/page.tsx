@@ -8,7 +8,7 @@ import { FeedbackForm } from "./FeedbackForm";
 
 export const metadata: Metadata = {
   title: "Gửi phản hồi",
-  description: "Góp ý, báo lỗi hoặc đề xuất thêm địa điểm di sản cho website Di sản số 360°.",
+  description: "Góp ý, báo lỗi hoặc đề xuất thêm địa điểm di sản cho website EduHeritage AI 360°.",
 };
 
 export default async function FeedbackPage() {

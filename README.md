@@ -1,4 +1,4 @@
-# DI SẢN SỐ 360°
+# EduHeritage AI 360°
 
 Bảo tàng thực tế ảo 360° tích hợp AI giúp học sinh THCS Quảng Ngãi (lớp 6–9) học Lịch sử, Địa lí và Giáo dục địa phương qua di sản quê hương. Sản phẩm dự thi Khoa học kĩ thuật.
 

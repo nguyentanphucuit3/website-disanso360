@@ -110,25 +110,63 @@ async function team() {
   for (const f of extra) await photo(path.join(SRC, "co tro", f), path.join(dir, `hoc-sinh-${i++}.jpg`), 1000);
 }
 
-// Ảnh chia sẻ mạng xã hội: JPG 1200×630 (Zalo không đọc WebP)
+// Ảnh chia sẻ mạng xã hội: JPG 1200×630 (Zalo không đọc WebP), cùng kiểu ảnh lớn đầu trang chủ
 async function ogImage() {
-  const bg = await sharp(path.join(SRC, "bao tang QN", "sanh trung tam bt QN.jpg"))
-    .extract({ left: 700, top: 500, width: 2200, height: 1155 })
-    .resize(1200, 630)
-    .modulate({ brightness: 0.75 })
-    .toBuffer();
+  const font = "Segoe UI, Arial, sans-serif";
   const svg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3d91" stop-opacity="0.15"/><stop offset="1" stop-color="#0b3d91" stop-opacity="0.85"/></linearGradient></defs>
-  <rect width="1200" height="630" fill="url(#g)"/>
-  <text x="70" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="96" font-weight="800" fill="#FFD54A">DI SẢN SỐ 360°</text>
-  <text x="74" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="600" fill="#ffffff">Khám phá di sản – Kết nối tri thức – Học tập cùng AI</text>
-  <text x="74" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#dbeafe">Bảo tàng thực tế ảo 360° di sản Quảng Ngãi cho học sinh THCS</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f5fd6"/><stop offset=".45" stop-color="#2584f2"/><stop offset=".75" stop-color="#4aa3ff"/><stop offset="1" stop-color="#8ec9ff"/>
+    </linearGradient>
+    <radialGradient id="hl" cx="0.8" cy="0.42" r="0.4"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4ad"/><stop offset=".5" stop-color="#ffd640"/><stop offset="1" stop-color="#f5b000"/></linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient>
+    <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".45" stop-color="#ffd84a"/><stop offset="1" stop-color="#f3b30c"/></linearGradient>
+    <linearGradient id="pr" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeb8f"/><stop offset=".5" stop-color="#ffcd2b"/><stop offset="1" stop-color="#eea708"/></linearGradient>
+    <radialGradient id="gs" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff8c4"/><stop offset=".5" stop-color="#ffd23a"/><stop offset="1" stop-color="#d99a00"/></radialGradient>
+    <radialGradient id="ws" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d6ff"/></radialGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <clipPath id="front"><rect x="0" y="92" width="200" height="80"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#hl)"/>
+  <g transform="translate(0 455) scale(.8334 .9)">
+    <path d="M0 150C240 95 480 92 720 128S1200 196 1440 118V200H0Z" fill="url(#wave)"/>
+    <g fill="none" stroke="#fff">
+      <path d="M0 118C260 58 520 66 760 116S1200 172 1440 86" stroke-opacity=".7" stroke-width="2.5"/>
+      <path d="M0 160C300 108 560 116 800 146S1220 184 1440 138" stroke-opacity=".45" stroke-width="2"/>
+    </g>
+  </g>
+  <g transform="translate(790 120) scale(1.95) translate(0 -14)">
+    <circle cx="100" cy="90" r="76" fill="url(#halo)"/>
+    <circle cx="100" cy="90" r="66" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/>
+    <ellipse cx="100" cy="92" rx="90" ry="30" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" transform="rotate(-20 100 92)"/>
+    <path d="M100 56C84 46 62 40 40 42V130C62 128 84 134 100 146Z" fill="#d99a00"/>
+    <path d="M100 56C116 46 138 40 160 42V130C138 128 116 134 100 146Z" fill="#c98a00"/>
+    <path d="M100 50C85 40 65 34 46 36V122C65 120 85 126 100 136Z" fill="url(#pl)"/>
+    <path d="M100 50C115 40 135 34 154 36V122C135 120 115 126 100 136Z" fill="url(#pr)"/>
+    <path d="M46 36C65 34 85 40 100 50C115 40 135 34 154 36" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+    <g stroke="#1f63d6" stroke-width="7" stroke-linecap="round">
+      <path d="M58 56 88 64M58 74 88 82M58 92 88 100"/><path d="M112 64 142 56M112 82 142 74M112 100 142 92"/>
+    </g>
+    <g transform="rotate(-20 100 92)">
+      <ellipse cx="100" cy="92" rx="90" ry="30" fill="none" stroke="#fff" stroke-width="2.5" clip-path="url(#front)"/>
+      <circle cx="173.7" cy="74.8" r="8" fill="url(#gs)"/><circle cx="15.4" cy="102.3" r="6.5" fill="url(#ws)"/>
+    </g>
+    <path d="M176 118V140M165 129H187" stroke="#ffd23a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="72" y="128" font-family="${font}" font-size="44" font-weight="800" fill="url(#gold)">EduHeritage AI 360°</text>
+  <g font-family="${font}" font-size="60" font-weight="800">
+    <text x="74" y="263" fill="#0c3a96" fill-opacity=".45">KHÔNG GIAN HỌC TẬP</text>
+    <text x="70" y="259" fill="url(#gold)">KHÔNG GIAN HỌC TẬP</text>
+    <text x="74" y="341" fill="#0c3a96" fill-opacity=".45">DI SẢN THÔNG MINH</text>
+    <text x="70" y="337" fill="url(#gold)">DI SẢN THÔNG MINH</text>
+  </g>
+  <text x="72" y="412" font-family="${font}" font-size="29" font-weight="600" fill="#fff">Trải nghiệm không gian 360° – Khám phá lịch sử,</text>
+  <text x="72" y="452" font-family="${font}" font-size="29" font-weight="600" fill="#fff">địa lý và văn hóa – Học tập thông minh cùng AI.</text>
 </svg>`;
   ensure(path.join(ROOT, "public"));
-  await sharp(bg)
-    .composite([{ input: Buffer.from(svg) }])
-    .jpeg({ quality: 85, mozjpeg: true })
-    .toFile(path.join(ROOT, "public", "og-image.jpg"));
+  await sharp(Buffer.from(svg)).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(ROOT, "public", "og-image.jpg"));
 }
 
 // Bản xem trước ảnh thường để chọn lọc (không đưa vào public)
@@ -165,6 +203,8 @@ const args = process.argv.slice(2);
 const stageIdx = args.indexOf("--stage");
 if (stageIdx >= 0) {
   await stage(args[stageIdx + 1]);
+} else if (args.includes("--og")) {
+  await ogImage();
 } else if (args.includes("--photos")) {
   await curatedPhotos();
 } else {

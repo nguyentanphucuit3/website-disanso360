@@ -22,9 +22,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <div className="mx-auto grid max-w-5xl items-stretch gap-6 py-4 md:grid-cols-2">
       <section className="glass-blue flex flex-col justify-between p-7 sm:p-9">
         <div className="relative">
-          <LogoMark className="h-14 w-14" />
+          <LogoMark uid="login" className="h-14" />
           <h1 className="mt-4 text-3xl font-extrabold">
-            Chào mừng em đến với <span className="text-gold">Di sản số 360°</span>
+            Chào mừng em đến với <span className="text-gold">EduHeritage AI 360°</span>
           </h1>
           <p className="mt-3 text-white/90">Đăng nhập để nhận nhiệm vụ của thầy cô, làm bài, lưu kết quả và theo dõi tiến bộ của mình.</p>
         </div>

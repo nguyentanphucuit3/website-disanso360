@@ -63,7 +63,7 @@ export async function GET() {
   return new Response(JSON.stringify(data), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": `attachment; filename="disanso360-sao-luu-${date}.json"`,
+      "Content-Disposition": `attachment; filename="eduheritage-ai-360-sao-luu-${date}.json"`,
       "Cache-Control": "no-store",
     },
   });

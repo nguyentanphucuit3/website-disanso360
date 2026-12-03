@@ -8,19 +8,18 @@ import {
   GraduationCap,
   BarChart3,
   ClipboardCheck,
-  Compass,
-  LogIn,
   MapPinned,
   Orbit,
   BookOpenCheck,
   Sparkles,
 } from "lucide-react";
 import { listPlaces, siteStats } from "@/lib/public-data";
+import { LogoMark } from "@/components/site/Logo";
 import { Mascot } from "@/components/site/Mascot";
 import { PlaceCard } from "@/components/site/PlaceCard";
 
 export const metadata: Metadata = {
-  title: { absolute: "Di sản số 360° – Bảo tàng thực tế ảo di sản Quảng Ngãi" },
+  title: { absolute: "EduHeritage AI 360° – Học tập di sản Quảng Ngãi cùng AI" },
   description:
     "Tham quan di sản Quảng Ngãi bằng ảnh 360°, nghe thuyết minh, hỏi Trợ lý AI và làm thử thách tri thức Lịch sử, Địa lí, GDĐP lớp 6–9.",
   alternates: { canonical: "/" },
@@ -44,19 +43,79 @@ const STEPS = [
   "Thầy cô chấm, nhận xét, thống kê tiến bộ",
 ];
 
+/** Các đường sóng trắng ở chân ảnh lớn */
+function HeroWaves() {
+  return (
+    <svg
+      viewBox="0 0 1440 200"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full sm:h-40"
+      aria-hidden
+    >
+      <defs>
+        <linearGradient id="hero-wave" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.05" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0.75" />
+        </linearGradient>
+      </defs>
+      <path d="M0 150C240 95 480 92 720 128S1200 196 1440 118V200H0Z" fill="url(#hero-wave)" />
+      <g fill="none" stroke="#ffffff" vectorEffect="non-scaling-stroke">
+        <path d="M0 118C260 58 520 66 760 116S1200 172 1440 86" strokeOpacity="0.7" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <path d="M0 160C300 108 560 116 800 146S1220 184 1440 138" strokeOpacity="0.45" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        <path d="M0 92C320 150 600 60 880 104S1260 150 1440 64" strokeOpacity="0.3" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+      </g>
+    </svg>
+  );
+}
+
 export default async function HomePage() {
   const [all, { places: placeTotal, sceneCount, questionCount, knowledgeCount }] = await Promise.all([listPlaces(), siteStats()]);
   const places = all.slice(0, 6);
 
   return (
     <div className="space-y-10">
-      {/* Hero */}
-      <section className="glass-blue px-5 py-8 sm:px-10 sm:py-12">
+      {/* Ảnh lớn đầu trang */}
+      <section className="hero-banner px-6 pb-28 pt-8 sm:px-10 sm:pb-36 sm:pt-12 lg:px-14">
+        <HeroWaves />
+        <div className="relative grid items-center gap-4 md:grid-cols-[1fr_auto] md:gap-8">
+          <div className="order-2 md:order-1">
+            <h1 className="text-gold-hero text-balance text-[1.85rem] font-extrabold uppercase leading-[1.2] tracking-tight sm:text-5xl md:text-[2.6rem] xl:whitespace-nowrap xl:text-[2.35rem]">
+              Không gian học tập di sản thông minh
+            </h1>
+            <div className="hero-streak mt-4 max-w-3xl" aria-hidden />
+            <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-white sm:text-xl">
+              Trải nghiệm không gian 360° – Khám phá lịch sử, địa lý và văn hóa –<br className="hidden sm:block" /> Học tập thông minh
+              cùng AI.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3 sm:gap-4">
+              <Link
+                href="/kham-pha"
+                className="btn btn-gold btn-shine rounded-2xl px-7 py-3.5 text-base text-brand-800 ring-4 ring-gold-300/30 sm:text-lg"
+              >
+                Khám phá 360°
+              </Link>
+              <Link
+                href="/hoc-tap"
+                className="btn rounded-2xl bg-white px-7 py-3.5 text-base text-brand-700 shadow-[0_12px_24px_-12px_rgb(8_45_130/0.6)] ring-4 ring-white/25 sm:text-lg"
+              >
+                Bắt đầu học tập
+              </Link>
+            </div>
+          </div>
+          <div className="relative order-1 mx-auto md:order-2">
+            <span className="absolute -left-4 -top-6 hidden h-40 w-32 rounded-3xl bg-white/10 ring-1 ring-white/30 backdrop-blur-[2px] md:block" aria-hidden />
+            <span className="absolute -bottom-2 -left-10 hidden h-24 w-24 rounded-3xl bg-white/10 ring-1 ring-white/30 md:block" aria-hidden />
+            <LogoMark uid="hero" detailed className="relative h-36 animate-float drop-shadow-[0_18px_28px_rgb(8_40_120/0.35)] sm:h-44 md:h-48 lg:h-52" />
+          </div>
+        </div>
+      </section>
+
+      {/* Giới thiệu nhanh */}
+      <section aria-labelledby="hanh-trinh" className="glass-blue px-5 py-8 sm:px-10 sm:py-10">
         <Image
           src="/media/places/bao-tang-tong-hop-quang-ngai/pano/sanh-trung-tam.jpg"
           alt=""
           fill
-          priority
           sizes="100vw"
           className="object-cover object-center opacity-25 mix-blend-luminosity"
         />
@@ -65,21 +124,13 @@ export default async function HomePage() {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold ring-1 ring-white/30">
               <Sparkles className="h-4 w-4 text-gold-400" /> Bảo tàng thực tế ảo 360° tích hợp AI
             </span>
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-5xl">
+            <h2 id="hanh-trinh" className="mt-4 text-2xl font-extrabold leading-tight sm:text-4xl">
               Hành trình khám phá <span className="text-gold">di sản Quảng Ngãi</span>
-            </h1>
+            </h2>
             <p className="mt-4 max-w-xl text-base text-white/90 sm:text-lg">
               Khám phá không gian 360°, tìm hiểu lịch sử, địa lí, văn hoá quê hương và chinh phục thử thách tri thức cùng Trợ lý AI –
               dành cho học sinh THCS lớp 6–9.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/kham-pha" className="btn btn-gold btn-shine text-base">
-                <Compass className="h-5 w-5" /> Khám phá ngay
-              </Link>
-              <Link href="/hoc-tap" className="btn btn-ghost text-base">
-                <LogIn className="h-5 w-5" /> Vào lớp học
-              </Link>
-            </div>
             <dl className="mt-8 grid max-w-lg grid-cols-2 gap-3 sm:grid-cols-4">
               {[
                 { icon: MapPinned, n: placeTotal, l: "địa điểm" },
