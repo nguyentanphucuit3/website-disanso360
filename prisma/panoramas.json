@@ -148,5 +148,41 @@
     "scene": "nha-trung-bay",
     "width": 1280,
     "height": 640
+  },
+  {
+    "place": "dao-ly-son",
+    "scene": "cong-to-vo",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "place": "khoi-nghia-ba-to",
+    "scene": "tuong-dai",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "place": "nui-thien-an",
+    "scene": "toan-canh",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "place": "thanh-co-chau-sa",
+    "scene": "bia-di-tich",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "place": "khoi-nghia-tra-bong",
+    "scene": "tuong-dai",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "place": "bai-bien-my-khe",
+    "scene": "bai-bien",
+    "width": 1774,
+    "height": 887
   }
 ]

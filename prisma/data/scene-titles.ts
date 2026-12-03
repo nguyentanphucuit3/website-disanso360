@@ -24,4 +24,10 @@ export const SCENE_TITLES: Record<string, string> = {
   "van-hoa-sa-huynh/nha-trung-bay": "Nhà trưng bày",
   "van-hoa-sa-huynh/nha-trung-bay-2": "Nhà trưng bày (góc 2)",
   "van-hoa-sa-huynh/bien-sa-huynh": "Biển Sa Huỳnh",
+  "dao-ly-son/cong-to-vo": "Cổng Tò Vò",
+  "khoi-nghia-ba-to/tuong-dai": "Tượng đài khởi nghĩa Ba Tơ",
+  "nui-thien-an/toan-canh": "Toàn cảnh núi Thiên Ấn",
+  "thanh-co-chau-sa/bia-di-tich": "Bia di tích Thành Châu Sa",
+  "khoi-nghia-tra-bong/tuong-dai": "Khu tượng đài",
+  "bai-bien-my-khe/bai-bien": "Bãi biển Mỹ Khê",
 };

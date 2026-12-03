@@ -132,6 +132,7 @@ export const PLACES: SeedPlace[] = [
     lat: 15.381,
     lng: 109.118,
     featured: true,
+    cover: "/media/places/dao-ly-son/photos/cong-to-vo.jpg",
     summary: "Huyện đảo duy nhất của tỉnh, hình thành từ núi lửa, gắn với đội Hoàng Sa kiêm quản Bắc Hải.",
     aliases: [
       "Đảo Lý Sơn",
@@ -162,6 +163,7 @@ export const PLACES: SeedPlace[] = [
     lat: 14.771,
     lng: 108.728,
     featured: true,
+    cover: "/media/places/khoi-nghia-ba-to/photos/tuong-dai.jpg",
     summary: "Nơi diễn ra cuộc khởi nghĩa Ba Tơ (11/3/1945) và ra đời Đội Du kích Ba Tơ.",
     aliases: ["Quần thể di tích khởi nghĩa Ba Tơ", "Bảo tàng Khởi nghĩa Ba Tơ", "Ba Tơ", "Huyện Ba Tơ"],
   },
@@ -174,6 +176,7 @@ export const PLACES: SeedPlace[] = [
     area: "Thành phố Quảng Ngãi",
     lat: 15.143,
     lng: 108.816,
+    cover: "/media/places/nui-thien-an/photos/toan-canh.jpg",
     summary: "“Thiên Ấn niêm hà” – ngọn núi như chiếc ấn trời đóng bên sông Trà, có chùa cổ và mộ cụ Huỳnh Thúc Kháng.",
     aliases: [
       "Núi Thiên Ấn",
@@ -193,6 +196,7 @@ export const PLACES: SeedPlace[] = [
     area: "Thành phố Quảng Ngãi",
     lat: 15.163,
     lng: 108.835,
+    cover: "/media/places/thanh-co-chau-sa/photos/bia-di-tich.jpg",
     summary: "Toà thành cổ của người Chăm, xây dựng khoảng cuối thế kỉ IX, Di tích lịch sử văn hoá quốc gia.",
     aliases: ["Thành Châu Sa", "Thành cổ Châu Sa", "Tháp Chánh Lộ"],
   },
@@ -217,6 +221,7 @@ export const PLACES: SeedPlace[] = [
     area: "Huyện Trà Bồng (cũ)",
     lat: 15.245,
     lng: 108.52,
+    cover: "/media/places/khoi-nghia-tra-bong/photos/tuong-dai.jpg",
     summary: "Cuộc khởi nghĩa năm 1959 mở đầu phong trào đấu tranh vũ trang của nhân dân miền Nam.",
     aliases: [
       "Quần thể di tích khởi nghĩa Trà Bồng và miền Tây Quảng Ngãi",
@@ -236,6 +241,7 @@ export const PLACES: SeedPlace[] = [
     area: "Xã Tịnh Khê, thành phố Quảng Ngãi (cũ)",
     lat: 15.165,
     lng: 108.898,
+    cover: "/media/places/bai-bien-my-khe/photos/bai-bien.jpg",
     summary: "Bãi biển đẹp của Quảng Ngãi, gần rừng dừa nước dòng Kinh Giang và Khu Chứng tích Sơn Mỹ.",
     aliases: ["Bãi biển Mỹ Khê", "Rừng dừa nước – dòng Kinh Giang", "Mỹ Khê"],
   },

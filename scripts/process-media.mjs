@@ -39,6 +39,13 @@ const PANORAMAS = [
   ["Sa Huynh", "vhsahuynh2_360.jpg", "van-hoa-sa-huynh", "nha-trung-bay-2"],
   ["Sa Huynh", "biensahuynh360.jpg", "van-hoa-sa-huynh", "bien-sa-huynh"],
   ["Sa Huynh/Go co", "2aOboREmz5YvyziVuLfFGKgfWIaz9viqIl95vuWu.jpg", "lang-co-go-co", "nha-trung-bay"],
+  // ảnh 360° bổ sung cho các địa điểm chưa có cảnh (thư mục "360 bo sung")
+  ["360 bo sung", "congtovolyson.jpg", "dao-ly-son", "cong-to-vo"],
+  ["360 bo sung", "ditichbato.jpg", "khoi-nghia-ba-to", "tuong-dai"],
+  ["360 bo sung", "nuithienan.jpg", "nui-thien-an", "toan-canh"],
+  ["360 bo sung", "thanhcoChauSa360.jpg", "thanh-co-chau-sa", "bia-di-tich"],
+  ["360 bo sung", "di tich khoi nghia tra bong va mien tay Qn.jpg", "khoi-nghia-tra-bong", "tuong-dai"],
+  ["360 bo sung", "bienMyKhe360.jpg", "bai-bien-my-khe", "bai-bien"],
 ];
 
 // Sửa ảnh 360° bị ghép lỗi bằng một mảng cắt từ ảnh chụp thường (toạ độ theo ảnh gốc).
@@ -47,6 +54,17 @@ const PANORAMAS = [
 //     mask?: [[x, y], …] (đường viền trong vùng cắt: chỉ dán phần bên trong) }
 // Hiện chưa cảnh nào cần: sảnh trung tâm bảo tàng đã dùng bản chỉnh tay ở bảng PANORAMAS.
 const RETOUCH = {};
+
+// Ảnh bìa cắt từ ảnh 360° cho địa điểm chưa có ảnh thường (khai báo `cover` tương ứng trong prisma/data/places.ts)
+// Khoá "<slug địa điểm>/<slug cảnh>": tâm khung (cx, cy) và bề rộng w, đều theo tỉ lệ ảnh 360°
+const PANO_COVERS = {
+  "dao-ly-son/cong-to-vo": { cx: 0.62, cy: 0.47, w: 0.62 },
+  "khoi-nghia-ba-to/tuong-dai": { cx: 0.48, cy: 0.38, w: 0.47 },
+  "nui-thien-an/toan-canh": { cx: 0.53, cy: 0.5, w: 0.45 },
+  "thanh-co-chau-sa/bia-di-tich": { cx: 0.5, cy: 0.48, w: 0.45 },
+  "khoi-nghia-tra-bong/tuong-dai": { cx: 0.5, cy: 0.45, w: 0.5 },
+  "bai-bien-my-khe/bai-bien": { cx: 0.5, cy: 0.52, w: 0.45 },
+};
 
 function ensure(dir) {
   fs.mkdirSync(dir, { recursive: true });
@@ -260,6 +278,23 @@ async function curatedPhotos() {
     .resize(1280, 800)
     .jpeg({ quality: 80, progressive: true, mozjpeg: true })
     .toFile(path.join(museum, "sanh-trung-tam.jpg"));
+  // Ảnh bìa cho địa điểm chỉ có ảnh 360°: cắt khung 16:10 quanh điểm (cx, cy), rộng w (tỉ lệ theo chiều rộng ảnh 360°)
+  for (const [key, c] of Object.entries(PANO_COVERS)) {
+    const [place, scene] = key.split("/");
+    const src = path.join(OUT, "places", place, "pano", `${scene}.jpg`);
+    const { width: W = 0, height: H = 0 } = await sharp(src).metadata();
+    const cw = Math.round(c.w * W);
+    const ch = Math.round((cw * 10) / 16);
+    const left = Math.min(Math.max(0, Math.round(c.cx * W - cw / 2)), W - cw);
+    const top = Math.min(Math.max(0, Math.round(c.cy * H - ch / 2)), H - ch);
+    const dir = path.join(OUT, "places", place, "photos");
+    ensure(dir);
+    await sharp(src)
+      .extract({ left, top, width: cw, height: ch })
+      .resize(960, 600)
+      .jpeg({ quality: 82, progressive: true, mozjpeg: true })
+      .toFile(path.join(dir, `${scene}.jpg`));
+  }
   // Ảnh rõ nét của tượng Chủ tịch Hồ Chí Minh, hiện trong bảng thông tin khi bấm vào tượng
   await sharp(path.join(SRC, "bao tang QN", "cac hien vat bao tang tinh QNgai", "2aOboREVu1OWBaGTPnoSfkbvGvkCKrgPC3Jzbog4.jpg"))
     .rotate()
@@ -279,6 +314,9 @@ async function team() {
   const extra = fs.readdirSync(path.join(SRC, "co tro")).filter((f) => f.endsWith(".jpg")).sort();
   let i = 1;
   for (const f of extra) await photo(path.join(SRC, "co tro", f), path.join(dir, `hoc-sinh-${i++}.jpg`), 1000);
+  // Ảnh hoạt động của nhóm (trang Giới thiệu)
+  await photo(path.join(SRC, "co tro", "hoat dong", "ke-chuyen-di-san.png"), path.join(dir, "hoat-dong-ke-chuyen.jpg"), 1400);
+  await photo(path.join(SRC, "co tro", "hoat dong", "phong-may.png"), path.join(dir, "hoat-dong-phong-may.jpg"), 1400);
 }
 
 // Ảnh chia sẻ mạng xã hội: JPG 1200×630 (Zalo không đọc WebP), cùng kiểu ảnh lớn đầu trang chủ

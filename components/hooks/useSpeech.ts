@@ -93,7 +93,7 @@ export function useSpeech() {
     (url: string, onEnd?: () => void, onFail?: () => void) => {
       stop();
       const id = ++run.current;
-      // Dùng lại một phần tử audio để đọc nối nhiều đoạn (bạn Na) không bị trình duyệt chặn
+      // Dùng lại một phần tử audio để đọc nối nhiều đoạn (Huy và Lưu) không bị trình duyệt chặn
       const a = (audioRef.current ??= new Audio());
       a.onended = () => {
         if (id !== run.current) return;

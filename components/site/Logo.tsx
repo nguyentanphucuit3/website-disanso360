@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/constants";
 
 /**
- * Biểu tượng EduHeritage AI 360°: quyển sách mở màu vàng, vòng quỹ đạo trắng bao quanh.
+ * Biểu tượng EduHeritage AI 360°: quyển sách mở màu vàng ghi "THCS PHỔ PHONG", vòng quỹ đạo trắng bao quanh.
  * `uid` đặt tiền tố cho id của gradient để nhiều biểu tượng trên cùng trang không lẫn nhau.
  * `detailed` thêm quầng sáng và quả cầu kính (dùng ở ảnh lớn trang chủ).
  */
@@ -63,9 +63,18 @@ export function LogoMark({ className, uid = "lm", detailed = false }: { classNam
       <path d="M100 50C115 40 135 34 154 36V122C135 120 115 126 100 136Z" fill={url("pr")} />
       <path d="M46 36C65 34 85 40 100 50C115 40 135 34 154 36" fill="none" stroke="#ffffff" strokeOpacity="0.75" strokeWidth="2" />
       <path d="M100 50V136" stroke="#b97f00" strokeOpacity="0.55" strokeWidth="1.5" />
-      <g stroke="#1f63d6" strokeWidth="7" strokeLinecap="round">
-        <path d="M58 56 88 64M58 74 88 82M58 92 88 100" />
-        <path d="M112 64 142 56M112 82 142 74M112 100 142 92" />
+      <g stroke="#1f63d6" strokeWidth="5.5" strokeLinecap="round">
+        <path d="M60 49 88 56M60 60 88 67" />
+        <path d="M112 56 140 49M112 67 140 60" />
+      </g>
+      {/* tên trường trên hai trang sách (nằm trên nửa trước của vòng quỹ đạo) */}
+      <g fill="#1650c4" fontWeight="800" textAnchor="middle" style={{ fontFamily: "inherit" }}>
+        <text x="100" y="88" fontSize="19" letterSpacing="0.5">
+          THCS
+        </text>
+        <text x="100" y="105" fontSize="14">
+          PHỔ PHONG
+        </text>
       </g>
 
       <g transform="rotate(-20 100 92)">

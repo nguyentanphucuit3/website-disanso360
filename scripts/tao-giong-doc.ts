@@ -196,7 +196,7 @@ async function main() {
     for (const s of p.scenes)
       for (const h of s.hotspots) if (h.type !== "LINK" && !h.audioUrl) add(hotspotSpeech(h.title, h.content));
   }
-  MASCOT_LINES.forEach(add);
+  for (const l of MASCOT_LINES) add(l.text);
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const todo = [...texts].filter(([key]) => REDO || !fs.existsSync(path.join(OUT_DIR, `${key}.mp3`)));

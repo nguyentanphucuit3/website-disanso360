@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Nhân vật hoạt hình "Huy" – bạn đồng hành của Na (vẽ bằng SVG, tự tạo) */
+/** Nhân vật hoạt hình "Huy" – bạn đồng hành của Lưu (vẽ bằng SVG, tự tạo) */
 export function HuySvg({
   mouthOpen = false,
   waving = false,

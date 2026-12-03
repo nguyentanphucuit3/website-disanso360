@@ -14,13 +14,13 @@ export function NavMenu({ session }: Props) {
   const [open, setOpen] = useState(false);
   const links = [
     { href: "/", label: "Trang chủ" },
+    { href: "/gioi-thieu", label: "Giới thiệu" },
     { href: "/kham-pha", label: "Khám phá 360°" },
     { href: "/hoc-tap", label: "Học tập" },
     { href: "/tro-ly-ai", label: "Trợ lý AI" },
     ...(session?.role === "STUDENT" ? [{ href: "/hoc-tap/ket-qua", label: "Kết quả" }] : []),
     ...(session?.role === "TEACHER" ? [{ href: "/giao-vien", label: "Giáo viên" }] : []),
     ...(session?.role === "ADMIN" ? [{ href: "/quan-tri", label: "Quản trị" }] : []),
-    { href: "/gioi-thieu", label: "Giới thiệu" },
   ];
   // Chỉ mục khớp dài nhất được tô sáng (/hoc-tap/ket-qua không làm sáng cả "Học tập")
   const matches = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Nhân vật hoạt hình "Na" – hướng dẫn viên nhí (vẽ bằng SVG, tự tạo) */
+/** Nhân vật hoạt hình "Lưu" – hướng dẫn viên nhí, cùng Huy (vẽ bằng SVG, tự tạo) */
 export function MascotSvg({
   mouthOpen,
   waving,
@@ -16,7 +16,7 @@ export function MascotSvg({
   const id = (name: string) => `${uid}-${name}`;
   const url = (name: string) => `url(#${id(name)})`;
   return (
-    <svg viewBox="0 0 240 330" className={cn("mascot-bob", className)} role="img" aria-label="Nhân vật hướng dẫn viên Na">
+    <svg viewBox="0 0 240 330" className={cn("mascot-bob", className)} role="img" aria-label="Nhân vật hướng dẫn viên Lưu">
       <defs>
         <linearGradient id={id("skin")} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffe3c8" />

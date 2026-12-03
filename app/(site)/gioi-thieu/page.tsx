@@ -27,7 +27,7 @@ function Person({ m }: { m: Member }) {
           {m.character === "huy" ? (
             <HuySvg waving uid="gt-huy" className="h-[90%] w-auto" />
           ) : (
-            <MascotSvg mouthOpen={false} waving uid="gt-na" className="h-[90%] w-auto" />
+            <MascotSvg mouthOpen={false} waving uid="gt-luu" className="h-[90%] w-auto" />
           )}
         </div>
       ) : (
@@ -115,6 +115,16 @@ export default async function AboutPage() {
             </div>
             <figcaption className="mt-3 font-bold text-brand-800">Cô trò cùng thực hiện dự án</figcaption>
           </figure>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2">
+          {TEAM.activities.map((a) => (
+            <figure key={a.src} className="glass overflow-hidden p-3">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+                <Image src={a.src} alt={a.caption} fill sizes="(max-width: 768px) 90vw, 600px" className="object-cover" />
+              </div>
+              <figcaption className="mt-3 text-center font-bold text-brand-800">{a.caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
