@@ -1,5 +1,6 @@
 // Xử lý tư liệu ảnh gốc (thư mục tu-lieu/) thành ảnh dùng cho web (public/media/).
 // Chạy: npm run media            → ảnh 360°, ảnh nhóm tác giả, ảnh chia sẻ
+//       npm run media -- --pano [cảnh]  → chỉ ảnh 360° (và ảnh bìa bảo tàng cắt từ ảnh 360°)
 //       npm run media -- --photos         → chỉ xử lý ảnh tư liệu đã chọn lọc
 //       npm run media -- --stage <thư mục>  → thêm bản xem trước ảnh thường để chọn lọc
 import fs from "node:fs";
@@ -14,7 +15,8 @@ const OUT = path.join(ROOT, "public", "media");
 const PANORAMAS = [
   ["bao tang QN", "sanqn1.jpg", "bao-tang-tong-hop-quang-ngai", "san-truoc"],
   ["bao tang QN", "sanqn2.jpg", "bao-tang-tong-hop-quang-ngai", "san-truoc-2"],
-  ["bao tang QN", "sanh trung tam bt QN.jpg", "bao-tang-tong-hop-quang-ngai", "sanh-trung-tam"],
+  // bản nhóm tác giả đã chỉnh tay (tượng Bác, phù điêu, trần, sàn), cùng góc chụp với "sanh trung tam bt QN.jpg"
+  ["bao tang QN", "sanh trung tam bt QN da chinh.png", "bao-tang-tong-hop-quang-ngai", "sanh-trung-tam"],
   ["bao tang QN", "tang 1 bao tang QN.jpg", "bao-tang-tong-hop-quang-ngai", "tang-1"],
   ["bao tang QN", "van hoa Sa Huynh Tang 1 bt QN.jpg", "bao-tang-tong-hop-quang-ngai", "van-hoa-sa-huynh"],
   ["bao tang QN", "tang 1 cac dan toc QN.jpg", "bao-tang-tong-hop-quang-ngai", "cac-dan-toc"],
@@ -36,18 +38,177 @@ const PANORAMAS = [
   ["Sa Huynh", "nhavhsh360.jpg", "van-hoa-sa-huynh", "nha-trung-bay"],
   ["Sa Huynh", "vhsahuynh2_360.jpg", "van-hoa-sa-huynh", "nha-trung-bay-2"],
   ["Sa Huynh", "biensahuynh360.jpg", "van-hoa-sa-huynh", "bien-sa-huynh"],
+  ["Sa Huynh/Go co", "2aOboREmz5YvyziVuLfFGKgfWIaz9viqIl95vuWu.jpg", "lang-co-go-co", "nha-trung-bay"],
 ];
+
+// Sửa ảnh 360° bị ghép lỗi bằng một mảng cắt từ ảnh chụp thường (toạ độ theo ảnh gốc).
+// Khoá "<slug địa điểm>/<slug cảnh>", giá trị:
+//   { from: "<tệp ảnh thường trong SRC>", crop: { left, top, width, height }, scale, at: { left, top },
+//     mask?: [[x, y], …] (đường viền trong vùng cắt: chỉ dán phần bên trong) }
+// Hiện chưa cảnh nào cần: sảnh trung tâm bảo tàng đã dùng bản chỉnh tay ở bảng PANORAMAS.
+const RETOUCH = {};
 
 function ensure(dir) {
   fs.mkdirSync(dir, { recursive: true });
+}
+
+/**
+ * Lấp các mảng đen do ứng dụng chụp 360° ghép thiếu ảnh (thường ở trần và sàn):
+ * tô dần từ mép vào bằng màu trung bình của điểm xung quanh rồi làm mịn.
+ * Chỉ xử lí vùng đen tuyệt đối đủ lớn, không đụng tới chi tiết tối thật trong ảnh.
+ */
+function fillHoles(data, w, h) {
+  const N = w * h;
+  const black = new Uint8Array(N);
+  for (let i = 0, p = 0; i < N; i++, p += 3) if (data[p] < 6 && data[p + 1] < 6 && data[p + 2] < 6) black[i] = 1;
+
+  const hole = new Uint8Array(N);
+  const seen = new Uint8Array(N);
+  const stack = new Int32Array(N);
+  let filled = 0;
+  for (let i = 0; i < N; i++) {
+    if (!black[i] || seen[i]) continue;
+    const comp = [];
+    let top = 0;
+    stack[top++] = i;
+    seen[i] = 1;
+    while (top) {
+      const j = stack[--top];
+      comp.push(j);
+      const x = j % w;
+      const y = (j - x) / w;
+      if (x > 0 && black[j - 1] && !seen[j - 1]) (seen[j - 1] = 1), (stack[top++] = j - 1);
+      if (x < w - 1 && black[j + 1] && !seen[j + 1]) (seen[j + 1] = 1), (stack[top++] = j + 1);
+      if (y > 0 && black[j - w] && !seen[j - w]) (seen[j - w] = 1), (stack[top++] = j - w);
+      if (y < h - 1 && black[j + w] && !seen[j + w]) (seen[j + w] = 1), (stack[top++] = j + w);
+    }
+    if (comp.length < 400) continue;
+    // nới rộng 2 điểm ảnh để xoá cả viền tối quanh mảng đen
+    for (const j of comp) {
+      const x = j % w;
+      const y = (j - x) / w;
+      for (let dy = -2; dy <= 2; dy++)
+        for (let dx = -2; dx <= 2; dx++) {
+          const xx = x + dx;
+          const yy = y + dy;
+          if (xx >= 0 && yy >= 0 && xx < w && yy < h) hole[yy * w + xx] = 1;
+        }
+    }
+    filled += comp.length;
+  }
+  if (!filled) return 0;
+
+  // Tô từ mép vào trong theo thứ tự khoảng cách
+  const dist = new Int32Array(N).fill(-1);
+  const queue = new Int32Array(N);
+  let head = 0;
+  let tail = 0;
+  const around = (j, fn) => {
+    const x = j % w;
+    const y = (j - x) / w;
+    for (let dy = -1; dy <= 1; dy++)
+      for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx >= 0 && yy >= 0 && xx < w && yy < h) fn(yy * w + xx);
+      }
+  };
+  for (let i = 0; i < N; i++) {
+    if (!hole[i]) dist[i] = 0;
+  }
+  for (let i = 0; i < N; i++) {
+    if (!hole[i]) continue;
+    let edge = false;
+    around(i, (k) => {
+      if (!hole[k]) edge = true;
+    });
+    if (edge) (dist[i] = 1), (queue[tail++] = i);
+  }
+  while (head < tail) {
+    const j = queue[head++];
+    let r = 0;
+    let g = 0;
+    let b = 0;
+    let n = 0;
+    around(j, (k) => {
+      if (dist[k] >= 0 && dist[k] < dist[j]) (r += data[k * 3]), (g += data[k * 3 + 1]), (b += data[k * 3 + 2]), n++;
+      else if (dist[k] === -1) (dist[k] = dist[j] + 1), (queue[tail++] = k);
+    });
+    if (n) (data[j * 3] = r / n), (data[j * 3 + 1] = g / n), (data[j * 3 + 2] = b / n);
+  }
+  // Làm mịn vùng vừa tô để không thấy vệt
+  for (let pass = 0; pass < 8; pass++) {
+    for (let t = 0; t < tail; t++) {
+      const j = queue[t];
+      let r = data[j * 3];
+      let g = data[j * 3 + 1];
+      let b = data[j * 3 + 2];
+      let n = 1;
+      around(j, (k) => {
+        (r += data[k * 3]), (g += data[k * 3 + 1]), (b += data[k * 3 + 2]), n++;
+      });
+      (data[j * 3] = r / n), (data[j * 3 + 1] = g / n), (data[j * 3 + 2] = b / n);
+    }
+  }
+  return filled;
+}
+
+/** Mảng ảnh đã thu nhỏ, chỉnh màu theo ảnh 360° và làm mờ mép để dán đè */
+async function retouchPatch(r, pano, w) {
+  const pw = Math.round(r.crop.width * r.scale);
+  const ph = Math.round(r.crop.height * r.scale);
+  const patch = await sharp(path.join(SRC, ...r.from.split("/")))
+    .rotate()
+    .extract(r.crop)
+    .resize(pw, ph)
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+  // cân màu: đưa độ sáng trung bình của mảng dán về bằng vùng ảnh 360° bên dưới
+  const sum = [0, 0, 0];
+  const own = [0, 0, 0];
+  for (let y = 0; y < ph; y++)
+    for (let x = 0; x < pw; x++) {
+      const q = ((r.at.top + y) * w + r.at.left + x) * 3;
+      const p = (y * pw + x) * 3;
+      for (let c = 0; c < 3; c++) (sum[c] += pano[q + c]), (own[c] += patch[p + c]);
+    }
+  const gain = sum.map((s, c) => s / Math.max(1, own[c]));
+  const feather = Math.max(3, Math.round(Math.min(pw, ph) * 0.06));
+  // có đường viền thì dùng làm độ trong suốt (mép mềm 1 điểm ảnh), không thì làm mờ mép hình chữ nhật
+  let alpha = null;
+  if (r.mask) {
+    const pts = r.mask.map(([x, y]) => `${x * r.scale},${y * r.scale}`).join(" ");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${ph}"><polygon points="${pts}" fill="#fff"/></svg>`;
+    alpha = await sharp(Buffer.from(svg)).resize(pw, ph).blur(0.7).extractChannel(0).raw().toBuffer();
+  }
+  const rgba = Buffer.alloc(pw * ph * 4);
+  for (let y = 0; y < ph; y++)
+    for (let x = 0; x < pw; x++) {
+      const p = (y * pw + x) * 3;
+      const o = (y * pw + x) * 4;
+      const edge = Math.min(x, y, pw - 1 - x, ph - 1 - y);
+      for (let c = 0; c < 3; c++) rgba[o + c] = Math.min(255, patch[p + c] * gain[c]);
+      rgba[o + 3] = alpha ? alpha[y * pw + x] : Math.round(255 * Math.min(1, edge / feather));
+    }
+  return sharp(rgba, { raw: { width: pw, height: ph, channels: 4 } }).png().toBuffer();
 }
 
 async function panorama([folder, file, place, scene]) {
   const src = path.join(SRC, folder, file);
   const dir = path.join(OUT, "places", place, "pano");
   ensure(dir);
-  const img = sharp(src).rotate();
-  const meta = await img.metadata();
+  const { data, info } = await sharp(src).rotate().removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const holes = fillHoles(data, info.width, info.height);
+  let img = sharp(data, { raw: { width: info.width, height: info.height, channels: 3 } });
+  const fix = RETOUCH[`${place}/${scene}`];
+  if (fix) {
+    const patch = await retouchPatch(fix, data, info.width);
+    img = sharp(await img.composite([{ input: patch, left: fix.at.left, top: fix.at.top }]).png().toBuffer());
+  }
+  if (holes || fix) console.log(`  ${place}/${scene}: lấp ${holes} điểm ảnh đen${fix ? ", sửa vùng ghép lỗi" : ""}`);
+  const meta = { width: info.width, height: info.height };
   await img
     .clone()
     .resize({ width: Math.min(meta.width ?? 4096, 4096), withoutEnlargement: true })
@@ -87,14 +248,24 @@ async function curatedPhotos() {
     await photo(src, path.join(dir, `${c.name}-thumb.jpg`), 480, c.cropLeft ?? 0);
     rows.push({ file: `/media/places/${c.place}/photos/${c.name}.jpg`, place: c.place, title: c.title, caption: c.caption });
   }
-  // Ảnh bìa bảo tàng: cắt vùng giữa ảnh 360° sảnh trung tâm
+  // Ảnh bìa bảo tàng: cắt vùng giữa ảnh 360° sảnh trung tâm (bản đã sửa tượng Bác).
+  // Toạ độ theo tỉ lệ ảnh (vùng 760, 350, 2080 × 1300 trên ảnh rộng 3584) để đổi ảnh khác cỡ vẫn cắt đúng.
   const museum = path.join(OUT, "places", "bao-tang-tong-hop-quang-ngai", "photos");
   ensure(museum);
-  await sharp(path.join(SRC, "bao tang QN", "sanh trung tam bt QN.jpg"))
-    .extract({ left: 760, top: 350, width: 2080, height: 1300 })
+  const hall = path.join(OUT, "places", "bao-tang-tong-hop-quang-ngai", "pano", "sanh-trung-tam.jpg");
+  const { width: hw = 3584 } = await sharp(hall).metadata();
+  const k = hw / 3584;
+  await sharp(hall)
+    .extract({ left: Math.round(760 * k), top: Math.round(350 * k), width: Math.round(2080 * k), height: Math.round(1300 * k) })
     .resize(1280, 800)
     .jpeg({ quality: 80, progressive: true, mozjpeg: true })
     .toFile(path.join(museum, "sanh-trung-tam.jpg"));
+  // Ảnh rõ nét của tượng Chủ tịch Hồ Chí Minh, hiện trong bảng thông tin khi bấm vào tượng
+  await sharp(path.join(SRC, "bao tang QN", "cac hien vat bao tang tinh QNgai", "2aOboREVu1OWBaGTPnoSfkbvGvkCKrgPC3Jzbog4.jpg"))
+    .rotate()
+    .extract({ left: 170, top: 340, width: 760, height: 570 })
+    .jpeg({ quality: 82, progressive: true, mozjpeg: true })
+    .toFile(path.join(museum, "tuong-bac-ho.jpg"));
   fs.writeFileSync(path.join(ROOT, "prisma", "data", "photos.json"), JSON.stringify(rows, null, 2) + "\n");
   console.log("Đã xử lý", rows.length, "ảnh tư liệu.");
 }
@@ -207,6 +378,14 @@ if (stageIdx >= 0) {
   await ogImage();
 } else if (args.includes("--photos")) {
   await curatedPhotos();
+} else if (args.includes("--pano")) {
+  // --pano <slug cảnh>: chỉ làm lại một cảnh (để thử chỉnh sửa), không ghi lại panoramas.json
+  const only = args[args.indexOf("--pano") + 1];
+  const results = [];
+  for (const p of PANORAMAS) if (!only || p[3] === only) results.push(await panorama(p));
+  if (!only) fs.writeFileSync(path.join(ROOT, "prisma", "panoramas.json"), JSON.stringify(results, null, 2));
+  await curatedPhotos();
+  console.log("Đã xử lý", results.length, "ảnh 360°.");
 } else {
   const results = [];
   for (const p of PANORAMAS) results.push(await panorama(p));

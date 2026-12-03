@@ -14,7 +14,8 @@
   --color-brand-900: #0b2a5e;
   --color-brand-950: #061a3d;
   --color-gold-300: #ffe27a;
-  --color-gold-400: #ffd54a;
+  /* vàng ánh kim cho logo, tiêu đề quan trọng, số liệu */
+  --color-gold-400: #ffd65a;
   --color-gold-500: #f5b800;
   --color-gold-600: #d99a00;
   --shadow-glass: 0 10px 40px -12px rgb(20 70 170 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.7);
@@ -34,6 +35,17 @@
 
 :root {
   color-scheme: light;
+  /* Dải xanh chủ đạo: xanh đậm → xanh hoàng gia → xanh trời */
+  --heritage-gradient: linear-gradient(135deg, #0b347c 0%, #1256b0 52%, #2478db 100%);
+  /* Ánh sáng xanh pha trắng ở các góc, tạo chiều sâu */
+  --corner-glow:
+    radial-gradient(460px 260px at 0% 0%, rgb(150 205 255 / 0.3), transparent 70%),
+    radial-gradient(420px 240px at 100% 100%, rgb(200 230 255 / 0.2), transparent 70%),
+    radial-gradient(320px 180px at 100% 0%, rgb(255 255 255 / 0.08), transparent 70%);
+}
+
+@utility bg-heritage {
+  background-image: var(--heritage-gradient);
 }
 
 html {
@@ -44,10 +56,11 @@ body {
   min-height: 100dvh;
   color: #0f274f;
   background:
-    radial-gradient(900px 500px at 8% -5%, rgb(120 190 255 / 0.55), transparent 60%),
-    radial-gradient(800px 480px at 100% 10%, rgb(255 222 120 / 0.28), transparent 60%),
-    radial-gradient(900px 600px at 50% 110%, rgb(90 160 255 / 0.35), transparent 60%),
-    linear-gradient(180deg, #eaf4ff 0%, #f6fbff 40%, #eaf3ff 100%);
+    radial-gradient(900px 520px at 0% 0%, rgb(105 170 245 / 0.42), transparent 60%),
+    radial-gradient(800px 480px at 100% 0%, rgb(165 210 255 / 0.4), transparent 60%),
+    radial-gradient(900px 600px at 0% 100%, rgb(120 180 250 / 0.28), transparent 60%),
+    radial-gradient(900px 600px at 100% 100%, rgb(85 150 240 / 0.3), transparent 60%),
+    linear-gradient(180deg, #dfecfd 0%, #eef5ff 45%, #e2eefd 100%);
   background-attachment: fixed;
 }
 
@@ -55,19 +68,19 @@ body {
   /* Thẻ kính trong suốt */
   .glass {
     background: linear-gradient(145deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.5));
-    backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
     border: 1px solid rgb(255 255 255 / 0.75);
     box-shadow: var(--shadow-glass);
     border-radius: 1.5rem;
   }
-  /* Bảng xanh đậm có ánh sáng */
+  /* Bảng xanh đậm có ánh sáng ở góc */
   .glass-blue {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #0d4fb8 0%, #1f74e6 55%, #4aa3ff 100%);
-    border: 1px solid rgb(255 255 255 / 0.35);
-    box-shadow: var(--shadow-3d), inset 0 1px 0 rgb(255 255 255 / 0.35);
+    background: var(--corner-glow), var(--heritage-gradient);
+    border: 1px solid rgb(255 255 255 / 0.24);
+    box-shadow: var(--shadow-3d), inset 0 1px 0 rgb(255 255 255 / 0.25);
     border-radius: 1.5rem;
     color: white;
   }
@@ -75,10 +88,30 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(600px 200px at 20% -20%, rgb(255 255 255 / 0.35), transparent 60%),
-      radial-gradient(400px 200px at 90% 120%, rgb(255 213 74 / 0.25), transparent 60%);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.08), transparent 38%);
     pointer-events: none;
+  }
+  /* Thanh menu: kính trong suốt pha xanh, viền sáng nhẹ */
+  .glass-nav {
+    position: relative;
+    color: white;
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(360px 120px at 0% 0%, rgb(150 205 255 / 0.26), transparent 70%),
+      linear-gradient(135deg, rgb(11 52 124 / 0.8) 0%, rgb(18 86 176 / 0.72) 55%, rgb(36 120 219 / 0.64) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.3);
+    box-shadow: 0 14px 36px -16px rgb(6 26 70 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+  /* Thẻ số liệu bằng kính trên nền xanh */
+  .glass-stat {
+    border-radius: 1rem;
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.05));
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgb(255 255 255 / 0.28);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.32), 0 10px 24px -14px rgb(4 20 60 / 0.7);
   }
   .text-gold {
     color: var(--color-gold-400);
@@ -102,9 +135,10 @@ body {
     letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--color-gold-400);
-    background: linear-gradient(135deg, #1158c7 0%, #2a86f0 60%, #4aa3ff 100%);
-    box-shadow: var(--shadow-3d), inset 0 1px 0 rgb(255 255 255 / 0.35);
-    text-shadow: 0 2px 0 rgb(0 0 0 / 0.15);
+    background: var(--corner-glow), var(--heritage-gradient);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    box-shadow: var(--shadow-3d), inset 0 1px 0 rgb(255 255 255 / 0.25);
+    text-shadow: 0 2px 0 rgb(0 0 0 / 0.2);
   }
   .btn {
     position: relative;
@@ -126,8 +160,8 @@ body {
   .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
   .btn-primary {
     color: white;
-    background: linear-gradient(135deg, #1460d4, #2f8cf5);
-    box-shadow: 0 10px 24px -10px rgb(20 96 212 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.35);
+    background: linear-gradient(135deg, #1256b0, #2478db);
+    box-shadow: 0 10px 24px -10px rgb(11 52 124 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.3);
   }
   .btn-gold {
     color: #3b2a00;
@@ -219,15 +253,16 @@ body {
     isolation: isolate;
     color: white;
     border-radius: 1.75rem;
-    border: 1px solid rgb(255 255 255 / 0.4);
+    border: 1px solid rgb(255 255 255 / 0.26);
     background:
-      radial-gradient(520px 340px at 84% 42%, rgb(255 255 255 / 0.32), transparent 65%),
-      radial-gradient(900px 420px at 0% 0%, rgb(10 80 210 / 0.55), transparent 70%),
-      linear-gradient(115deg, #1268e0 0%, #2584f2 40%, #4aa3ff 72%, #8ec9ff 100%);
-    box-shadow: var(--shadow-3d), inset 0 1px 0 rgb(255 255 255 / 0.45);
+      radial-gradient(520px 340px at 84% 42%, rgb(175 215 255 / 0.24), transparent 65%),
+      radial-gradient(560px 320px at 0% 0%, rgb(150 205 255 / 0.3), transparent 70%),
+      radial-gradient(560px 320px at 100% 100%, rgb(205 232 255 / 0.22), transparent 70%),
+      linear-gradient(115deg, #0b347c 0%, #1256b0 50%, #2478db 100%);
+    box-shadow: var(--shadow-3d), inset 0 1px 0 rgb(255 255 255 / 0.3);
   }
   .text-gold-hero {
-    background: linear-gradient(180deg, #fff4ad 0%, #ffd640 48%, #f5b000 100%);
+    background: linear-gradient(180deg, #fff3b8 0%, #ffd65a 50%, #f2b33a 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -237,7 +272,7 @@ body {
   .hero-streak {
     position: relative;
     height: 2px;
-    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75) 28%, #ffd54a 50%, rgb(255 255 255 / 0.75) 72%, transparent);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6) 28%, #ffd65a 50%, rgb(255 255 255 / 0.6) 72%, transparent);
   }
   .hero-streak::after {
     content: "";

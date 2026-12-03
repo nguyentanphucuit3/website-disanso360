@@ -128,8 +128,9 @@
             "type": "INFO",
             "yaw": 0,
             "pitch": -2,
-            "title": "Tượng đồng giữa sảnh",
-            "content": "Giữa sảnh là một bức tượng đồng đứng trước bức phù điêu lớn, tạo điểm nhấn trang trọng khi bước vào bảo tàng. Tượng tôn vinh một nhân vật có nhiều đóng góp cho quê hương, đất nước. Em hãy đọc tấm biển bên dưới để biết tên và câu chuyện của nhân vật này.",
+            "title": "Tượng Chủ tịch Hồ Chí Minh",
+            "content": "Giữa sảnh là tượng đồng Chủ tịch Hồ Chí Minh. Bác đứng thẳng, tay phải giơ cao vẫy chào như đang gặp gỡ đồng bào. Tượng được đặt ở vị trí trang trọng nhất, ngay trước bức phù điêu lớn kể về lịch sử quê hương, thể hiện lòng kính yêu của nhân dân Quảng Ngãi đối với Bác. Em hãy nhớ một bài thơ hoặc bài hát về Bác Hồ để chia sẻ với các bạn.",
+            "image": "/media/places/bao-tang-tong-hop-quang-ngai/photos/tuong-bac-ho.jpg",
             "verify": true
           },
           {
@@ -1309,6 +1310,43 @@
             "pitch": -15,
             "title": "Đi tới nhà trưng bày văn hoá Sa Huỳnh",
             "target": "nha-trung-bay"
+          }
+        ]
+      }
+    ]
+  },
+  "lang-co-go-co": {
+    "placeName": "Làng cổ Gò Cỏ",
+    "scenes": [
+      {
+        "slug": "nha-trung-bay",
+        "title": "Nhà trưng bày câu chuyện làng Gò Cỏ",
+        "defaultYaw": 0,
+        "defaultPitch": 0,
+        "hotspots": [
+          {
+            "type": "INFO",
+            "yaw": -2,
+            "pitch": 6,
+            "title": "Bản đồ làng Gò Cỏ",
+            "content": "Tấm bản đồ ảnh vệ tinh giới thiệu Làng Gò Cỏ – trung tâm không gian văn hoá Sa Huỳnh. Bản đồ đánh dấu vị trí của làng cùng các điểm di tích, cảnh quan xung quanh. Em hãy quan sát xem làng nằm gần biển hay gần núi nhé.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": -81,
+            "pitch": -17,
+            "title": "Góc trưng bày gốm",
+            "content": "Trên bàn là các bình, nồi gốm làm theo kiểu dáng gốm Sa Huỳnh. Gốm Sa Huỳnh được làm thủ công, nổi bật với hoa văn khắc vạch sinh động. Người dân Gò Cỏ trưng bày những mô hình này để kể lại câu chuyện về cư dân cổ từng sống trên vùng đất này.",
+            "verify": true
+          },
+          {
+            "type": "INFO",
+            "yaw": 100,
+            "pitch": 35,
+            "title": "Ngôi nhà vách đất, mái tranh",
+            "content": "Nhà trưng bày được dựng theo lối nhà quê truyền thống: vách trát đất, khung tre gỗ, mái lợp tranh. Nhìn lên trần, em sẽ thấy những thanh tre uốn cong đỡ lớp mái tranh dày. Kiểu nhà này mát vào mùa hè và dùng vật liệu sẵn có ở địa phương.",
+            "verify": true
           }
         ]
       }

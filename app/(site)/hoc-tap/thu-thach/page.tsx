@@ -53,7 +53,7 @@ export default async function ChallengePage({ searchParams }: { searchParams: Pr
               Mỗi lượt 5 câu, độ khó tự điều chỉnh theo kết quả của em. Có thể xin gợi ý; sai thì xem giải thích để hiểu bài.
             </p>
           </div>
-          <div className="rounded-2xl bg-white/12 px-4 py-3 ring-1 ring-white/25">
+          <div className="glass-stat px-4 py-3">
             <p className="flex items-center gap-1 text-xs text-white/80">
               <Target className="h-3.5 w-3.5" /> Mức hiện tại
             </p>

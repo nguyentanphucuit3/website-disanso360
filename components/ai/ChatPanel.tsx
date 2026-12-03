@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Send, Volume2, BookOpen, Loader2 } from "lucide-react";
 import { useSpeech } from "@/components/hooks/useSpeech";
 import { cn } from "@/lib/utils";
+import { NO_VIETNAMESE_VOICE } from "@/lib/giong-doc";
 
 type Source = { title: string; source?: string | null; href?: string | null };
 type Msg = { role: "user" | "ai"; text: string; sources?: Source[]; suggestions?: string[] };
@@ -45,6 +46,7 @@ export function ChatPanel({
   const [loading, setLoading] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const { speak, stop, speaking } = useSpeech();
+  const [noVoiceAt, setNoVoiceAt] = useState<number | null>(null);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -84,7 +86,7 @@ export function ChatPanel({
               className={cn(
                 "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[0.95rem] leading-relaxed shadow-sm",
                 m.role === "user"
-                  ? "rounded-br-md bg-gradient-to-br from-brand-600 to-brand-400 text-white"
+                  ? "rounded-br-md bg-heritage text-white"
                   : "rounded-bl-md border border-white bg-white/90 text-brand-900",
               )}
             >
@@ -94,12 +96,16 @@ export function ChatPanel({
               {m.role === "ai" && i > 0 && (
                 <button
                   type="button"
-                  onClick={() => (speaking ? stop() : speak(m.text))}
+                  onClick={() => {
+                    if (speaking) return stop();
+                    setNoVoiceAt(speak(m.text) ? null : i);
+                  }}
                   className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline"
                 >
                   <Volume2 className="h-3.5 w-3.5" /> {speaking ? "Dừng đọc" : "Nghe"}
                 </button>
               )}
+              {noVoiceAt === i && <p className="mt-1 text-xs text-brand-900/60">{NO_VIETNAMESE_VOICE}</p>}
               {m.sources && m.sources.length > 0 && (
                 <div className="mt-2 space-y-1 border-t border-brand-100 pt-2 text-xs text-brand-700">
                   <p className="font-bold">Nguồn tư liệu:</p>

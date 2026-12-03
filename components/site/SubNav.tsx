@@ -20,7 +20,7 @@ export function SubNav({ items, label }: { items: SubNavItem[]; label: string })
             aria-current={active ? "page" : undefined}
             className={cn(
               "whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition",
-              active ? "bg-gradient-to-r from-brand-700 to-brand-500 text-gold-400 shadow" : "text-brand-800 hover:bg-white/80",
+              active ? "bg-heritage text-gold-400 shadow" : "text-brand-800 hover:bg-white/80",
             )}
           >
             {it.label}

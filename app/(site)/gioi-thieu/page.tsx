@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Target, Lightbulb, Orbit, Bot, Brain, BarChart3, BookMarked, Camera, Compass } from "lucide-react";
 import { schoolName, siteStats } from "@/lib/public-data";
 import { TEAM, type Member } from "@/lib/team";
+import { HuySvg } from "@/components/site/HuySvg";
+import { MascotSvg } from "@/components/site/MascotSvg";
 
 export const metadata: Metadata = {
   title: "Giới thiệu dự án & nhóm tác giả",
@@ -17,12 +19,24 @@ const GOALS = [
   { icon: BarChart3, title: "Đo hiệu quả", text: "So sánh điểm trước – sau trải nghiệm, thời gian học, mức độ hài lòng theo từng lớp." },
 ];
 
-function Person({ m, size = "lg" }: { m: Member; size?: "lg" | "md" }) {
+function Person({ m }: { m: Member }) {
   return (
     <figure className="glass tile-3d overflow-hidden p-3 text-center">
-      <div className={size === "lg" ? "relative aspect-[4/5] overflow-hidden rounded-2xl" : "relative aspect-[3/4] overflow-hidden rounded-2xl"}>
-        <Image src={m.photo} alt={m.name ? `${m.role} ${m.name}` : m.role} fill sizes="(max-width: 640px) 90vw, 300px" className="object-cover object-top" />
-      </div>
+      {m.character ? (
+        <div className="relative flex aspect-[4/5] items-end justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-sky-100 via-white to-brand-100 pb-2">
+          {m.character === "huy" ? (
+            <HuySvg waving uid="gt-huy" className="h-[90%] w-auto" />
+          ) : (
+            <MascotSvg mouthOpen={false} waving uid="gt-na" className="h-[90%] w-auto" />
+          )}
+        </div>
+      ) : (
+        m.photo && (
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+            <Image src={m.photo} alt={m.name ? `${m.role} ${m.name}` : m.role} fill sizes="(max-width: 640px) 90vw, 300px" className="object-cover object-top" />
+          </div>
+        )
+      )}
       <figcaption className="mt-3">
         {m.name && <p className="text-lg font-extrabold text-brand-800">{m.name}</p>}
         <p className={m.name ? "text-sm text-brand-900/70" : "font-bold text-brand-800"}>{m.role}</p>
@@ -55,7 +69,7 @@ export default async function AboutPage() {
                 { n: scenes, l: "cảnh 360° tự chụp" },
                 { n: questions, l: "câu hỏi có nguồn" },
               ].map((s) => (
-                <div key={s.l} className="rounded-2xl bg-white/12 px-2 py-3 ring-1 ring-white/25">
+                <div key={s.l} className="glass-stat px-2 py-3">
                   <dd className="text-2xl font-extrabold text-gold-400">{s.n}</dd>
                   <dt className="text-xs text-white/85">{s.l}</dt>
                 </div>

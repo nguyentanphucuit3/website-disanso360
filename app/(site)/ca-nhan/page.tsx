@@ -21,7 +21,7 @@ export default async function MyAccount() {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <section className="glass flex flex-wrap items-center gap-4 p-5 sm:p-6">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-400 text-white shadow-lg">
+        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-heritage text-white shadow-lg">
           <UserRound className="h-7 w-7" />
         </span>
         <div className="min-w-0 flex-1">

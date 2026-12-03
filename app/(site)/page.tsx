@@ -54,15 +54,15 @@ function HeroWaves() {
     >
       <defs>
         <linearGradient id="hero-wave" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.05" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0.75" />
+          <stop offset="0" stopColor="#bfe0ff" stopOpacity="0.04" />
+          <stop offset="1" stopColor="#bfe0ff" stopOpacity="0.3" />
         </linearGradient>
       </defs>
       <path d="M0 150C240 95 480 92 720 128S1200 196 1440 118V200H0Z" fill="url(#hero-wave)" />
       <g fill="none" stroke="#ffffff" vectorEffect="non-scaling-stroke">
-        <path d="M0 118C260 58 520 66 760 116S1200 172 1440 86" strokeOpacity="0.7" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        <path d="M0 160C300 108 560 116 800 146S1220 184 1440 138" strokeOpacity="0.45" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-        <path d="M0 92C320 150 600 60 880 104S1260 150 1440 64" strokeOpacity="0.3" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+        <path d="M0 118C260 58 520 66 760 116S1200 172 1440 86" strokeOpacity="0.55" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <path d="M0 160C300 108 560 116 800 146S1220 184 1440 138" strokeOpacity="0.35" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        <path d="M0 92C320 150 600 60 880 104S1260 150 1440 64" strokeOpacity="0.22" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
       </g>
     </svg>
   );
@@ -138,9 +138,9 @@ export default async function HomePage() {
                 { icon: BookOpenCheck, n: questionCount, l: "câu hỏi" },
                 { icon: Brain, n: knowledgeCount, l: "tư liệu AI" },
               ].map((s) => (
-                <div key={s.l} className="rounded-2xl bg-white/12 px-3 py-2.5 text-center ring-1 ring-white/25 backdrop-blur">
+                <div key={s.l} className="glass-stat px-3 py-2.5 text-center">
                   <s.icon className="mx-auto h-5 w-5 text-gold-400" />
-                  <dd className="mt-1 text-xl font-extrabold">{s.n}</dd>
+                  <dd className="mt-1 text-xl font-extrabold text-gold-400">{s.n}</dd>
                   <dt className="text-xs text-white/85">{s.l}</dt>
                 </div>
               ))}
@@ -193,7 +193,7 @@ export default async function HomePage() {
         <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((s, i) => (
             <li key={s} className="flex items-start gap-3 rounded-2xl bg-white/70 p-4 ring-1 ring-white">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-brand-400 text-lg font-extrabold text-gold-400 shadow">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-heritage text-lg font-extrabold text-gold-400 shadow">
                 {i + 1}
               </span>
               <span className="pt-1.5 font-semibold text-brand-900">{s}</span>

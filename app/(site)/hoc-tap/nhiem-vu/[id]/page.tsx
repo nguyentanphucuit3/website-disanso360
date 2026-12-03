@@ -53,7 +53,7 @@ function Stepper({ step, hasPre }: { step: number; hasPre: boolean }) {
             key={s}
             className={cn(
               "flex items-center gap-2 rounded-2xl px-3 py-2 text-sm font-semibold ring-1",
-              state === "now" && "bg-gradient-to-r from-brand-700 to-brand-500 text-gold-400 ring-brand-600 shadow",
+              state === "now" && "bg-heritage text-gold-400 ring-brand-600 shadow",
               state === "done" && "bg-green-50 text-green-700 ring-green-200",
               (state === "next" || state === "skip") && "bg-white/70 text-brand-900/60 ring-white",
             )}

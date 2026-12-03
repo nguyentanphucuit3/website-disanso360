@@ -193,7 +193,17 @@ Commit cả thư mục `prisma/migrations` rồi đẩy lên `main`. Khi build, 
 | `npm run data:static` | Xuất dữ liệu tĩnh cho bản trưng bày (chưa gắn cơ sở dữ liệu) |
 | `npm run db:studio` | Xem và sửa dữ liệu trực tiếp trong trình duyệt |
 | `npm run media` | Xử lí lại ảnh gốc trong `tu-lieu/` thành ảnh web trong `public/media/` |
+| `npm run giong-doc` | Tạo file MP3 thuyết minh tiếng Việt cho đoạn mới hoặc vừa sửa (xem bên dưới) |
 | `npm run build` | Kiểm tra bản dựng như khi đưa lên Vercel |
+
+### Giọng đọc thuyết minh
+
+Lời thuyết minh địa điểm, giới thiệu hiện vật và lời của bạn Na được đọc sẵn thành file MP3 (`public/media/giong-doc/`) bằng [Piper](https://github.com/rhasspy/piper), phần mềm đọc mã nguồn mở chạy trên máy, miễn phí. Nhờ vậy máy nào cũng nghe được giọng tiếng Việt, kể cả Chrome trên Windows (vốn không có giọng tiếng Việt).
+
+- Sau khi sửa nội dung trong khu quản trị: chạy `npm run data:static`, rồi `npm run giong-doc`. Lệnh chỉ đọc những đoạn mới hoặc đã sửa và xoá file không còn dùng.
+- Lần đầu trên máy mới cần cài Piper vào thư mục `.piper/`; cách cài ghi ở đầu tệp `scripts/tao-giong-doc.ts`.
+- Đoạn chưa có file MP3 (như câu trả lời của Trợ lý AI) thì dùng giọng tiếng Việt của trình duyệt (Edge, điện thoại). Máy không có giọng tiếng Việt thì web nhắc mở bằng Edge, không đọc bằng giọng nước ngoài.
+- Đọc sai một từ: thêm quy tắc vào hàm `docChoMay` trong `scripts/tao-giong-doc.ts`, xem thử bằng `npm run giong-doc -- --thu "câu cần thử"`, rồi chạy `npm run giong-doc -- --lam-lai`.
 
 ## 5. Sự cố thường gặp
 

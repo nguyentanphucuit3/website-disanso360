@@ -31,7 +31,7 @@ function Chip({ href, active, children }: { href: string; active: boolean; child
       aria-current={active ? "true" : undefined}
       className={cn(
         "rounded-full px-3 py-1 text-sm font-semibold ring-1 transition",
-        active ? "bg-gradient-to-r from-brand-700 to-brand-500 text-gold-400 ring-brand-600" : "bg-white/75 text-brand-800 ring-white hover:bg-white",
+        active ? "bg-heritage text-gold-400 ring-brand-600" : "bg-white/75 text-brand-800 ring-white hover:bg-white",
       )}
     >
       {children}

@@ -10,3 +10,6 @@ next-env.d.ts
 tu-lieu/
 public/uploads/
 .next-dev.log
+
+# Phần mềm đọc Piper và giọng tiếng Việt (chỉ dùng để tạo file MP3 thuyết minh)
+.piper/

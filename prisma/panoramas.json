@@ -14,8 +14,8 @@
   {
     "place": "bao-tang-tong-hop-quang-ngai",
     "scene": "sanh-trung-tam",
-    "width": 3584,
-    "height": 1792
+    "width": 1774,
+    "height": 887
   },
   {
     "place": "bao-tang-tong-hop-quang-ngai",
@@ -140,6 +140,12 @@
   {
     "place": "van-hoa-sa-huynh",
     "scene": "bien-sa-huynh",
+    "width": 1280,
+    "height": 640
+  },
+  {
+    "place": "lang-co-go-co",
+    "scene": "nha-trung-bay",
     "width": 1280,
     "height": 640
   }

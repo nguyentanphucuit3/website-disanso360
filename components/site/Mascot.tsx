@@ -4,16 +4,11 @@ import { useEffect, useState } from "react";
 import { Volume2, Square } from "lucide-react";
 import { MascotSvg } from "./MascotSvg";
 import { useSpeech } from "@/components/hooks/useSpeech";
-
-const LINES = [
-  "Xin chào các bạn! Mình là Na – hướng dẫn viên nhí của EduHeritage AI 360°.",
-  "Cùng mình tham quan Bảo tàng Tổng hợp tỉnh Quảng Ngãi, Khu lưu niệm Thủ tướng Phạm Văn Đồng và văn hoá Sa Huỳnh qua ảnh 360° nhé!",
-  "Hãy bấm vào các điểm sáng màu vàng để xem hiện vật và nghe thuyết minh, rồi vượt qua Thử thách khám phá để nhận điểm.",
-  "Có thắc mắc gì, bạn cứ hỏi Trợ lý AI ở góc phải màn hình. Chúc các bạn học thật vui!",
-];
+import { NO_VIETNAMESE_VOICE } from "@/lib/giong-doc";
+import { MASCOT_LINES as LINES } from "@/lib/mascot";
 
 export function Mascot() {
-  const { speak, stop, speaking, hasVietnamese, supported } = useSpeech();
+  const { speak, stop, speaking } = useSpeech();
   const [line, setLine] = useState(0);
   const [typing, setTyping] = useState({ line: 0, n: 0 });
   const [mouth, setMouth] = useState(false);
@@ -61,9 +56,7 @@ export function Mascot() {
     }
     setWaving(true);
     setTimeout(() => setWaving(false), 3000);
-    if (!supported || !hasVietnamese) {
-      setNote("Máy này chưa có giọng đọc tiếng Việt. Hãy mở web bằng Microsoft Edge hoặc điện thoại để nghe Na nói nhé!");
-    } else setNote("");
+    setNote("");
     let idx = 0;
     const sayNext = () => {
       if (idx >= LINES.length) return;
@@ -72,7 +65,7 @@ export function Mascot() {
         idx += 1;
         sayNext();
       });
-      if (!ok) return;
+      if (!ok) setNote(NO_VIETNAMESE_VOICE);
     };
     sayNext();
   }

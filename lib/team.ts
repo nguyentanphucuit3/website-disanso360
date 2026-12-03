@@ -1,5 +1,6 @@
 // Thông tin nhóm tác giả hiển thị ở trang Giới thiệu. Điền tên khi có (để trống thì chỉ hiện vai trò).
-export type Member = { name?: string; role: string; photo: string; note?: string };
+// Học sinh được thể hiện bằng hai nhân vật hoạt hình Huy và Na thay cho ảnh chụp.
+export type Member = { name?: string; role: string; photo?: string; character?: "huy" | "na"; note?: string };
 
 export const TEAM: {
   teacher: Member;
@@ -9,8 +10,8 @@ export const TEAM: {
 } = {
   teacher: { role: "Giáo viên hướng dẫn", photo: "/media/team/giao-vien.jpg" },
   students: [
-    { role: "Học sinh thực hiện", photo: "/media/team/hoc-sinh-3.jpg" },
-    { role: "Học sinh thực hiện", photo: "/media/team/hoc-sinh-4.jpg" },
+    { name: "Huy", role: "Học sinh thực hiện", character: "huy" },
+    { name: "Na", role: "Học sinh thực hiện", character: "na" },
   ],
   groupPhoto: "/media/team/nhom-tac-gia.jpg",
   classPhoto: "/media/team/hoc-sinh-1.jpg",

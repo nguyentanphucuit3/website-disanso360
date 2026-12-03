@@ -102,7 +102,7 @@ export default async function PlacePage({
       </nav>
 
       <header className="space-y-3">
-        <h1 className="rounded-3xl bg-gradient-to-r from-brand-800 via-brand-600 to-brand-400 px-5 py-4 text-2xl font-extrabold uppercase tracking-wide text-gold-400 shadow-xl sm:text-3xl">
+        <h1 className="rounded-3xl bg-heritage px-5 py-4 text-2xl font-extrabold uppercase tracking-wide text-gold-400 shadow-xl sm:text-3xl">
           {place.name}
         </h1>
         <div className="flex flex-wrap items-center gap-2">

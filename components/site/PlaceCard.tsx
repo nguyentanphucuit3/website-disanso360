@@ -40,7 +40,7 @@ export function PlaceCard({ p, priority = false }: { p: PlaceCardData; priority?
           <Orbit className="h-3.5 w-3.5" /> {has360 ? `${p.sceneCount} cảnh 360°` : "Đang cập nhật 360°"}
         </span>
       </div>
-      <div className="mt-3 rounded-2xl bg-gradient-to-r from-brand-700 to-brand-400 px-4 py-2.5 text-center text-base font-extrabold uppercase tracking-wide text-gold-400 shadow-lg">
+      <div className="mt-3 rounded-2xl bg-heritage px-4 py-2.5 text-center text-base font-extrabold uppercase tracking-wide text-gold-400 shadow-lg">
         {p.name}
       </div>
       <p className="mt-2 line-clamp-2 px-1 text-center text-sm text-brand-900/80">{p.summary}</p>

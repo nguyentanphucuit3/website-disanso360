@@ -61,14 +61,14 @@ export default async function StudentHome() {
             <p className="mt-2 text-white/90">Hôm nay em muốn khám phá di sản nào? Hoàn thành nhiệm vụ thầy cô giao để được nhận xét nhé.</p>
           </div>
           <dl className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-white/12 p-3 ring-1 ring-white/25">
+            <div className="glass-stat p-3">
               <dt className="flex items-center gap-1 text-xs text-white/80">
                 <Target className="h-3.5 w-3.5" /> Mức năng lực
               </dt>
               <dd className="mt-1 text-xl font-extrabold text-gold-400">{tier.count ? info.label : "Chưa xếp"}</dd>
               <dd className="text-xs text-white/75">{tier.count ? `${Math.round(tier.percent ?? 0)}% đúng (10 câu gần nhất)` : "Làm thử thách để xếp mức"}</dd>
             </div>
-            <div className="rounded-2xl bg-white/12 p-3 ring-1 ring-white/25">
+            <div className="glass-stat p-3">
               <dt className="flex items-center gap-1 text-xs text-white/80">
                 <Brain className="h-3.5 w-3.5" /> Thử thách
               </dt>
@@ -77,14 +77,14 @@ export default async function StudentHome() {
               </dd>
               <dd className="text-xs text-white/75">câu trả lời đúng</dd>
             </div>
-            <div className="rounded-2xl bg-white/12 p-3 ring-1 ring-white/25">
+            <div className="glass-stat p-3">
               <dt className="flex items-center gap-1 text-xs text-white/80">
                 <MapPinned className="h-3.5 w-3.5" /> Đã tham quan
               </dt>
               <dd className="mt-1 text-xl font-extrabold text-gold-400">{visited.size}</dd>
               <dd className="text-xs text-white/75">địa điểm</dd>
             </div>
-            <div className="rounded-2xl bg-white/12 p-3 ring-1 ring-white/25">
+            <div className="glass-stat p-3">
               <dt className="flex items-center gap-1 text-xs text-white/80">
                 <Clock className="h-3.5 w-3.5" /> Thời gian học
               </dt>

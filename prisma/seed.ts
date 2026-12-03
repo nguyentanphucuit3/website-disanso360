@@ -167,7 +167,7 @@ type HotspotFile = Record<
       title: string;
       defaultYaw?: number;
       defaultPitch?: number;
-      hotspots: { type: "INFO" | "LINK"; yaw: number; pitch: number; title: string; content?: string; target?: string; verify?: boolean }[];
+      hotspots: { type: "INFO" | "LINK"; yaw: number; pitch: number; title: string; content?: string; image?: string; target?: string; verify?: boolean }[];
     }[];
   }
 >;
@@ -222,6 +222,7 @@ async function seedScenes() {
             pitch: h.pitch,
             title: h.title,
             content: h.content ?? null,
+            imageUrl: h.image ?? null,
             targetSceneId: target,
           },
         });

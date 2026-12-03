@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#1460d4", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0b347c", width: "device-width", initialScale: 1 };
 
 const orgJsonLd = {
   "@context": "https://schema.org",

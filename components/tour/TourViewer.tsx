@@ -10,6 +10,7 @@ import { Expand, Shrink, Volume2, Square, X, MapPin, Info, MousePointerClick, Ar
 import { useSpeech } from "@/components/hooks/useSpeech";
 import { track } from "@/lib/track-client";
 import { cn } from "@/lib/utils";
+import { hotspotSpeech, NO_VIETNAMESE_VOICE, placeSpeech } from "@/lib/giong-doc";
 import type { TourHotspot, TourScene } from "./types";
 import { LANG, markersFor, panoDataFor, rad } from "./psv";
 
@@ -38,7 +39,8 @@ export function TourViewer({
   const [active, setActive] = useState<TourHotspot | null>(null);
   const [full, setFull] = useState(false);
   const [narrating, setNarrating] = useState(false);
-  const { speak, stop, playAudio, speaking, hasVietnamese, supported } = useSpeech();
+  const [voiceNote, setVoiceNote] = useState(false);
+  const { speak, stop, playAudio, speaking, canSpeak } = useSpeech();
   const scene = scenes.find((s) => s.id === sceneId) ?? scenes[0];
   const goSceneRef = useRef<(id: string) => void>(() => {});
   const openRef = useRef<(h: TourHotspot) => void>(() => {});
@@ -140,6 +142,13 @@ export function TourViewer({
     viewerRef.current?.autoSize();
   }, [full]);
 
+  // Lời nhắc "chưa có giọng tiếng Việt" tự ẩn sau vài giây
+  useEffect(() => {
+    if (!voiceNote) return;
+    const t = window.setTimeout(() => setVoiceNote(false), 8000);
+    return () => window.clearTimeout(t);
+  }, [voiceNote]);
+
   function toggleFull() {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void wrapRef.current?.requestFullscreen?.();
@@ -151,21 +160,26 @@ export function TourViewer({
       setNarrating(false);
       return;
     }
-    const text = narration ?? `Chào mừng các em đến với ${placeName}.`;
+    const done = () => setNarrating(false);
+    if (narrationAudio) playAudio(narrationAudio, done);
+    else if (!speak(placeSpeech(placeName, narration), done)) {
+      setVoiceNote(true);
+      return;
+    }
     setNarrating(true);
     track({ type: "NARRATION", placeId, meta: { kind: "place" } });
-    if (narrationAudio) playAudio(narrationAudio);
-    else speak(text, () => setNarrating(false));
   }
 
   function readHotspot(h: TourHotspot) {
-    if (speaking) {
+    // Đang đọc hiện vật thì bấm lần nữa để dừng; đang thuyết minh chung thì chuyển sang đọc hiện vật
+    setNarrating(false);
+    if (speaking && !narrating) {
       stop();
       return;
     }
-    track({ type: "NARRATION", placeId, meta: { kind: "hotspot", hotspot: h.id } });
     if (h.audioUrl) playAudio(h.audioUrl);
-    else speak(`${h.title}. ${h.content ?? ""}`);
+    else if (!speak(hotspotSpeech(h.title, h.content))) return;
+    track({ type: "NARRATION", placeId, meta: { kind: "hotspot", hotspot: h.id } });
   }
 
   function focusHotspot(h: TourHotspot) {
@@ -191,16 +205,19 @@ export function TourViewer({
             <MapPin className="h-4 w-4 text-gold-400" /> {scene.title}
           </span>
           <div className="pointer-events-auto flex gap-2">
-            {supported && (
-              <button type="button" onClick={toggleNarration} className="btn btn-gold btn-sm">
-                {speaking && narrating ? <Square className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-                {speaking && narrating ? "Dừng" : "Nghe thuyết minh"}
-              </button>
-            )}
+            <button type="button" onClick={toggleNarration} className="btn btn-gold btn-sm">
+              {speaking && narrating ? <Square className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              {speaking && narrating ? "Dừng" : "Nghe thuyết minh"}
+            </button>
             <button type="button" onClick={toggleFull} className="btn btn-ghost btn-sm" aria-label={full ? "Thoát toàn màn hình" : "Xem toàn màn hình"}>
               {full ? <Shrink className="h-4 w-4" /> : <Expand className="h-4 w-4" />}
             </button>
           </div>
+          {voiceNote && (
+            <p role="status" className="pointer-events-auto w-full rounded-xl bg-brand-900/80 px-3 py-2 text-xs text-white backdrop-blur sm:ml-auto sm:w-auto sm:max-w-xs">
+              {NO_VIETNAMESE_VOICE}
+            </p>
+          )}
         </div>
 
         {!scene.hotspots.length && (
@@ -238,16 +255,15 @@ export function TourViewer({
                 </video>
               )}
             </div>
-            {supported && (
+            {active.audioUrl || canSpeak(hotspotSpeech(active.title, active.content)) ? (
               <div className="border-t border-white/60 px-4 py-3">
                 <button type="button" onClick={() => readHotspot(active)} className="btn btn-primary btn-sm w-full">
                   {speaking && !narrating ? <Square className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                   {speaking && !narrating ? "Dừng đọc" : "Nghe giới thiệu hiện vật"}
                 </button>
-                {!hasVietnamese && (
-                  <p className="mt-2 text-xs text-brand-900/60">Máy chưa có giọng đọc tiếng Việt – nên dùng trình duyệt Edge để nghe rõ hơn.</p>
-                )}
               </div>
+            ) : (
+              <p className="border-t border-white/60 px-4 py-3 text-xs text-brand-900/70">{NO_VIETNAMESE_VOICE}</p>
             )}
           </aside>
         )}
@@ -273,7 +289,7 @@ export function TourViewer({
               <span
                 className={cn(
                   "block truncate px-2 py-1.5 text-xs font-bold",
-                  s.id === scene.id ? "bg-gradient-to-r from-brand-700 to-brand-500 text-gold-400" : "bg-white/85 text-brand-800",
+                  s.id === scene.id ? "bg-heritage text-gold-400" : "bg-white/85 text-brand-800",
                 )}
               >
                 {i + 1}. {s.title}
