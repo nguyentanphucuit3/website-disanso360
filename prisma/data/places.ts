@@ -246,6 +246,25 @@ export const PLACES: SeedPlace[] = [
     aliases: ["Bãi biển Mỹ Khê", "Rừng dừa nước – dòng Kinh Giang", "Mỹ Khê"],
   },
   {
+    slug: "mang-den",
+    name: "Cao nguyên Măng Đen",
+    kind: "danh-thang",
+    subjects: ["dia-ly", "lich-su", "gddp"],
+    grades: [6, 8, 9],
+    area: "Xã Măng Đen (huyện Kon Plông, tỉnh Kon Tum cũ)",
+    lat: 14.6,
+    lng: 108.274,
+    cover: "/media/places/mang-den/photos/thac-pa-sy.jpg",
+    summary: "Cao nguyên mát lành giữa đại ngàn, có thác Pa Sỹ và Tượng đài Chiến thắng Măng Đen ghi dấu trận đánh tháng 10/1974.",
+    intro:
+      "Măng Đen là vùng cao nguyên ở độ cao khoảng 1.200 m so với mực nước biển, khí hậu mát mẻ quanh năm, có rừng thông, nhiều thác nước và hồ. Trước đây Măng Đen thuộc huyện Kon Plông, tỉnh Kon Tum; từ năm 2025, khi tỉnh Kon Tum hợp nhất vào tỉnh Quảng Ngãi, Măng Đen trở thành một xã của tỉnh Quảng Ngãi.\n\n" +
+      "Tượng đài Chiến thắng Măng Đen ghi dấu trận tiến công cụm cứ điểm Măng Đen trong kháng chiến chống Mĩ. Ngày 3/10/1974, lực lượng vũ trang địa phương cùng bộ đội chủ lực nổ súng tấn công; sau 9 ngày chiến đấu, đến ngày 12/10/1974 quân giải phóng làm chủ hoàn toàn cứ điểm. Chiến thắng Măng Đen cùng trận Măng Búk đã giải phóng gần 2.000 người dân huyện Kon Plông, góp phần vào thắng lợi giải phóng tỉnh Kon Tum ngày 16/3/1975. Di tích lịch sử Măng Đen được xếp hạng di tích lịch sử cấp quốc gia năm 2000.\n\n" +
+      "Thác Pa Sỹ là một trong những thắng cảnh nổi tiếng của Măng Đen: dòng thác cao khoảng 40 – 50 m đổ xuống giữa rừng cây xanh mát, tạo nên khung cảnh thiên nhiên hoang sơ.",
+    narration:
+      "Chào mừng các em đến với cao nguyên Măng Đen! Nơi đây có khí hậu mát mẻ quanh năm, rừng thông xanh và nhiều thác nước đẹp như thác Pa Sỹ. Tượng đài Chiến thắng Măng Đen ghi dấu chiến thắng tháng 10 năm 1974, góp phần giải phóng tỉnh Kon Tum. Các em hãy xoay ảnh để ngắm cảnh và tìm hiểu nhé.",
+    aliases: ["Măng Đen", "Cao nguyên Măng Đen", "Thác Pa Sỹ", "Tượng đài Chiến thắng Măng Đen"],
+  },
+  {
     slug: "lang-nghe-truyen-thong",
     name: "Làng nghề truyền thống Quảng Ngãi",
     kind: "lang-nghe",

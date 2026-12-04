@@ -46,6 +46,8 @@ const PANORAMAS = [
   ["360 bo sung", "thanhcoChauSa360.jpg", "thanh-co-chau-sa", "bia-di-tich"],
   ["360 bo sung", "di tich khoi nghia tra bong va mien tay Qn.jpg", "khoi-nghia-tra-bong", "tuong-dai"],
   ["360 bo sung", "bienMyKhe360.jpg", "bai-bien-my-khe", "bai-bien"],
+  ["360 bo sung", "tuong dai chien thang Mang Dang.jpg", "mang-den", "tuong-dai-chien-thang"],
+  ["360 bo sung", "thacPaSi.jpg", "mang-den", "thac-pa-sy"],
 ];
 
 // Sửa ảnh 360° bị ghép lỗi bằng một mảng cắt từ ảnh chụp thường (toạ độ theo ảnh gốc).
@@ -64,6 +66,7 @@ const PANO_COVERS = {
   "thanh-co-chau-sa/bia-di-tich": { cx: 0.5, cy: 0.48, w: 0.45 },
   "khoi-nghia-tra-bong/tuong-dai": { cx: 0.5, cy: 0.45, w: 0.5 },
   "bai-bien-my-khe/bai-bien": { cx: 0.5, cy: 0.52, w: 0.45 },
+  "mang-den/thac-pa-sy": { cx: 0.525, cy: 0.44, w: 0.45 },
 };
 
 function ensure(dir) {

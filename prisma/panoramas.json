@@ -184,5 +184,17 @@
     "scene": "bai-bien",
     "width": 1774,
     "height": 887
+  },
+  {
+    "place": "mang-den",
+    "scene": "tuong-dai-chien-thang",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "place": "mang-den",
+    "scene": "thac-pa-sy",
+    "width": 1774,
+    "height": 887
   }
 ]

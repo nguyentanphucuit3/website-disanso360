@@ -30,4 +30,6 @@ export const SCENE_TITLES: Record<string, string> = {
   "thanh-co-chau-sa/bia-di-tich": "Bia di tích Thành Châu Sa",
   "khoi-nghia-tra-bong/tuong-dai": "Khu tượng đài",
   "bai-bien-my-khe/bai-bien": "Bãi biển Mỹ Khê",
+  "mang-den/tuong-dai-chien-thang": "Tượng đài Chiến thắng Măng Đen",
+  "mang-den/thac-pa-sy": "Thác Pa Sỹ",
 };
