@@ -1,5 +1,5 @@
 // Nạp dữ liệu khởi tạo: tài khoản mẫu, trường/lớp, địa điểm, cảnh 360°, điểm tương tác,
-// chủ đề – tư liệu – câu hỏi trích từ Tài liệu GDĐP tỉnh Quảng Ngãi lớp 6–9.
+// chủ đề – tư liệu – câu hỏi trích từ Tài liệu GDĐP tỉnh Quảng Ngãi và tỉnh Kon Tum (cũ) lớp 6–9.
 // Chạy lại an toàn: dùng mã cố định (upsert), không xoá bài làm của học sinh.
 import fs from "node:fs";
 import path from "node:path";
@@ -29,7 +29,20 @@ type GQuestion = {
   place?: string;
   level: string;
 };
-type GBook = { grade: number; source: string; topics: GTopic[]; places: GPlace[]; knowledge: GKnowledge[]; questions: GQuestion[] };
+type GBook = {
+  key?: string; // mã sách dùng trong id seed; bộ Quảng Ngãi để trống (= lớp) để giữ id cũ
+  grade: number;
+  province?: string; // mặc định "Quảng Ngãi"
+  source: string;
+  topics: GTopic[];
+  places: GPlace[];
+  knowledge: GKnowledge[];
+  questions: GQuestion[];
+};
+
+const provinceOf = (b: GBook) => b.province ?? "Quảng Ngãi";
+const bookKey = (b: GBook) => b.key ?? String(b.grade);
+const bookLabel = (b: GBook) => `Tài liệu GDĐP ${provinceOf(b)} lớp ${b.grade}`;
 
 const norm = (s: string) =>
   s
@@ -116,7 +129,7 @@ async function seedAccounts() {
 }
 
 function compileDescription(p: SeedPlace, books: GBook[]) {
-  const facts: string[] = [];
+  const byProvince = new Map<string, string[]>();
   const seen = new Set<string>();
   for (const b of books) {
     for (const gp of b.places) {
@@ -126,12 +139,15 @@ function compileDescription(p: SeedPlace, books: GBook[]) {
         const key = norm(f.text).slice(0, 60);
         if (seen.has(key)) continue;
         seen.add(key);
-        facts.push(`${f.text.replace(/\s*\(Hình [^)]*\)/g, "").trim()} (GDĐP lớp ${b.grade}, tr. ${f.page})`);
+        const list = byProvince.get(provinceOf(b)) ?? [];
+        list.push(`${f.text.replace(/\s*\(Hình [^)]*\)/g, "").trim()} (GDĐP lớp ${b.grade}, tr. ${f.page})`);
+        byProvince.set(provinceOf(b), list);
       }
     }
   }
   const parts = [p.intro ?? p.summary];
-  if (facts.length) parts.push(`Theo Tài liệu Giáo dục địa phương tỉnh Quảng Ngãi:\n${facts.map((f) => `• ${f}`).join("\n")}`);
+  for (const [province, facts] of byProvince)
+    parts.push(`Theo Tài liệu Giáo dục địa phương tỉnh ${province}:\n${facts.map((f) => `• ${f}`).join("\n")}`);
   return parts.join("\n\n");
 }
 
@@ -256,12 +272,12 @@ async function seedBooks(books: GBook[]) {
       topicIds.set(t.code, row.id);
     }
     for (const [i, k] of b.knowledge.entries()) {
-      const id = `seed-k-${b.grade}-${i}`;
+      const id = `seed-k-${bookKey(b)}-${i}`;
       const slug = k.places.map((n) => matchPlace(n)?.slug).find(Boolean);
       const data = {
         title: k.title,
         text: k.text,
-        source: `Tài liệu GDĐP lớp ${b.grade}, tr. ${k.page}`,
+        source: `${bookLabel(b)}, tr. ${k.page}`,
         grade: b.grade,
         page: k.page,
         placeId: slug ? placeId.get(slug) : null,
@@ -271,7 +287,7 @@ async function seedBooks(books: GBook[]) {
       nk++;
     }
     for (const [i, q] of b.questions.entries()) {
-      const id = `seed-q-${b.grade}-${i}`;
+      const id = `seed-q-${bookKey(b)}-${i}`;
       const topic = b.topics.find((t) => t.code === q.topic);
       const slug = matchPlace(q.place)?.slug ?? topicPlace.get(q.topic);
       const isMcq = q.type === "mcq";
@@ -286,7 +302,7 @@ async function seedBooks(books: GBook[]) {
         level: LEVEL[q.level] ?? "NHAN_BIET",
         grade: b.grade,
         subject: topic ? (SUBJECT[topic.subject] ?? "gddp") : "gddp",
-        source: `Tài liệu GDĐP lớp ${b.grade}, tr. ${q.page}`,
+        source: `${bookLabel(b)}, tr. ${q.page}`,
         topicId: topicIds.get(q.topic) ?? null,
         placeId: slug ? (placeId.get(slug) ?? null) : null,
       };
@@ -394,7 +410,8 @@ async function seedDemoAssignment() {
 }
 
 async function main() {
-  const books = [6, 7, 8, 9].map((g) => readJson<GBook>(`gddp${g}.json`)).filter((b): b is GBook => !!b);
+  const files = [6, 7, 8, 9].flatMap((g) => [`gddp${g}.json`, `gddp-kt${g}.json`]);
+  const books = files.map((f) => readJson<GBook>(f)).filter((b): b is GBook => !!b);
   await seedAccounts();
   await seedPlaces(books);
   await seedScenes();

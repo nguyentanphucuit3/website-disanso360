@@ -72,10 +72,15 @@ export function termWeight(term: string) {
 
 export function splitSentences(text: string): string[] {
   return text
-    .replace(/\s+/g, " ")
-    .split(/(?<=[.!?…;])\s+/u)
+    .split(/\n+/) // mỗi dòng gạch đầu dòng là một ý riêng
+    .flatMap((line) =>
+      line
+        .replace(/^\s*[•–-]\s*/, "")
+        .replace(/\s+/g, " ")
+        .split(/(?<=[.!?…;])(?<![\s(]tr\.)\s+/u), // không cắt ở "tr." (số trang)
+    )
     .map((s) => s.trim())
-    .filter((s) => s.length > 12);
+    .filter((s) => s.length > 12 && !/^\([^)]*\)$/.test(s)); // bỏ mảnh chỉ là ghi chú nguồn
 }
 
 /** Che cụm từ (không phân biệt dấu/hoa thường) bằng "_____" */

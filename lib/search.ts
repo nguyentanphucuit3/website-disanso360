@@ -90,8 +90,8 @@ async function loadDocs(): Promise<Doc[]> {
       id: `t:${t.id}`,
       kind: "topic",
       title: t.title,
-      text: `${t.summary}\n${t.keyPoints.join(". ")}`,
-      source: `Tài liệu GDĐP lớp ${t.grade}${t.pages ? `, tr. ${t.pages}` : ""}`,
+      text: `${t.summary}\n${t.keyPoints.map((k) => (/[.!?…]$/.test(k.trim()) ? k.trim() : `${k.trim()}.`)).join(" ")}`,
+      source: `Tài liệu GDĐP ${t.code.startsWith("kt") ? "Kon Tum" : "Quảng Ngãi"} lớp ${t.grade}${t.pages ? `, tr. ${t.pages}` : ""}`,
       grade: t.grade,
     });
   return docs;

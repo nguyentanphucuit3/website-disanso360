@@ -29,7 +29,7 @@ function chitchat(q: string): AiReply | null {
     return {
       mode: "chitchat",
       answer:
-        "Mình là Trợ lý Di sản AI của website EduHeritage AI 360°. Mình tìm câu trả lời trong kho tư liệu di sản và tài liệu Giáo dục địa phương tỉnh Quảng Ngãi lớp 6–9, rồi ghi rõ nguồn để em kiểm tra lại nhé!",
+        "Mình là Trợ lý Di sản AI của website EduHeritage AI 360°. Mình tìm câu trả lời trong kho tư liệu di sản và tài liệu Giáo dục địa phương lớp 6–9 của tỉnh Quảng Ngãi và tỉnh Kon Tum (cũ), rồi ghi rõ nguồn để em kiểm tra lại nhé!",
       sources: [],
       suggestions: STARTERS.slice(0, 3),
     };
@@ -37,7 +37,7 @@ function chitchat(q: string): AiReply | null {
     return {
       mode: "chitchat",
       answer:
-        "Xin chào em! Mình là Trợ lý Di sản AI. Em muốn tìm hiểu về di tích, danh thắng, nhân vật lịch sử hay địa lí Quảng Ngãi? Hãy đặt câu hỏi cho mình nhé.",
+        "Xin chào em! Mình là Trợ lý Di sản AI. Em muốn tìm hiểu về di tích, danh thắng, nhân vật lịch sử hay địa lí Quảng Ngãi, Kon Tum? Hãy đặt câu hỏi cho mình nhé.",
       sources: [],
       suggestions: STARTERS.slice(0, 3),
     };
@@ -111,6 +111,13 @@ async function askGemini(question: string, docs: Doc[]): Promise<string | null> 
   }
 }
 
+/** Câu trích từ tư liệu có thể là mảnh sau dấu ";" — viết hoa đầu câu, kết thúc bằng dấu chấm */
+function tidySentence(s: string) {
+  const t = s.trim().replace(/[\s;,:]+$/, "").replace(/\.{2,}$/, ".");
+  const end = /[.!?…]$/.test(t) ? t : `${t}.`;
+  return end.charAt(0).toLocaleUpperCase("vi") + end.slice(1);
+}
+
 export async function answerQuestion(question: string, opts: { placeId?: string | null } = {}): Promise<AiReply> {
   const q = question.trim().slice(0, 500);
   const small = chitchat(q);
@@ -133,12 +140,20 @@ export async function answerQuestion(question: string, opts: { placeId?: string 
   if (gemini) return { mode: "gemini", answer: gemini, sources: sourcesOf(docs), suggestions: suggestionsOf(docs.slice(1), q) };
 
   // Ghép câu trả lời từ những câu liên quan nhất của 1–2 tư liệu đứng đầu
+  // Hai tư liệu thường nêu cùng một ý: bỏ câu gần trùng, giữ câu đầy đủ hơn
   const parts: string[] = [];
+  const add = (raw: string) => {
+    const s = tidySentence(raw);
+    if (parts.some((p) => coverage(s, p) >= 0.75)) return;
+    const covered = parts.findIndex((p) => coverage(p, s) >= 0.75);
+    if (covered >= 0) parts[covered] = s;
+    else parts.push(s);
+  };
   for (const d of docs.slice(0, 2)) {
     const sents = await bestSentences(q, d.text, parts.length ? 1 : 2);
-    for (const s of sents) if (!parts.includes(s)) parts.push(s);
+    sents.forEach(add);
   }
-  if (!parts.length) parts.push(...splitSentences(docs[0].text).slice(0, 2));
+  if (!parts.length) splitSentences(docs[0].text).slice(0, 2).forEach(add);
   const lead = docs[0].kind === "place" || docs[0].kind === "hotspot" ? `Về **${docs[0].title}**: ` : "";
   return {
     mode: "local",
