@@ -6,6 +6,7 @@ export const metadata: Metadata = { robots: { index: false } };
 
 const ITEMS = [
   { href: "/quan-tri", label: "Tổng quan", exact: true },
+  { href: "/quan-tri/ket-qua", label: "Kết quả học sinh" },
   { href: "/quan-tri/tai-khoan", label: "Tài khoản" },
   { href: "/quan-tri/lop", label: "Trường & lớp" },
   { href: "/quan-tri/dia-diem", label: "Địa điểm & ảnh 360°" },

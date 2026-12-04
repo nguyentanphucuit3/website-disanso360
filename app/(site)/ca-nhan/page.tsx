@@ -15,7 +15,7 @@ export default async function MyAccount() {
   if (!me) redirect("/dang-nhap?next=/ca-nhan");
   const u = await db.user.findUniqueOrThrow({
     where: { id: me.id },
-    select: { fullName: true, username: true, role: true, createdAt: true, class: { select: { name: true, schoolYear: true } }, teaching: { select: { class: { select: { name: true } } } } },
+    select: { fullName: true, username: true, role: true, nameOnly: true, createdAt: true, class: { select: { name: true, schoolYear: true } }, teaching: { select: { class: { select: { name: true } } } } },
   });
 
   return (
@@ -27,7 +27,7 @@ export default async function MyAccount() {
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-extrabold text-brand-800">{u.fullName}</h1>
           <p className="text-sm text-brand-900/75">
-            <span className="font-mono">{u.username}</span> · {ROLE_LABEL[u.role]}
+            {u.nameOnly ? "Vào học bằng họ tên" : <span className="font-mono">{u.username}</span>} · {ROLE_LABEL[u.role]}
             {u.class && ` · Lớp ${u.class.name} (${u.class.schoolYear})`}
             {u.role === "TEACHER" && u.teaching.length > 0 && ` · Phụ trách ${u.teaching.map((t) => t.class.name).join(", ")}`} · Tham gia từ {fmtDate(u.createdAt)}
           </p>
@@ -36,8 +36,17 @@ export default async function MyAccount() {
           Về khu {u.role === "STUDENT" ? "học tập" : u.role === "TEACHER" ? "giáo viên" : "quản trị"}
         </Link>
       </section>
-      <PasswordForm />
-      <p className="text-sm text-brand-900/70">Quên mật khẩu? Hãy báo thầy cô chủ nhiệm hoặc quản trị viên để được đặt lại.</p>
+      {u.nameOnly ? (
+        <p className="glass p-5 text-sm text-brand-900/80">
+          Em vào học bằng họ tên nên không cần mật khẩu. Lần sau, em nhập đúng họ tên và lớp như lần này để kết quả được cộng dồn. Viết sai
+          tên thì báo thầy cô sửa giúp nhé.
+        </p>
+      ) : (
+        <>
+          <PasswordForm />
+          <p className="text-sm text-brand-900/70">Quên mật khẩu? Hãy báo thầy cô chủ nhiệm hoặc quản trị viên để được đặt lại.</p>
+        </>
+      )}
     </div>
   );
 }

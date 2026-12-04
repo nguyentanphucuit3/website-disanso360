@@ -43,7 +43,17 @@ export default async function EditAccount({ params }: { params: Promise<{ id: st
         <p className="mt-1 text-xs text-brand-900/60">
           {u._count.submissions} bài nhiệm vụ · {u._count.answers} câu trả lời · {u._count.events} lượt hoạt động
         </p>
+        {u.nameOnly && (
+          <p className="mt-1 text-xs text-brand-900/60">
+            Học sinh vào học bằng họ tên (không có mật khẩu). Đặt lại mật khẩu sẽ chuyển thành tài khoản thường, đăng nhập bằng tên đăng nhập trên.
+          </p>
+        )}
         <div className="mt-4 flex flex-wrap items-start gap-3">
+          {u.role === "STUDENT" && (
+            <Link href={`/quan-tri/ket-qua/${u.id}`} className="btn btn-gold btn-sm">
+              Xem kết quả học tập
+            </Link>
+          )}
           <ResetPasswordButton userId={u.id} username={u.username} />
           {u.id !== me.id && (
             <form action={toggleUser.bind(null, u.id)}>

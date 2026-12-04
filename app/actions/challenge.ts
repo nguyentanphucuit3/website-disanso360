@@ -8,6 +8,8 @@ import { pickChallenge, studentTier, TIER_INFO, type Tier } from "@/lib/adaptive
 import { explainWrong, hintFor } from "@/lib/ai";
 import { logEvent } from "@/lib/activity";
 import { LEVEL_LABEL } from "@/lib/constants";
+import { staticMode } from "@/lib/static-data";
+import { classOptions, type ClassOption } from "@/lib/name-entry";
 
 // "Thử thách khám phá" tại từng địa điểm: câu hỏi chọn theo mức năng lực,
 // đáp án chỉ gửi về trình duyệt sau khi học sinh đã chọn.
@@ -19,6 +21,12 @@ export type ChallengeStart = {
   advice: string;
   percent: number | null;
   loggedIn: boolean;
+  /** Có cơ sở dữ liệu để lưu kết quả (bản trưng bày thì không) */
+  canSave: boolean;
+  /** Học sinh đang làm bài: kết quả được lưu cho em này */
+  who: { fullName: string; className: string | null; nameOnly: boolean } | null;
+  /** Chưa vào học: danh sách lớp để em nhập họ tên + chọn lớp trước khi làm */
+  classes: ClassOption[];
   questions: ChallengeQuestion[];
 };
 
@@ -37,12 +45,17 @@ export async function startChallenge(placeId: string, excludeIds: string[] = [])
   const { user, tier, percent } = await tierOf(placeId);
   let picked = await pickChallenge(placeId, tier, 5, exclude);
   if (picked.length < 3 && exclude.length) picked = await pickChallenge(placeId, tier, 5);
+  const canSave = !staticMode();
+  const cls = user?.role === "STUDENT" && user.classId ? await db.class.findUnique({ where: { id: user.classId }, select: { name: true } }) : null;
   return {
     tier,
     tierLabel: TIER_INFO[tier].label,
     advice: TIER_INFO[tier].advice,
     percent,
     loggedIn: !!user,
+    canSave,
+    who: user?.role === "STUDENT" ? { fullName: user.fullName, className: cls?.name ?? null, nameOnly: user.nameOnly } : null,
+    classes: canSave && !user ? await classOptions() : [],
     questions: picked.map((q) => ({
       id: q.id,
       text: q.text,

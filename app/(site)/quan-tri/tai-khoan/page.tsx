@@ -89,6 +89,7 @@ export default async function Accounts({ searchParams }: { searchParams: Promise
                       <Link href={`/quan-tri/tai-khoan/${u.id}`} className="font-semibold text-brand-800 hover:underline">
                         {u.fullName}
                       </Link>
+                      {u.nameOnly && <span className="chip ml-2 bg-brand-50 text-brand-700">Nhập tên</span>}
                       {!u.isActive && <span className="chip ml-2 bg-slate-100 text-slate-600">Đã khoá</span>}
                     </td>
                     <td className="font-mono text-xs">{u.username}</td>

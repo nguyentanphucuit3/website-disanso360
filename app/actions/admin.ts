@@ -98,7 +98,8 @@ export async function updateUser(id: string, _: FormState, fd: FormData): Promis
 export async function resetPassword(id: string) {
   const me = await admin();
   const password = await makePassword();
-  await db.user.update({ where: { id }, data: { passwordHash: await hashPassword(password) } });
+  // Học sinh vào bằng họ tên được đặt mật khẩu thì thành tài khoản thường, đăng nhập bằng tên đăng nhập + mật khẩu
+  await db.user.update({ where: { id }, data: { passwordHash: await hashPassword(password), nameOnly: false } });
   await audit(me.id, "dat-lai-mat-khau", id);
   return { password };
 }

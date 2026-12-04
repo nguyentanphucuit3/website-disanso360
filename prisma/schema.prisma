@@ -91,6 +91,7 @@ model User {
   fullName     String
   role         Role
   isActive     Boolean   @default(true)
+  nameOnly     Boolean   @default(false) // học sinh vào học bằng họ tên + lớp, không có mật khẩu
   schoolId     String?
   school       School?   @relation(fields: [schoolId], references: [id], onDelete: SetNull)
   classId      String?

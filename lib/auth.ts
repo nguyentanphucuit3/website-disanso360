@@ -9,6 +9,8 @@ import { ROLE_HOME } from "./constants";
 
 export const SESSION_COOKIE = "ds360_session";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 ngày
+/** Học sinh vào bằng họ tên: phiên ngắn để máy dùng chung ở phòng máy không giữ tên bạn trước quá lâu */
+export const NAME_ONLY_MAX_AGE = 60 * 60 * 4; // 4 giờ
 
 export type Session = { userId: string; role: Role; fullName: string };
 
@@ -26,12 +28,12 @@ export async function verifyPassword(pw: string, hash: string) {
   return bcrypt.compare(pw, hash);
 }
 
-export async function createSession(s: Session) {
+export async function createSession(s: Session, maxAge = MAX_AGE) {
   const token = await new SignJWT({ role: s.role, name: s.fullName })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(s.userId)
     .setIssuedAt()
-    .setExpirationTime(`${MAX_AGE}s`)
+    .setExpirationTime(`${maxAge}s`)
     .sign(secret());
   const jar = await cookies();
   jar.set(SESSION_COOKIE, token, {
@@ -39,7 +41,7 @@ export async function createSession(s: Session) {
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: MAX_AGE,
+    maxAge,
   });
 }
 
@@ -71,7 +73,7 @@ export async function getCurrentUser() {
   if (!s) return null;
   const user = await db.user.findUnique({
     where: { id: s.userId },
-    select: { id: true, fullName: true, username: true, role: true, isActive: true, classId: true, schoolId: true },
+    select: { id: true, fullName: true, username: true, role: true, isActive: true, nameOnly: true, classId: true, schoolId: true },
   });
   if (!user || !user.isActive) return null;
   return user;
